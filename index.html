@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HTML Reader</title>
+<meta name="theme-color" content="#f3f5f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reader">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="library">
+  <header class="top">
+    <h1>Bibliothek</h1>
+    <button class="icon" id="btnMenu" aria-label="Menü"><svg><use href="#i-more"/></svg></button>
+    <button class="add" id="btnAdd"><svg><use href="#i-plus"/></svg>Öffnen</button>
+  </header>
+  <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Dateien suchen" autocomplete="off" aria-label="Dateien suchen"></label>
+  <nav id="chips" aria-label="Ordner"></nav>
+  <div id="install" hidden>
+    <p><b>Erst installieren, dann Dateien laden.</b> Tippe in Safari auf Teilen und dann auf „Zum Home-Bildschirm“. Die installierte App hat einen eigenen Speicher.</p>
+    <button class="icon" id="btnHint" aria-label="Hinweis schließen"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div id="bar"><span id="count"></span><button id="btnFolder" hidden>Ordner bearbeiten</button><button id="btnSort"></button></div>
+  <ul id="list"></ul>
+  <div id="empty" hidden><p id="emptyText"></p><button class="add" id="btnEmpty">HTML-Datei öffnen</button></div>
+</main>
+
+<section id="viewer" hidden aria-label="Dokument">
+  <header class="vbar">
+    <button class="icon" id="vBack" aria-label="Zur Bibliothek"><svg><use href="#i-back"/></svg></button>
+    <span id="vTitle"></span>
+    <button class="icon" id="vFind" aria-label="Im Text suchen"><svg><use href="#i-search"/></svg></button>
+    <button class="icon" id="vText" aria-label="Darstellung" aria-expanded="false"><b class="aa">Aa</b></button>
+    <button class="icon" id="vFull" aria-label="Vollbild"><svg><use href="#i-full"/></svg></button>
+  </header>
+  <form id="findbar" hidden>
+    <input id="fq" type="search" placeholder="Im Text suchen" autocomplete="off" autocapitalize="off" aria-label="Im Text suchen" enterkeyhint="search">
+    <span id="fcount" aria-live="polite"></span>
+    <button type="button" class="icon" id="fPrev" aria-label="Vorheriger Treffer"><svg><use href="#i-up"/></svg></button>
+    <button type="button" class="icon" id="fNext" aria-label="Nächster Treffer"><svg><use href="#i-down"/></svg></button>
+    <button type="button" class="icon" id="fClose" aria-label="Suche schließen"><svg><use href="#i-x"/></svg></button>
+  </form>
+  <div id="textpanel" hidden>
+    <div class="line"><span>Größe</span><button id="zOut" aria-label="Kleiner">A</button><output id="zVal">100 %</output><button id="zIn" aria-label="Größer" class="big">A</button></div>
+    <label class="line"><span>Dunkel darstellen</span><input type="checkbox" id="dark" role="switch"></label>
+  </div>
+  <div id="stage"></div>
+  <div id="progress"><i></i></div>
+  <button id="exitFull" aria-label="Vollbild beenden" hidden><svg><use href="#i-shrink"/></svg></button>
+</section>
+
+<dialog id="sheet"></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="file" accept=".html,.htm,.xhtml,text/html" multiple hidden>
+<input type="file" id="restore" accept=".json,application/json" hidden>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+</defs></svg>
+<script src="inject.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
