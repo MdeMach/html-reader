@@ -159,8 +159,11 @@ dialog .main{margin:14px 0}
 .rtop span{font-weight:650;font-variant-numeric:tabular-nums;text-align:center}
 .rbar{height:5px;margin:0 18px;border-radius:3px;background:var(--line);overflow:hidden}
 .rbar i{display:block;height:100%;width:0;border-radius:3px;background:var(--grad)}
-.rfig{flex:1;min-height:0;margin-top:12px;padding:6px 0 26px;background:var(--scene) center bottom/cover} .rfig.flip svg{transform:scaleX(-1)}
-.rpanel{flex:none;padding:16px max(18px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));text-align:center;background:var(--bg);border-radius:26px 26px 0 0;margin-top:-22px}
+.rfig{flex:1;min-height:0;margin-top:12px;padding:6px 0 26px;background:var(--scene) center bottom/cover} .rfig{position:relative} .rfig.flip>svg,.peek.flip svg{transform:scaleX(-1)}
+/* Vorschau auf die nächste Übung */
+.peek{position:absolute;top:10px;right:max(12px,env(safe-area-inset-right));display:flex;flex-direction:column;width:100px;height:122px;max-height:calc(100% - 38px);padding:4px;border-radius:16px;background:var(--bg);text-align:center}
+.peek b{flex:none;font-size:13px;line-height:20px} .peek div{flex:1;min-height:0;border-radius:12px;background:var(--scene) center bottom/cover;overflow:hidden} .peek svg{display:block;width:100%;height:100%}
+.rpanel{position:relative;flex:none;padding:16px max(18px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));text-align:center;background:var(--bg);border-radius:26px 26px 0 0;margin-top:-22px}
 #run.work .rpanel{background:var(--grad);color:#fff;--veil:rgb(18 21 42/.32)}
 #run.free .rfig{display:none} #run.free .rpanel{flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:14px}
 #run.free .big{font-size:min(44vw,34vh)}
@@ -357,7 +360,7 @@ dialog .err{min-height:1.5em;margin:6px 0 0;color:var(--red);font-weight:600} fo
 <section id="run" hidden aria-label="Laufendes Training">
   <div class="rtop"><button class="round" id="rEnd" aria-label="Training beenden"><svg><use href="#i-x"/></svg></button><span id="rPos"></span><button class="round" id="rSound"><svg><use id="rSoundI" href="#i-sound"/></svg></button></div>
   <div class="rbar"><i id="rBar"></i></div>
-  <div class="rfig" id="rFig"></div>
+  <div class="rfig" id="rFig"><div class="peek" id="rPeek" aria-hidden="true" hidden><b>Danach</b><div id="rPeekFig"></div></div></div>
   <div class="rpanel" id="rPanel">
     <h2 id="rName" tabindex="-1" aria-live="polite"></h2>
     <p class="rsub" id="rSub"></p>
@@ -1289,19 +1292,28 @@ function phase() {
     /* Seitlich gezeigt ist die nahe Seite rechts, von vorn gesehen links. */
     $('rFig').classList.toggle('flip', look.side === (front ? 'r' : 'l'));
     if (!run.fig || run.ex !== ex) {
-      run.ex = ex; run.fig = Figure(ex); run.t = 0; $('rFig').replaceChildren(run.fig.svg);
+      run.ex = ex; run.fig = Figure(ex); run.t = 0; $('rFig').replaceChildren(run.fig.svg, $('rPeek'));
       const pose = timeline(ex).fr[ex.th]; run.fig.draw(solve(pose, pose, 0, run.fig.front));
     }
     if (!run.raf) animate();
   }
+  peek(work ? x.amrap ? { it: items[(x.n + 1) % items.length], side: '' } : next : null);
   paint(); remember();
+}
+/* Vorschaufenster: läuft während der Übung mit. In der Pause zeigt schon das große Bild die nächste Übung. */
+function peek(o) {
+  const ex = o && o.it && byId.get(o.it.ex); $('rPeek').hidden = !ex; if (!ex) { run.next = null; return; }
+  $('rPeek').classList.toggle('flip', o.side === (ex.view === 'front' || ex.view === 'top' ? 'r' : 'l'));
+  if (run.next && run.next.ex === ex) return;
+  const fig = Figure(ex), pose = timeline(ex).fr[ex.th]; fig.draw(solve(pose, pose, 0, fig.front));
+  run.next = { ex, fig, t: 0 }; $('rPeekFig').replaceChildren(fig.svg);
 }
 function animate() {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   let last = 0; const me = run;
   const f = now => {
     if (run !== me || me.end) return;
-    if (!me.paused && me.fig) { me.t += last ? Math.min(100, now - last) : 0; sample(me.ex, me.fig, me.t); }
+    if (!me.paused && me.fig) { me.t += last ? Math.min(100, now - last) : 0; sample(me.ex, me.fig, me.t); if (me.next) sample(me.next.ex, me.next.fig, me.next.t += last ? Math.min(100, now - last) : 0); }
     last = now; me.raf = requestAnimationFrame(f);
   };
   me.raf = requestAnimationFrame(f);
@@ -1408,7 +1420,7 @@ function finish(part) {
 }
 function endRun() {
   if (!run) return; hush(); clearInterval(run.id); const o = run.opener; run = null; keepAwake(false); forget(); renderPlans(); renderLog();
-  $('rFig').replaceChildren(); $('run').hidden = true; layers(); if (o && o.isConnected) o.focus({ preventScroll: true });
+  $('rFig').replaceChildren($('rPeek')); $('rPeekFig').replaceChildren(); $('run').hidden = true; layers(); if (o && o.isConnected) o.focus({ preventScroll: true });
 }
 function askEnd() {
   if (run.end) return endRun();
