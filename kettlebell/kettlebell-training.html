@@ -18,6 +18,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+[tabindex="-1"]:focus{outline:0!important}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
 h1,h2,h3{font-family:ui-rounded,-apple-system,system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
@@ -290,6 +291,7 @@ dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(-
     <h2 id="dName" tabindex="-1"></h2>
     <p class="en" id="dEn"></p>
     <dl class="facts" id="dFacts"></dl>
+    <button class="main plain" id="dAdd" style="margin-top:20px">Zu einem Training hinzufügen</button>
     <h3>Ablauf</h3>
     <ol class="steps" id="dSteps"></ol>
     <h3>Darauf achten</h3>
@@ -302,7 +304,7 @@ dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(-
   <div class="rbar"><i id="rBar"></i></div>
   <div class="rfig" id="rFig"></div>
   <div class="rpanel" id="rPanel">
-    <h2 id="rName" aria-live="polite"></h2>
+    <h2 id="rName" tabindex="-1" aria-live="polite"></h2>
     <p class="rsub" id="rSub"></p>
     <div class="big" id="rBig" role="timer"></div>
     <p class="rnext" id="rNext"></p>
@@ -338,7 +340,7 @@ dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(-
    ===================================================================== */
 const SHIN = 36, THIGH = 36, TORSO = 46, UPPER = 25, FORE = 24, ARM = 49, BELL = 15;
 const R = Math.PI / 180;
-const BASE = { hip: [0, 75], t: 0, hd: null, tl: 1, ln: [0, 4, 0], lf: [4, 4, 0], hn: [5, .992], hf: [-5, .992], en: 1, ef: 1, b: { on: 'n', k: null }, z: 'front', scroll: 0 };
+const BASE = { hip: [0, 75.8], t: 0, hd: null, tl: 1, ln: [0, 4, 0], lf: [4, 4, 0], hn: [5, .992], hf: [-5, .992], en: 1, ef: 1, b: { on: 'n', k: null }, z: 'front', scroll: 0 };
 const mix = (a, b, u) => a + (b - a) * u;
 const mixP = (a, b, u) => a.map((v, i) => mix(v, b[i], u));
 
@@ -484,19 +486,19 @@ const EX = [
 { id: 'deadlift', n: 'Kreuzheben', en: 'Deadlift', c: 'hinge', l: 1, m: 'Gesäß, Beinrückseite, unterer Rücken', th: 0,
   st: ['Stell dich hüftbreit hin, die Kettlebell steht zwischen den Füßen. Schieb die Hüfte nach hinten und greif mit beiden Händen zu.', 'Drück die Füße in den Boden und richte dich auf, bis Hüfte und Knie gestreckt sind.', 'Schieb die Hüfte wieder zurück und stell die Kugel kontrolliert ab.'],
   tip: ['Der Rücken bleibt vom Becken bis zum Kopf gerade.', 'Die Bewegung kommt aus der Hüfte, nicht aus den Knien.', 'Oben nicht ins Hohlkreuz gehen.'],
-  f: [{ hip: [-21, 50], t: 58, hn: [-12, 1], hf: 'b', b: { on: 'n', k: 0 }, s: 0, hold: 450, d: 1100 }, { hip: [0, 75], t: 0, hn: [8, .992], s: 1, hold: 500, d: 900 }, { hip: [-16, 60], t: 45, hn: [-6, .998], s: 2, d: 600, ease: 'in' }] },
+  f: [{ hip: [-21, 50], t: 58, hn: [-12, 1], hf: 'b', b: { on: 'n', k: 0 }, s: 0, hold: 450, d: 1100 }, { hip: [0, 75.8], t: 0, hn: [8, .992], s: 1, hold: 500, d: 900 }, { hip: [-16, 60], t: 45, hn: [-6, .998], s: 2, d: 600, ease: 'in' }] },
 { id: 'swing', n: 'Swing', en: 'Kettlebell Swing', c: 'hinge', l: 1, m: 'Gesäß, Beinrückseite, Rumpf, Ausdauer', th: 2, 
   st: ['Schieb die Hüfte weit nach hinten und führ die Kugel hoch zwischen die Oberschenkel.', 'Streck die Hüfte explosiv. Gesäß und Bauch sind fest, die Arme bleiben locker.', 'Die Kugel schwebt bis etwa Brusthöhe. Du stehst gerade wie im Stütz.', 'Lass die Kugel fallen und klapp erst in der Hüfte ein, wenn die Arme den Körper berühren.'],
   tip: ['Die Kraft kommt aus der Hüfte, die Arme heben nicht.', 'Es ist keine Kniebeuge: Die Schienbeine bleiben fast senkrecht.', 'Schultern tief und weg von den Ohren.'],
-  f: [{ ...BACK, hn: [-48, .998], hf: 'b', b: { on: 'n', k: -58 }, z: 'mid', s: 0, d: 420, ease: 'out', hold: 60 }, { hip: [-2, 74], t: 6, hn: [22, .998], b: { on: 'n', k: 14 }, s: 1, d: 330, ease: 'in' }, { hip: [1, 75], t: -3, hn: [84, .998], b: { on: 'n', k: 84 }, s: 2, d: 430, ease: 'out', hold: 90 }, { hip: [-1, 75], t: 2, hn: [22, .998], b: { on: 'n', k: 26 }, s: 3, d: 430, ease: 'in' }] },
+  f: [{ ...BACK, hn: [-48, .998], hf: 'b', b: { on: 'n', k: -58 }, z: 'mid', s: 0, d: 420, ease: 'out', hold: 60 }, { hip: [-2, 74], t: 6, hn: [22, .998], b: { on: 'n', k: 14 }, s: 1, d: 330, ease: 'in' }, { hip: [1, 75.8], t: -3, hn: [84, .998], b: { on: 'n', k: 84 }, s: 2, d: 430, ease: 'out', hold: 90 }, { hip: [-1, 75.8], t: 2, hn: [22, .998], b: { on: 'n', k: 26 }, s: 3, d: 430, ease: 'in' }] },
 { id: 'swing1', n: 'Einarmiger Swing', en: 'One-Arm Swing', c: 'hinge', l: 2, side: 1, m: 'Gesäß, Beinrückseite, seitlicher Rumpf, Griffkraft', th: 2,
   st: ['Führ die Kugel mit einer Hand zwischen die Beine. Der freie Arm schwingt außen mit.', 'Streck die Hüfte explosiv und halte beide Schultern auf einer Höhe.', 'Die Kugel schwebt auf Brusthöhe, der Körper ist lang und fest.', 'Lass sie zurückfallen und bremse mit der Hüfte.'],
   tip: ['Widersteh dem Zug zur Seite: Brust und Becken zeigen nach vorn.', 'Beide Füße gleich belasten.', 'Erst üben, wenn der beidhändige Swing sicher sitzt.'],
-  f: [{ ...BACK, hn: [-48, .998], hf: [-62, .9], b: { on: 'n', k: -58 }, z: 'mid', s: 0, d: 420, ease: 'out', hold: 60 }, { hip: [-2, 74], t: 6, hn: [22, .998], hf: [0, .9], b: { on: 'n', k: 14 }, s: 1, d: 330, ease: 'in' }, { hip: [1, 75], t: -3, hn: [84, .998], hf: [35, .8], b: { on: 'n', k: 84 }, s: 2, d: 430, ease: 'out', hold: 90 }, { hip: [-1, 75], t: 2, hn: [22, .998], hf: [0, .9], b: { on: 'n', k: 26 }, s: 3, d: 430, ease: 'in' }] },
+  f: [{ ...BACK, hn: [-48, .998], hf: [-62, .9], b: { on: 'n', k: -58 }, z: 'mid', s: 0, d: 420, ease: 'out', hold: 60 }, { hip: [-2, 74], t: 6, hn: [22, .998], hf: [0, .9], b: { on: 'n', k: 14 }, s: 1, d: 330, ease: 'in' }, { hip: [1, 75.8], t: -3, hn: [84, .998], hf: [35, .8], b: { on: 'n', k: 84 }, s: 2, d: 430, ease: 'out', hold: 90 }, { hip: [-1, 75.8], t: 2, hn: [22, .998], hf: [0, .9], b: { on: 'n', k: 26 }, s: 3, d: 430, ease: 'in' }] },
 { id: 'suitcasedl', n: 'Kofferheben', en: 'Suitcase Deadlift', c: 'hinge', l: 1, side: 1, m: 'Gesäß, Beine, seitlicher Rumpf, Griffkraft', th: 0,
   st: ['Die Kettlebell steht außen neben deinem Fuß. Geh in Hüfte und Knie und greif sie mit einer Hand.', 'Steh auf, ohne dich zur Seite zu neigen.', 'Senk die Kugel gerade neben dem Fuß wieder ab.'],
   tip: ['Beide Schultern bleiben auf gleicher Höhe.', 'Druck auf den Fersen halten, nicht auf die Zehen kippen.'],
-  f: [{ hip: [-21, 43], t: 44, hn: [-7, .99], hf: [20, .85], b: { on: 'n', k: 0 }, s: 0, hold: 400, d: 1100 }, { hip: [0, 75], t: 0, hn: [2, .992], hf: FREE, s: 1, hold: 500, d: 900 }, { hip: [-14, 57], t: 34, hn: [-4, .998], hf: [10, .9], s: 2, d: 600, ease: 'in' }] },
+  f: [{ hip: [-21, 43], t: 44, hn: [-7, .99], hf: [20, .85], b: { on: 'n', k: 0 }, s: 0, hold: 400, d: 1100 }, { hip: [0, 75.8], t: 0, hn: [2, .992], hf: FREE, s: 1, hold: 500, d: 900 }, { hip: [-14, 57], t: 34, hn: [-4, .998], hf: [10, .9], s: 2, d: 600, ease: 'in' }] },
 { id: 'sldl', n: 'Einbeiniges Kreuzheben', en: 'Single-Leg Deadlift', c: 'hinge', l: 2, side: 1, m: 'Gesäß, Beinrückseite, Gleichgewicht', th: 1,
   st: ['Steh auf einem Bein, das Knie ist leicht gebeugt. Die Kugel hängt vor dem Standbein.', 'Kipp nach vorn, während das freie Bein nach hinten steigt. Kopf bis Ferse bilden eine Linie.', 'Zieh dich mit dem Gesäß des Standbeins wieder in den Stand.'],
   tip: ['Das Becken bleibt gerade und dreht nicht auf.', 'Langsam arbeiten. Zum Üben an der Wand abstützen.'],
@@ -518,11 +520,11 @@ const EX = [
 { id: 'lunge', n: 'Ausfallschritt rückwärts', en: 'Reverse Lunge', c: 'squat', l: 1, side: 1, m: 'Oberschenkel, Gesäß, Gleichgewicht', th: 1,
   st: ['Halte die Kugel mit beiden Händen vor der Brust und steh aufrecht.', 'Mach einen großen Schritt zurück und senk das hintere Knie bis kurz über den Boden.', 'Drück dich über die vordere Ferse zurück in den Stand.'],
   tip: ['Das vordere Knie bleibt über dem Fuß.', 'Der Oberkörper bleibt aufrecht.'],
-  f: [{ ...GOB, hip: [10, 75], ln: [10, 4, 0], lf: [12, 4, 0], s: 0, hold: 350, d: 1000 }, { hip: [-4, 43], t: 6, ln: [14, 4, 0], lf: [-42, 13, -55], s: 1, hold: 400, d: 1300 }, { hip: [5, 62], t: 5, ln: [12, 4, 0], lf: [-22, 14, -45], s: 2, d: 550, ease: 'in' }] },
+  f: [{ ...GOB, hip: [10, 75.8], ln: [10, 4, 0], lf: [12, 4, 0], s: 0, hold: 350, d: 1000 }, { hip: [-4, 43], t: 6, ln: [14, 4, 0], lf: [-42, 13, -55], s: 1, hold: 400, d: 1300 }, { hip: [5, 62], t: 5, ln: [12, 4, 0], lf: [-22, 14, -45], s: 2, d: 550, ease: 'in' }] },
 { id: 'latlunge', n: 'Seitlicher Ausfallschritt', en: 'Lateral Goblet Lunge', c: 'squat', l: 2, side: 1, view: 'front', m: 'Oberschenkel, Innenseite der Beine, Gesäß', th: 1,
   st: ['Steh aufrecht, die Füße eng. Die Kugel hältst du vor der Brust.', 'Mach einen weiten Schritt zur Seite und setz dich auf dieses Bein. Das andere bleibt gestreckt.', 'Stoß dich vom gebeugten Bein zurück in die Mitte.'],
   tip: ['Beide Füße zeigen nach vorn und bleiben ganz am Boden.', 'Die Hüfte geht nach hinten, nicht nur das Knie nach vorn.'],
-  f: [{ hip: [-26, 75], ln: [-18, 4, 0], lf: [-36, 4, 0], hn: { c: [4, -4] }, hf: { c: [-4, -4] }, b: { on: 'n', k: -14 }, s: 0, hold: 350, d: 1000 }, { hip: [23, 46], t: 6, tl: .9, ln: [50, 4, 0], s: 1, hold: 500, d: 1300 }, { hip: [0, 66], t: 3, tl: .95, ln: [18, 14, 0], s: 2, d: 550, ease: 'in' }] },
+  f: [{ hip: [-26, 75.8], ln: [-18, 4, 0], lf: [-36, 4, 0], hn: { c: [4, -4] }, hf: { c: [-4, -4] }, b: { on: 'n', k: -14 }, s: 0, hold: 350, d: 1000 }, { hip: [23, 46], t: 6, tl: .9, ln: [50, 4, 0], s: 1, hold: 500, d: 1300 }, { hip: [0, 66], t: 3, tl: .95, ln: [18, 14, 0], s: 2, d: 550, ease: 'in' }] },
 
 /* ---------- Drücken ---------- */
 { id: 'press', n: 'Schulterdrücken', en: 'Military Press', c: 'push', l: 2, side: 1, m: 'Schultern, Trizeps, Rumpf', th: 1,
@@ -532,7 +534,7 @@ const EX = [
 { id: 'pushpress', n: 'Schwungdrücken', en: 'Push Press', c: 'push', l: 2, side: 1, m: 'Schultern, Trizeps, Beine', th: 1,
   st: ['Beginne aufrecht mit der Kugel in der Rack-Position.', 'Geh kurz und flach in die Knie. Der Oberkörper bleibt senkrecht.', 'Streck die Beine explosiv und nutz den Schwung, um die Kugel nach oben zu drücken.', 'Senk die Kugel zurück in die Rack-Position und fang sie weich ab.'],
   tip: ['Nur etwa zehn Zentimeter tief gehen.', 'Beinstoß und Armdruck gehen fließend ineinander über.'],
-  f: [{ hn: RACK, hf: FREE, b: { on: 'n', k: RK }, s: 0, hold: 350, d: 500 }, { hip: [-4, 64], t: 2, s: 1, d: 380 }, { hip: [0, 75], t: 0, hn: TOP, b: { on: 'n', k: TK }, s: 2, d: 420, ease: 'out', hold: 600 }, { hip: [-2, 71], hn: [118, .32], b: { on: 'n', k: 40 }, s: 3, d: 750 }] },
+  f: [{ hn: RACK, hf: FREE, b: { on: 'n', k: RK }, s: 0, hold: 350, d: 500 }, { hip: [-4, 64], t: 2, s: 1, d: 380 }, { hip: [0, 75.8], t: 0, hn: TOP, b: { on: 'n', k: TK }, s: 2, d: 420, ease: 'out', hold: 600 }, { hip: [-2, 71], hn: [118, .32], b: { on: 'n', k: 40 }, s: 3, d: 750 }] },
 { id: 'floorpress', n: 'Drücken am Boden', en: 'Floor Press', c: 'push', l: 1, side: 1, m: 'Brust, Trizeps, vordere Schulter', th: 1,
   st: ['Leg dich auf den Rücken, die Füße stehen. Der Oberarm liegt am Boden, der Unterarm steht senkrecht.', 'Drück die Kugel nach oben, bis der Arm gestreckt ist.', 'Senk den Arm langsam, bis der Oberarm den Boden berührt.'],
   tip: ['Zum Aufnehmen und Ablegen beide Hände benutzen.', 'Der Ellenbogen liegt etwa 45 Grad neben dem Körper.'],
@@ -540,11 +542,11 @@ const EX = [
 { id: 'bottomsup', n: 'Drücken mit Kugel nach oben', en: 'Bottoms-Up Press', c: 'push', l: 3, side: 1, m: 'Schulterstabilität, Griffkraft, Trizeps', th: 0,
   st: ['Halte den Griff fest, die Kugel steht senkrecht über der Faust. Der Ellenbogen ist nah am Körper.', 'Drück langsam nach oben und halte die Kugel im Gleichgewicht.', 'Senk den Arm ebenso langsam ab.'],
   tip: ['Deutlich leichter beginnen als beim Schulterdrücken.', 'Wenn die Kugel kippt, lass sie nach außen fallen und geh aus dem Weg.'],
-  f: [{ hn: [105, .42], hf: FREE, b: { on: 'n', k: 180 }, s: 0, hold: 500, d: 900 }, { hn: [180, .95], b: { on: 'n', k: 180 }, s: 1, hold: 600, d: 1800 }, { hn: [150, .64], s: 2, d: 900, ease: 'in' }] },
+  f: [{ hn: [105, .42], hf: FREE, b: { on: 'n', k: 180 }, s: 0, hold: 500, d: 900 }, { hn: [180, .995], b: { on: 'n', k: 180 }, s: 1, hold: 600, d: 1800 }, { hn: [150, .64], s: 2, d: 900, ease: 'in' }] },
 { id: 'triceps', n: 'Trizepsstrecken über Kopf', en: 'Overhead Triceps Extension', c: 'push', l: 1, m: 'Trizeps, Schultern', th: 1,
   st: ['Halte die Kugel mit beiden Händen gestreckt über dem Kopf.', 'Beug nur die Ellenbogen und senk die Kugel hinter den Kopf.', 'Streck die Arme wieder ganz nach oben.'],
   tip: ['Die Oberarme bleiben neben den Ohren.', 'Bauch fest, damit der Rücken nicht nachgibt.'],
-  f: [{ hn: [180, .93], hf: 'b', b: { on: 'n', k: 180 }, s: 0, hold: 400, d: 600 }, { hn: [238, .44], b: { on: 'n', k: 285 }, s: 1, hold: 300, d: 1300 }, { hn: [204, .74], b: { on: 'n', k: 215 }, s: 2, d: 600, ease: 'in' }] },
+  f: [{ hn: [180, .99], hf: 'b', b: { on: 'n', k: 180 }, s: 0, hold: 400, d: 600 }, { hn: [238, .44], b: { on: 'n', k: 285 }, s: 1, hold: 300, d: 1300 }, { hn: [204, .74], b: { on: 'n', k: 215 }, s: 2, d: 600, ease: 'in' }] },
 
 /* ---------- Ziehen ---------- */
 { id: 'row', n: 'Einarmiges Rudern', en: 'One-Arm Row', c: 'pull', l: 1, side: 1, m: 'Breiter Rücken, hintere Schulter, Bizeps', th: 1,
@@ -554,7 +556,7 @@ const EX = [
 { id: 'highpull', n: 'High Pull', en: 'Sumo Deadlift High Pull', c: 'pull', l: 2, m: 'Gesäß, oberer Rücken, Schultern', th: 1,
   st: ['Steh breit über der Kugel, geh in Hüfte und Knie und greif mit beiden Händen zu.', 'Streck dich kraftvoll und zieh die Kugel mit dem Schwung bis zur Brust. Die Ellenbogen führen nach oben.', 'Lass die Kugel nah am Körper sinken und geh wieder tief.'],
   tip: ['Erst Beine und Hüfte, dann die Arme.', 'Ellenbogen höchstens etwas über Schulterhöhe.'],
-  f: [{ hip: [-20, 46], t: 50, hn: [-12, 1], hf: 'b', b: { on: 'n', k: 0 }, s: 0, hold: 300, d: 700 }, { hip: [1, 75], t: -2, hn: [52, .4], en: -.8, ef: -.8, b: { on: 'n', k: 12 }, s: 1, d: 650, hold: 250, ease: 'out' }, { hip: [-3, 72], t: 8, hn: [12, .93], en: 1, ef: 1, b: { on: 'n', k: 4 }, s: 2, d: 550, ease: 'in' }] },
+  f: [{ hip: [-20, 46], t: 50, hn: [-12, 1], hf: 'b', b: { on: 'n', k: 0 }, s: 0, hold: 300, d: 700 }, { hip: [1, 75.8], t: -2, hn: [52, .4], en: -.8, ef: -.8, b: { on: 'n', k: 12 }, s: 1, d: 650, hold: 250, ease: 'out' }, { hip: [-3, 72], t: 8, hn: [12, .93], en: 1, ef: 1, b: { on: 'n', k: 4 }, s: 2, d: 550, ease: 'in' }] },
 { id: 'curl', n: 'Bizeps-Curl', en: 'Biceps Curl', c: 'pull', l: 1, m: 'Bizeps, Unterarme', th: 1,
   st: ['Steh aufrecht und halte die Kugel mit beiden Händen seitlich am Griff. Die Arme sind lang.', 'Beug die Ellenbogen und führ die Kugel zur Brust.', 'Senk sie langsam wieder ab.'],
   tip: ['Die Ellenbogen bleiben seitlich am Körper.', 'Keinen Schwung aus dem Rücken holen.'],
@@ -576,15 +578,15 @@ const EX = [
 { id: 'plankdrag', n: 'Stütz mit Durchziehen', en: 'Plank Drag', c: 'core', l: 2, view: 'top', m: 'Gerader und schräger Bauch, Schultern', th: 1,
   st: ['Geh in den hohen Stütz. Die Kugel liegt neben dir auf Brusthöhe.', 'Greif mit der gegenüberliegenden Hand unter dem Körper hindurch und zieh die Kugel auf die andere Seite.', 'Setz die Hand wieder auf und wiederhole mit dem anderen Arm.'],
   tip: ['Hüfte und Schultern bleiben ruhig und parallel zum Boden.', 'Füße breiter stellen, wenn du kippst.'],
-  f: [{ hip: [0, 75], ln: [16, 6, 0], lf: [-16, 6, 0], hn: { c: [18, 17] }, hf: { c: [-18, 17] }, en: 1, ef: 1, b: { on: [34, 100], k: 0 }, z: 'back', s: 0, hold: 300, d: 500 }, { hf: { x: 34, y: 100 }, s: 1, d: 600 }, { hf: { x: -34, y: 100 }, b: { on: [-34, 100], k: 0 }, s: 1, d: 900 }, { hf: { c: [-18, 17] }, s: 2, d: 500, hold: 300 }, { hn: { x: -34, y: 100 }, s: 1, d: 600 }, { hn: { x: 34, y: 100 }, b: { on: [34, 100], k: 0 }, s: 1, d: 900 }] },
+  f: [{ hip: [0, 75.8], ln: [16, 6, 0], lf: [-16, 6, 0], hn: { c: [18, 17] }, hf: { c: [-18, 17] }, en: 1, ef: 1, b: { on: [34, 100], k: 0 }, z: 'back', s: 0, hold: 300, d: 500 }, { hf: { x: 34, y: 100 }, s: 1, d: 600 }, { hf: { x: -34, y: 100 }, b: { on: [-34, 100], k: 0 }, s: 1, d: 900 }, { hf: { c: [-18, 17] }, s: 2, d: 500, hold: 300 }, { hn: { x: -34, y: 100 }, s: 1, d: 600 }, { hn: { x: 34, y: 100 }, b: { on: [34, 100], k: 0 }, s: 1, d: 900 }] },
 { id: 'carry', n: 'Koffertragen', en: 'Suitcase Carry', c: 'core', l: 1, side: 1, walk: -72, time: 1, m: 'Seitlicher Rumpf, Griffkraft, Schultern', th: 0, ease: 'lin',
   st: ['Heb die Kugel mit einer Hand seitlich vom Boden auf.', 'Geh mit ruhigen, kurzen Schritten und bleib ganz aufrecht.', 'Stell die Kugel ab und wechsle die Seite.'],
   tip: ['Nicht zur Kugel und nicht von ihr weg lehnen.', 'Schulter tief, ruhig weiteratmen.'],
-  f: [{ hip: [0, 72.5], ln: [18, 5, 14], lf: [-19, 10, -38], hn: [0, .992], hf: [22, .92], b: { on: 'n', k: 0 }, s: 1, d: 330 }, { hip: [0, 75], ln: [0, 4, 0], lf: [2, 13, -18], hf: [-3, .95], s: 1, d: 330 }, { hip: [0, 72.5], ln: [-19, 10, -38], lf: [18, 5, 14], hf: [-26, .95], s: 1, d: 330 }, { hip: [0, 75], ln: [2, 13, -18], lf: [0, 4, 0], hf: [-3, .95], s: 1, d: 330 }] },
+  f: [{ hip: [0, 72.5], ln: [18, 5, 14], lf: [-19, 10, -38], hn: [0, .992], hf: [22, .92], b: { on: 'n', k: 0 }, s: 1, d: 330 }, { hip: [0, 75.8], ln: [0, 4, 0], lf: [2, 13, -18], hf: [-3, .95], s: 1, d: 330 }, { hip: [0, 72.5], ln: [-19, 10, -38], lf: [18, 5, 14], hf: [-26, .95], s: 1, d: 330 }, { hip: [0, 75.8], ln: [2, 13, -18], lf: [0, 4, 0], hf: [-3, .95], s: 1, d: 330 }] },
 { id: 'rackcarry', n: 'Gehen mit Kugel an der Schulter', en: 'Rack Walk', c: 'core', l: 2, side: 1, walk: -72, time: 1, m: 'Rumpf, oberer Rücken, Atmung', th: 0, ease: 'lin',
   st: ['Bring die Kugel in die Rack-Position an die Schulter.', 'Geh aufrecht mit ruhigen Schritten. Der Ellenbogen bleibt am Körper.', 'Setz die Kugel sicher ab und wechsle die Seite.'],
   tip: ['Die Rippen unten halten, nicht nach hinten lehnen.', 'Das Handgelenk bleibt gerade.'],
-  f: [{ hip: [0, 72.5], ln: [18, 5, 14], lf: [-19, 10, -38], hn: RACK, hf: [22, .92], b: { on: 'n', k: RK }, s: 1, d: 330 }, { hip: [0, 75], ln: [0, 4, 0], lf: [2, 13, -18], hf: [-3, .95], s: 1, d: 330 }, { hip: [0, 72.5], ln: [-19, 10, -38], lf: [18, 5, 14], hf: [-26, .95], s: 1, d: 330 }, { hip: [0, 75], ln: [2, 13, -18], lf: [0, 4, 0], hf: [-3, .95], s: 1, d: 330 }] },
+  f: [{ hip: [0, 72.5], ln: [18, 5, 14], lf: [-19, 10, -38], hn: RACK, hf: [22, .92], b: { on: 'n', k: RK }, s: 1, d: 330 }, { hip: [0, 75.8], ln: [0, 4, 0], lf: [2, 13, -18], hf: [-3, .95], s: 1, d: 330 }, { hip: [0, 72.5], ln: [-19, 10, -38], lf: [18, 5, 14], hf: [-26, .95], s: 1, d: 330 }, { hip: [0, 75.8], ln: [2, 13, -18], lf: [0, 4, 0], hf: [-3, .95], s: 1, d: 330 }] },
 { id: 'figure8', n: 'Achterkreisen', en: 'Figure 8', c: 'core', l: 2, view: 'front', m: 'Rumpf, Beine, Griffkraft, Koordination', th: 0, ease: 'lin',
   st: ['Steh breit, leicht in den Knien, der Oberkörper ist mit geradem Rücken vorgeneigt. Halte die Kugel vor dir.', 'Reich sie zwischen den Beinen hindurch nach hinten an die andere Hand.', 'Führ sie außen um das Bein nach vorn und reich sie wieder zwischen den Beinen durch.'],
   tip: ['Der Rücken bleibt gerade, auch wenn du tief bist.', 'Langsam beginnen, bis die Übergabe sicher ist.'],
@@ -594,23 +596,23 @@ const EX = [
 { id: 'clean', n: 'Clean', en: 'Clean', c: 'full', l: 2, side: 1, m: 'Gesäß, Rücken, Arme, Koordination', th: 2,
   st: ['Hol wie beim einarmigen Swing zwischen den Beinen Schwung.', 'Streck die Hüfte und führ die Kugel eng am Körper nach oben.', 'Schieb die Hand durch den Griff und lande weich in der Rack-Position an der Schulter.', 'Lass die Kugel nah am Körper fallen und fang sie mit der Hüfte ab.'],
   tip: ['Die Kugel rollt um die Hand, sie schlägt nicht auf den Unterarm.', 'Stell dir vor, du ziehst einen Reißverschluss hoch.'],
-  f: [{ ...BACK, hn: [-46, .998], hf: [-60, .9], b: { on: 'n', k: -56 }, z: 'mid', s: 0, d: 430, ease: 'out', hold: 60 }, { hip: [0, 75], t: 0, hn: [26, .74], hf: [0, .9], b: { on: 'n', k: 14 }, s: 1, d: 380, ease: 'lin' }, { hn: RACK, hf: [15, .9], b: { on: 'n', k: RK }, s: 2, d: 330, ease: 'out', hold: 700 }, { hip: [-2, 74], t: 6, hn: [16, .95], hf: [0, .9], b: { on: 'n', k: 14 }, s: 3, d: 430, ease: 'in' }] },
+  f: [{ ...BACK, hn: [-46, .998], hf: [-60, .9], b: { on: 'n', k: -56 }, z: 'mid', s: 0, d: 430, ease: 'out', hold: 60 }, { hip: [0, 75.8], t: 0, hn: [26, .74], hf: [0, .9], b: { on: 'n', k: 14 }, s: 1, d: 380, ease: 'lin' }, { hn: RACK, hf: [15, .9], b: { on: 'n', k: RK }, s: 2, d: 330, ease: 'out', hold: 700 }, { hip: [-2, 74], t: 6, hn: [16, .95], hf: [0, .9], b: { on: 'n', k: 14 }, s: 3, d: 430, ease: 'in' }] },
 { id: 'snatch', n: 'Snatch', en: 'Snatch', c: 'full', l: 3, side: 1, m: 'Ganzer Körper, Explosivkraft, Ausdauer', th: 3,
   st: ['Hol zwischen den Beinen Schwung wie beim einarmigen Swing.', 'Streck die Hüfte explosiv und führ die Kugel nah am Körper hoch.', 'Stoß die Hand oben durch den Griff, bis der Arm gestreckt ist. Die Kugel legt sich weich auf den Unterarm.', 'Lass die Kugel in einem engen Bogen zurück in den Schwung fallen.'],
   tip: ['Erst lernen, wenn Swing, Clean und Drücken sicher sitzen.', 'Schlägt die Kugel auf, stoß die Hand früher durch.', 'Oben kurz fest und ruhig stehen.'],
-  f: [{ ...BACK, hn: [-48, .998], hf: [-60, .9], b: { on: 'n', k: -58 }, z: 'mid', s: 0, d: 420, ease: 'out', hold: 60 }, { hip: [0, 75], t: 0, hn: [50, .78], hf: [0, .9], b: { on: 'n', k: 42 }, s: 1, d: 380, ease: 'in' }, { hn: [140, .72], b: { on: 'n', k: 170 }, s: 1, d: 260, ease: 'lin' }, { hn: TOP, hf: [12, .9], b: { on: 'n', k: 325 }, s: 2, d: 260, ease: 'out', hold: 800 }, { hn: [120, .8], b: { on: 'n', k: 150 }, s: 3, d: 420, ease: 'in' }, { hip: [-2, 74], t: 6, hn: [20, .998], hf: [0, .9], b: { on: 'n', k: 25 }, s: 3, d: 330, ease: 'lin' }] },
+  f: [{ ...BACK, hn: [-48, .998], hf: [-60, .9], b: { on: 'n', k: -58 }, z: 'mid', s: 0, d: 420, ease: 'out', hold: 60 }, { hip: [0, 75.8], t: 0, hn: [50, .78], hf: [0, .9], b: { on: 'n', k: 42 }, s: 1, d: 380, ease: 'in' }, { hn: [140, .72], b: { on: 'n', k: 170 }, s: 1, d: 260, ease: 'lin' }, { hn: TOP, hf: [12, .9], b: { on: 'n', k: 325 }, s: 2, d: 260, ease: 'out', hold: 800 }, { hn: [120, .8], b: { on: 'n', k: 150 }, s: 3, d: 420, ease: 'in' }, { hip: [-2, 74], t: 6, hn: [20, .998], hf: [0, .9], b: { on: 'n', k: 25 }, s: 3, d: 330, ease: 'lin' }] },
 { id: 'thruster', n: 'Thruster', en: 'Single-Arm Thruster', c: 'full', l: 2, side: 1, m: 'Beine, Gesäß, Schultern, Ausdauer', th: 2,
   st: ['Steh aufrecht, die Kugel liegt in der Rack-Position.', 'Geh tief in die Kniebeuge.', 'Steh explosiv auf und drück die Kugel mit dem Schwung über den Kopf.', 'Senk die Kugel zur Schulter und geh direkt in die nächste Wiederholung.'],
   tip: ['Kniebeuge und Drücken sind eine fließende Bewegung.', 'Die Fersen bleiben am Boden.'],
-  f: [{ hn: RACK, hf: [20, .85], b: { on: 'n', k: RK }, s: 0, hold: 250, d: 700 }, { ...SQ, hf: [80, .9], s: 1, hold: 150, d: 1000 }, { hip: [0, 75], t: 0, hn: TOP, hf: [10, .9], b: { on: 'n', k: TK }, s: 2, d: 800, hold: 500 }, { hn: [130, .45], b: { on: 'n', k: 25 }, s: 3, d: 500, ease: 'in' }] },
+  f: [{ hn: RACK, hf: [20, .85], b: { on: 'n', k: RK }, s: 0, hold: 250, d: 700 }, { ...SQ, hf: [80, .9], s: 1, hold: 150, d: 1000 }, { hip: [0, 75.8], t: 0, hn: TOP, hf: [10, .9], b: { on: 'n', k: TK }, s: 2, d: 800, hold: 500 }, { hn: [130, .45], b: { on: 'n', k: 25 }, s: 3, d: 500, ease: 'in' }] },
 { id: 'situppress', n: 'Aufsitzen und Drücken', en: 'Sit and Press', c: 'full', l: 2, m: 'Bauch, Schultern, Trizeps', th: 2,
   st: ['Leg dich auf den Rücken, die Füße stehen. Halte die Kugel mit beiden Händen auf der Brust.', 'Rolle dich auf, bis du aufrecht sitzt.', 'Drück die Kugel gerade über den Kopf.', 'Hol sie zur Brust zurück und roll Wirbel für Wirbel ab.'],
   tip: ['Die Füße bleiben am Boden.', 'Möglichst ohne Schwung arbeiten.'],
-  f: [{ hip: [-4, 10], t: -90, hd: -92, ln: [36, 4, 0], lf: [39, 4, 0], hn: [120, .5], hf: 'b', en: .3, ef: .3, b: { on: 'n', k: 60 }, s: 0, hold: 350, d: 900 }, { t: -8, hd: 0, hn: [95, .38], en: 1, ef: 1, b: { on: 'n', k: 20 }, s: 1, d: 1200 }, { t: -2, hd: 0, hn: [180, .95], b: { on: 'n', k: 180 }, s: 2, d: 900, hold: 500 }, { t: -8, hd: 0, hn: [95, .38], b: { on: 'n', k: 20 }, s: 3, d: 800 }, { t: -50, hd: -35, hn: [100, .38], b: { on: 'n', k: 35 }, s: 3, d: 700, ease: 'in' }] },
+  f: [{ hip: [-4, 10], t: -90, hd: -92, ln: [36, 4, 0], lf: [39, 4, 0], hn: [120, .5], hf: 'b', en: .3, ef: .3, b: { on: 'n', k: 60 }, s: 0, hold: 350, d: 900 }, { t: -8, hd: 0, hn: [95, .38], en: 1, ef: 1, b: { on: 'n', k: 20 }, s: 1, d: 1200 }, { t: -2, hd: 0, hn: [180, .995], b: { on: 'n', k: 180 }, s: 2, d: 900, hold: 500 }, { t: -8, hd: 0, hn: [95, .38], b: { on: 'n', k: 20 }, s: 3, d: 800 }, { t: -50, hd: -35, hn: [100, .38], b: { on: 'n', k: 35 }, s: 3, d: 700, ease: 'in' }] },
 { id: 'getup', n: 'Türkisches Aufstehen', en: 'Turkish Get-up', c: 'full', l: 3, side: 1, rev: 1, m: 'Ganzer Körper, Schulterstabilität, Beweglichkeit', th: 4,
   st: ['Leg dich auf den Rücken und streck die Kugel nach oben. Das Bein auf dieser Seite ist aufgestellt, das andere liegt gestreckt.', 'Roll dich auf den freien Ellenbogen.', 'Streck den freien Arm und setz dich auf.', 'Heb die Hüfte und führ das gestreckte Bein unter dir zurück, bis das Knie am Boden ist.', 'Richte den Oberkörper in den Halbkniestand auf.', 'Steh auf. Danach gehst du dieselben Schritte rückwärts bis in die Rückenlage.'],
   tip: ['Der Arm mit der Kugel bleibt immer senkrecht, der Blick geht zur Kugel.', 'Nach jedem Schritt kurz anhalten.', 'Zuerst ohne Gewicht oder mit einem Schuh auf der Faust üben.'],
-  f: [{ hip: [0, 10], t: -90, hd: -92, ln: [36, 4, 0], lf: [71, 6, 75], hn: TOP, hf: { x: -4, y: 5 }, ef: .1, b: { on: 'n', k: TK }, s: 0, hold: 700 }, { t: -50, hd: -45, hf: { x: -14, y: 5 }, ef: 1, s: 1, d: 1000, hold: 400 }, { t: -26, hd: -20, hf: { x: -36, y: 5 }, ef: .4, s: 2, d: 800, hold: 400 }, { hip: [3, 32], t: -68, hd: -55, lf: [66, 6, 60], hf: { x: -42, y: 5 }, s: 3, d: 800, hold: 150 }, { hip: [2, 46], t: -74, hd: -55, lf: [-31, 9, -60], hf: { x: -44, y: 5 }, s: 3, d: 1000, hold: 400 }, { hip: [2, 46], t: 0, hd: 0, hf: FREE, ef: 1, s: 4, d: 1000, hold: 400 }, { hip: [32, 75], t: 0, lf: [31, 4, 0], hf: FREE, s: 5, d: 1200, hold: 700 }] }
+  f: [{ hip: [0, 10], t: -90, hd: -92, ln: [36, 4, 0], lf: [71, 6, 75.8], hn: TOP, hf: { x: -4, y: 5 }, ef: .1, b: { on: 'n', k: TK }, s: 0, hold: 700 }, { t: -50, hd: -45, hf: { x: -14, y: 5 }, ef: 1, s: 1, d: 1000, hold: 400 }, { t: -26, hd: -20, hf: { x: -36, y: 5 }, ef: .4, s: 2, d: 800, hold: 400 }, { hip: [3, 32], t: -68, hd: -55, lf: [66, 6, 60], hf: { x: -42, y: 5 }, s: 3, d: 800, hold: 150 }, { hip: [2, 46], t: -74, hd: -55, lf: [-31, 9, -60], hf: { x: -44, y: 5 }, s: 3, d: 1000, hold: 400 }, { hip: [2, 46], t: 0, hd: 0, hf: FREE, ef: 1, s: 4, d: 1000, hold: 400 }, { hip: [32, 75.8], t: 0, lf: [31, 4, 0], hf: FREE, s: 5, d: 1200, hold: 700 }] }
 ];
 
 /* =====================================================================
@@ -707,6 +709,20 @@ function goStep(i) {
   const s = timeline(cur.ex).seg.find(x => x.a.s === i);
   if (s) { cur.t = s.t0; play(false); }
 }
+/* Letzter Eintrag im Verlauf mit dieser Übung */
+function lastDone(ex) {
+  const e = db.log.reduce((a, b) => b.items.some(i => i.ex === ex.id) && (!a || b.at > a.at) ? b : a, null); if (!e) return [];
+  return [el('dt', { textContent: 'Zuletzt' }), el('dd', { textContent: `${e.items.filter(i => i.ex === ex.id).map(done).join(' und ')} mit ${e.kg} kg, ${dDay(e.at)}` })];
+}
+$('dAdd').onclick = () => {
+  const ex = cur.ex, add = p => {
+    const last = p.items[p.items.length - 1];
+    p.items.push(newItem(ex.id, last ? { work: last.work, reps: last.reps, rest: last.rest, mode: ex.time ? 'time' : last.mode } : {}));
+  };
+  const fresh = () => { close(); addPlan(); add(plan); renderItems(); };
+  if (!db.plans.length) return fresh();
+  dialog(ex.n + ' hinzufügen', ...db.plans.map(p => act(p.name, () => { add(p); save(); renderPlans(); $('dAdd').textContent = `Hinzugefügt zu „${p.name}“`; })), act('Neues Training', fresh));
+};
 let opener = null;
 function open(ex) {
   opener = document.activeElement;
@@ -716,7 +732,8 @@ function open(ex) {
   $('dView').textContent = ex.view === 'top' ? 'Ansicht von oben' : ex.view === 'front' ? 'Ansicht von vorn' : '';
   $('dName').textContent = ex.n; $('dEn').textContent = ex.en; $('dEn').hidden = ex.en === ex.n;
   const fact = (k, v) => [el('dt', { textContent: k }), el('dd', { textContent: v })];
-  $('dFacts').replaceChildren(...fact('Stufe', LEVEL[ex.l]), ...fact('Trainiert', ex.m), ...fact('Seiten', ex.side ? 'Beide Seiten nacheinander' : 'Beide Seiten gleichzeitig'));
+  $('dFacts').replaceChildren(...fact('Stufe', LEVEL[ex.l]), ...fact('Trainiert', ex.m), ...fact('Seiten', ex.side ? 'Beide Seiten nacheinander' : 'Beide Seiten gleichzeitig'), ...lastDone(ex));
+  $('dAdd').hidden = !!plan; $('dAdd').textContent = 'Zu einem Training hinzufügen';
   $('dSteps').replaceChildren(...ex.st.map((t, i) => el('li', {}, el('button', { disabled: !timeline(ex).fr.some(x => x.s === i), onclick: () => goStep(i) }, el('span', { textContent: t })))));
   $('dTips').replaceChildren(...ex.tip.map(t => el('li', { textContent: t })));
   $('detail').hidden = false; $('detail').scrollTop = 0; layers();
@@ -795,7 +812,7 @@ function build(p) {
     for (let r = 1; r <= p.rounds; r++) p.items.forEach((it, k) => {
       const ex = byId.get(it.ex), pos = `Runde ${r} von ${p.rounds}, Übung ${k + 1} von ${p.items.length}`;
       (ex.side ? ['r', 'l'] : ['']).forEach((side, n) => {
-        if (n) rest(db.swap, 'Seite wechseln');
+        if (n) rest(p.swap ?? db.swap, 'Seite wechseln');
         ph.push(it.mode === 'time' ? { kind: 'work', dur: it.work, it, side, pos } : { kind: 'work', reps: it.reps, est: it.reps * timeline(ex).T / 1000, it, side, pos });
       });
       if (k < p.items.length - 1) rest(it.rest); else if (r < p.rounds) rest(p.pause, 'Rundenpause');
@@ -813,10 +830,11 @@ const summary = p => {
 
 function planRow(p, go, start) {
   const show = p.items.length > 5 ? 4 : 5;
+  const last = start && db.log.reduce((n, e) => e.plan === p.id ? Math.max(n, e.at) : n, 0);
   const strip = el('span', { className: 'strip' }, ...p.items.slice(0, show).map(i => el('span', {}, thumb(byId.get(i.ex)))));
   if (p.items.length > show) strip.append(el('span', { className: 'more', textContent: '+' + (p.items.length - show) }));
   const play = el('button', { className: 'go', onclick: start }, use('i-play')); play.setAttribute('aria-label', p.name + ' starten');
-  return el('li', {}, el('button', { className: 'plan', onclick: go }, el('b', { textContent: p.name }), el('small', { textContent: summary(p) }), strip), ...(start ? [play] : []));
+  return el('li', {}, el('button', { className: 'plan', onclick: go }, el('b', { textContent: p.name }), el('small', { textContent: summary(p) }), ...(last ? [el('small', { textContent: 'Zuletzt ' + dDay(last) })] : []), strip), ...(start ? [play] : []));
 }
 function renderPlans() {
   $('pEmpty').hidden = !!db.plans.length;
@@ -991,17 +1009,35 @@ async function keepAwake(on) {
 }
 
 let run = null;
-function startRun(p) {
+/* Laufendes Training merken: iOS beendet Apps im Hintergrund. Beim nächsten Öffnen geht es angehalten weiter. */
+const RUNKEY = KEY + '-run';
+function remember() {
+  if (!run || run.end) return; const last = run.ph[run.ph.length - 1];
+  try { localStorage.setItem(RUNKEY, JSON.stringify({ at: Date.now(), p: run.p, i: run.i, el: run.el, total: run.total, start: run.start, n: last.n || 0, ok: run.ph.map(x => x.ok ? 1 : 0), done: run.ph.map(x => x.done ? 1 : 0) })); } catch (e) {}
+}
+function forget() { try { localStorage.removeItem(RUNKEY); } catch (e) {} }
+function resume() {
+  let s; try { s = JSON.parse(localStorage.getItem(RUNKEY)); } catch (e) {}
+  if (!s) return; forget();
+  if (Date.now() - s.at > 12 * 3600e3) return;
+  try { startRun(s.p, s); } catch (e) { console.error(e); if (run) endRun(); }
+}
+function startRun(p, saved) {
   wakeAudio();
-  p = structuredClone(p); // Änderungen am Training wirken nicht auf den laufenden Ablauf
+  p = { ...structuredClone(p), swap: db.swap, prep: db.prep }; // Änderungen am Training wirken nicht auf den laufenden Ablauf
   const ph = build(p); if (!ph.length) return;
-  if (db.prep) ph.unshift({ kind: 'prep', dur: db.prep, name: 'Mach dich bereit', pos: ph[0].pos || '' });
+  if (p.prep) ph.unshift({ kind: 'prep', dur: p.prep, name: 'Mach dich bereit', pos: ph[0].pos || '' });
   run = { start: Date.now(), p, ph, i: 0, el: 0, total: 0, last: Date.now(), paused: false, sec: -1, opener: document.activeElement };
   run.id = setInterval(tick, 100);
   $('run').hidden = false; $('run').classList.remove('end'); $('run').classList.toggle('free', p.format === 'free');
   for (const id of ['rPanel', 'rFig']) $(id).hidden = false; $('rFin').hidden = true; $('rBar').parentNode.hidden = false; $('rSound').style.visibility = $('rEnd').style.visibility = '';
-  layers(); keepAwake(true); soundIcon(); showPause(); phase(); if (ph[0].kind !== 'prep') SOUND.work();
-  $('rPlay').focus({ preventScroll: true });
+  if (saved) {
+    Object.assign(run, { i: Math.min(saved.i, ph.length - 1), el: saved.el, total: saved.total, start: saved.start, paused: true });
+    ph.forEach((x, k) => { x.ok = !!saved.ok[k]; x.done = !!saved.done[k]; if (x.amrap) x.n = saved.n; });
+  }
+  layers(); keepAwake(true); soundIcon(); showPause(); phase();
+  if (saved) $('rNext').textContent = 'Angehalten, tippe auf Start'; else if (ph[0].kind !== 'prep') SOUND.work();
+  $('rName').focus({ preventScroll: true });
 }
 const itemOf = x => x.amrap ? run.p.items[x.n % run.p.items.length] : x.it;
 const kindOf = x => x.done ? 'rest' : x.kind;
@@ -1029,7 +1065,7 @@ function phase() {
     }
     if (!run.raf) animate();
   }
-  paint();
+  paint(); remember();
 }
 function animate() {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
@@ -1073,7 +1109,7 @@ function tick() {
 function showPause() {
   $('rPlayI').setAttribute('href', run.paused ? '#i-play' : '#i-pause'); $('rPlay').setAttribute('aria-label', run.paused ? 'Weiter trainieren' : 'Anhalten');
 }
-function setPause(on) { if (!run || run.end) return; tick(); if (!run || run.end) return; run.paused = on; run.last = Date.now(); showPause(); if (on) $('rNext').textContent = 'Angehalten'; else phase(); }
+function setPause(on) { if (!run || run.end) return; tick(); if (!run || run.end) return; run.paused = on; run.last = Date.now(); showPause(); if (on) remember(); if (on) $('rNext').textContent = 'Angehalten'; else phase(); }
 /* „Geschafft“ und Weiter */
 function advance() {
   const x = run.ph[run.i];
@@ -1117,11 +1153,12 @@ function record(part) {
   const p = run.p, r = results(); if (!r.sets) return null;
   const e = { id: uid(), at: run.start, name: p.format === 'free' ? 'Freier Timer' : p.name.trim() || 'Mein Training', format: p.format, secs: Math.round(run.total / 1000), kg: db.weight, items: r.items, note: '' };
   if (p.format === 'free') e.free = { sets: r.sets, work: p.work, rest: p.rest };
+  if (p.id) e.plan = p.id;
   if (part) e.part = true;
-  db.log.unshift(e); save(); renderLog(); return e;
+  db.log.unshift(e); save(); return e;
 }
 function finish(part) {
-  const x = run.ph[run.ph.length - 1], p = run.p; run.end = true; clearInterval(run.id); keepAwake(false); if (!part) SOUND.end();
+  const x = run.ph[run.ph.length - 1], p = run.p; run.end = true; forget(); clearInterval(run.id); keepAwake(false); if (!part) SOUND.end();
   const e = run.entry = record(part); $('rFinN').hidden = !e; $('rNote').value = '';
   $('rFinT').textContent = part ? 'Gespeichert' : e ? 'Geschafft!' : 'Zu Ende';
   const min = clock(Math.round(run.total / 1000)) + (run.total < 59500 ? ' Sekunden' : ' Minuten');
@@ -1133,7 +1170,7 @@ function finish(part) {
   $('rFinT').focus({ preventScroll: true }); return false;
 }
 function endRun() {
-  if (!run) return; clearInterval(run.id); const o = run.opener; run = null; keepAwake(false);
+  if (!run) return; clearInterval(run.id); const o = run.opener; run = null; keepAwake(false); forget(); renderPlans(); renderLog();
   $('rFig').replaceChildren(); $('run').hidden = true; layers(); if (o && o.isConnected) o.focus({ preventScroll: true });
 }
 function askEnd() {
@@ -1147,9 +1184,9 @@ function askEnd() {
     el('button', { className: 'main', textContent: 'Beenden', onclick: () => { dlg.close(); endRun(); } }),
     el('button', { className: 'main', textContent: 'Weiter', onclick: go })));
 }
-$('rNote').oninput = e => { if (run && run.entry) { run.entry.note = e.target.value; save(); renderLog(); } };
+$('rNote').oninput = e => { if (run && run.entry) { run.entry.note = e.target.value; save(); } };
 $('rEnd').onclick = askEnd; $('rFinB').onclick = endRun; $('eGo').onclick = () => startRun(plan);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && run && !run.end) { tick(); keepAwake(true); wakeAudio(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') return remember(); if (document.visibilityState === 'visible' && run && !run.end) { tick(); keepAwake(true); wakeAudio(); } });
 
 /* ---------- Freier Timer und Einstellungen ---------- */
 const freePlan = () => ({ ...db.free, format: 'free' });
@@ -1169,6 +1206,7 @@ renderTimer();
    ===================================================================== */
 const fmt = o => { const f = new Intl.DateTimeFormat('de-DE', o); return t => f.format(t); };
 const dDay = fmt({ weekday: 'short', day: 'numeric', month: 'short' }), dMonth = fmt({ month: 'long', year: 'numeric' }), dTime = fmt({ hour: '2-digit', minute: '2-digit' }), dFull = fmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const done = i => `${i.sets} × ${i.reps ? reps(i.reps) : sec(i.work)}${i.side ? ' je Seite' : ''}`;
 const mins = s => s < 60 ? s + ' s' : Math.round(s / 60) + ' min';
 const trainings = n => n === 1 ? '1 Training' : n + ' Trainings';
 function renderLog() {
@@ -1190,7 +1228,7 @@ function openEntry(e) {
   $('nDidT').textContent = e.free ? 'Intervalle' : 'Übungen';
   $('nDid').replaceChildren(...(e.free ? [el('li', { textContent: `${e.free.sets} × ${sec(e.free.work)} Belastung, ${e.free.rest ? sec(e.free.rest) + ' Pause' : 'ohne Pause'}` })] : e.items.map(i => {
     const ex = byId.get(i.ex);
-    return el('li', {}, el('span', { className: 'thumb' }, ...(ex ? [thumb(ex)] : [])), el('span', {}, el('b', { textContent: ex ? ex.n : i.ex }), el('small', { textContent: `${i.sets} × ${i.reps ? reps(i.reps) : sec(i.work)}${i.side ? ' je Seite' : ''}` })));
+    return el('li', {}, el('span', { className: 'thumb' }, ...(ex ? [thumb(ex)] : [])), el('span', {}, el('b', { textContent: ex ? ex.n : i.ex }), el('small', { textContent: done(i) })));
   })));
   $('nNote').value = e.note;
   $('entry').hidden = false; $('entry').scrollTop = 0; layers(); $('nName').focus({ preventScroll: true });
@@ -1230,7 +1268,7 @@ function readEntry(e) {
   const items = arr(e.items).filter(i => str(i.ex, 40)).map(i => ({ ex: str(i.ex, 40), sets: num(i.sets, 1, 9999, 1), ...(i.reps ? { reps: num(i.reps, 1, 1000, 1) } : { work: num(i.work, 1, 9999, 1) }), ...(i.side === true ? { side: true } : {}) }));
   const free = e.format === 'free' ? { sets: num(obj(e.free).sets, 1, 9999, 1), work: num(obj(e.free).work, 1, 9999, 1), rest: num(obj(e.free).rest, 0, 9999, 0) } : null;
   if (!items.length && !free) return null;
-  return { id: str(e.id, 60), at, name: str(e.name, 60).trim() || 'Training', format: free ? 'free' : Object.hasOwn(FORMATS, e.format) ? e.format : 'rounds', secs: num(e.secs, 0, 1e6, 0), kg: num(e.kg, 1, 200, 16), items, note: str(e.note, 2000), ...(free ? { free } : {}), ...(e.part === true ? { part: true } : {}) };
+  return { id: str(e.id, 60), at, name: str(e.name, 60).trim() || 'Training', format: free ? 'free' : Object.hasOwn(FORMATS, e.format) ? e.format : 'rounds', secs: num(e.secs, 0, 1e6, 0), kg: num(e.kg, 1, 200, 16), items, note: str(e.note, 2000), ...(free ? { free } : {}), ...(str(e.plan, 60) ? { plan: str(e.plan, 60) } : {}), ...(e.part === true ? { part: true } : {}) };
 }
 function readSettings(d) {
   const f = obj(d.free);
@@ -1271,7 +1309,7 @@ document.querySelectorAll('.data').forEach(b => { b.onclick = () => dialog('Date
   el('button', { className: 'main', textContent: 'Exportieren', onclick: () => { exportData(); dlg.close(); } }),
   el('button', { className: 'main plain', textContent: 'Importieren', onclick: () => { dlg.close(); $('iFile').click(); } })); });
 
-applyWeight(); render(); renderPlans(); renderLog(); layers();
+applyWeight(); render(); renderPlans(); renderLog(); layers(); resume();
 </script>
 </body>
 </html>
