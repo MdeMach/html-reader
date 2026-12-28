@@ -142,6 +142,7 @@ dialog .main{margin:14px 0}
 #timer h2{font-size:21px;font-weight:750;margin:36px 0 4px}
 #timer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.try{display:flex;gap:8px;margin:10px 0 18px} .try button{flex:1;min-height:46px;padding:0 4px;border-radius:14px;background:var(--panel);font-weight:650;font-size:15px;text-align:center}
 .switch input{flex:none;appearance:none;-webkit-appearance:none;width:54px;height:32px;margin:0;border-radius:16px;background:#565d88;position:relative;transition:background .15s}
 .switch input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
 .switch input:checked{background:var(--grad)} .switch input:checked::after{transform:translateX(22px)}
@@ -285,6 +286,7 @@ dialog .err{min-height:1.5em;margin:6px 0 0;color:var(--red);font-weight:600} fo
   <h2>Für alle Trainings</h2>
   <div id="tAll"></div>
   <label class="switch">Signaltöne<input type="checkbox" id="tSound" role="switch"></label>
+  <div id="tTry"><p class="hint">Zum Anhören antippen. Die Signale kommen bei Belastung und Pause.</p><div class="try"><button data-s="half">Halbzeit</button><button data-s="ten">Noch 10 s</button><button data-s="count">Letzte 3 s</button></div></div>
   <p class="hint">Die Töne sind stumm, wenn das iPhone auf lautlos steht.</p>
 </main>
 
@@ -1152,7 +1154,17 @@ function tone(freq, at = 0, len = .12, vol = .5) {
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.setValueAtTime(vol, t + len); g.gain.linearRampToValueAtTime(0, t + len + .06);
   o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len + .08);
 }
-const SOUND = { count: () => tone(660, 0, .09, .4), work: () => tone(1175, 0, .45, .7), rest: () => { tone(520, 0, .16); tone(390, .22, .28); }, end: () => { tone(784); tone(988, .18); tone(1319, .36, .6, .7); } };
+/* Halbzeit: zwei Töne. Noch 10 Sekunden: drei schnelle hohe Töne. Letzte 3 Sekunden: ein Ton je Sekunde. */
+const SOUND = { half: () => { tone(740, 0, .16, .6); tone(740, .28, .16, .6); }, ten: () => { tone(1319, 0, .07, .6); tone(1319, .14, .07, .6); tone(1319, .28, .07, .6); }, count: () => tone(660, 0, .14, .6), work: () => tone(1175, 0, .45, .7), rest: () => { tone(520, 0, .16); tone(390, .22, .28); }, end: () => { tone(784); tone(988, .18); tone(1319, .36, .6, .7); } };
+
+/* Welche Ansage fällt zwischen from und to (ms seit Beginn des Abschnitts)? Gilt für Belastung und Pause.
+   Unter 10 s Dauer gibt es nur den Countdown. Fällt die Halbzeit fast mit den letzten 10 s zusammen, zählt die Halbzeit. */
+function cue(x, from, to) {
+  if (!x.dur || x.kind === 'prep' || x.dur < 10) return '';
+  const hit = t => from < t && to >= t, half = x.dur / 2, ten = x.dur - 10;
+  if (hit(half * 1000)) return 'half';
+  return ten > 0 && Math.abs(half - ten) >= 1.5 && hit(ten * 1000) ? 'ten' : '';
+}
 
 let lock = null;
 async function keepAwake(on) {
@@ -1247,7 +1259,7 @@ function tick() {
   if (!run || run.end) return;
   const now = Date.now(), dt = Math.max(0, now - run.last); run.last = now;
   if (run.paused) return;
-  const x = run.ph[run.i]; run.el += dt;
+  const x = run.ph[run.i], from = run.el; run.el += dt;
   if (x.kind !== 'prep') run.total += dt; // Vorbereitung zählt nicht zur Trainingszeit
   if (x.dur && run.el >= x.dur * 1000) {
     x.ok = true;
@@ -1257,7 +1269,7 @@ function tick() {
     if (step(1, over)) { phase(); SOUND[run.ph[run.i].kind === 'work' ? 'work' : 'rest'](); }
     return;
   }
-  if (x.dur) { const s = Math.ceil(x.dur - run.el / 1000); if (s !== run.sec) { run.sec = s; if (s <= 3 && s > 0) SOUND.count(); } }
+  if (x.dur) { const s = Math.ceil(x.dur - run.el / 1000); if (s !== run.sec) { run.sec = s; if (s <= 3 && s > 0) SOUND.count(); } const c = dt < 1500 && cue(x, from, run.el); if (c) SOUND[c](); }
   paint();
 }
 function showPause() {
@@ -1282,9 +1294,13 @@ $('rPrev').onclick = () => {
   phase(); if (run.paused) $('rNext').textContent = 'Angehalten';
 };
 $('rPlay').onclick = () => { wakeAudio(); setPause(!run.paused); };
-function soundIcon() { $('rSoundI').setAttribute('href', db.sound ? '#i-sound' : '#i-mute'); $('rSound').setAttribute('aria-label', db.sound ? 'Töne ausschalten' : 'Töne einschalten'); $('tSound').checked = db.sound; }
+function soundIcon() { $('rSoundI').setAttribute('href', db.sound ? '#i-sound' : '#i-mute'); $('rSound').setAttribute('aria-label', db.sound ? 'Töne ausschalten' : 'Töne einschalten'); $('tSound').checked = db.sound; $('tTry').hidden = !db.sound; }
 function setSound(on) { db.sound = on; save(); soundIcon(); if (on) { wakeAudio(); setTimeout(SOUND.count, 80); } }
 $('rSound').onclick = () => setSound(!db.sound);
+$('tTry').onclick = e => {
+  const k = e.target.dataset.s; if (!k) return; wakeAudio();
+  setTimeout(() => { if (k === 'count') [0, 1, 2].forEach(t => tone(660, t, .14, .6)); else SOUND[k](); }, 80);
+};
 $('tSound').onchange = e => setSound(e.target.checked);
 
 /* Was wirklich geschafft wurde: nur abgeschlossene Phasen zählen, übersprungene nicht. */
