@@ -176,6 +176,13 @@ async function shareFile(file) {
   const a = el('a', { href: URL.createObjectURL(file), download: file.name }); document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
+/* Datei aus einem geöffneten Dokument. Der eigene Tipp ist nötig, weil iOS das Teilen-Menü nur direkt nach einer Berührung öffnet. */
+function offerDownload(v) {
+  if (!v || !(v.blob instanceof Blob)) return toast('Die Datei konnte nicht erstellt werden.');
+  const name = String(v.name).replace(/[\\/:*?"<>|\u0000-\u001f]/g, '-').slice(0, 120) || 'Datei';
+  const file = new File([v.blob], name, { type: v.blob.type });
+  show(h2('Datei sichern'), el('p', { textContent: `${name}, ${size(file.size)}. Speichere sie zum Beispiel in iCloud Drive.` }), el('div', { className: 'btns' }, el('button', { textContent: 'Abbrechen', onclick: () => sheet.close() }), el('button', { className: 'go', textContent: 'Sichern', onclick: () => { sheet.close(); shareFile(file); } })));
+}
 async function backup() {
   if (!files.length) return toast('Es gibt noch keine Dateien zum Sichern.');
   const items = [];
@@ -244,6 +251,7 @@ addEventListener('message', e => {
   else if (t === 'scroll' && v >= 0 && v <= 1) { doc.f.pos = v; setPos(v); clearTimeout(posTimer); const f = doc.f; posTimer = setTimeout(() => saveMeta(f), 400); }
   else if (t === 'store' && v && typeof v === 'object') { doc.store = v; const id = doc.f.id; tx(['store'], 'readwrite', o => { o.put(v, id); }).catch(fail); }
   else if (t === 'find' && Array.isArray(v)) $('fcount').textContent = !$('fq').value.trim() ? '' : v[1] ? `${+v[0]} von ${+v[1]}` : 'Keine Treffer';
+  else if (t === 'download') offerDownload(v);
   else if (t === 'missing') toast('Dieser Link führt zu einer Datei, die hier nicht vorhanden ist.');
 });
 function applyLook() {

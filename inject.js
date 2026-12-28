@@ -63,10 +63,21 @@ function readerInject(cfg) {
     send('ready');
   });
 
+  /* Downloads: Aus der Sandbox heraus speichert iOS nicht zuverlässig, deshalb übernimmt die App. */
+  function handOver(a) {
+    const h = a.href;
+    if (!a.hasAttribute('download') || !/^(blob|data):/i.test(h)) return false;
+    fetch(h).then(r => r.blob()).then(blob => send('download', { name: a.getAttribute('download') || 'Datei', blob })).catch(() => send('download', null));
+    return true;
+  }
+  const click = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () { if (this.isConnected || !handOver(this)) click.call(this); };
+
   /* Links und Formulare */
   addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]');
     if (!a || e.defaultPrevented) return;
+    if (handOver(a)) return e.preventDefault();
     const h = a.getAttribute('href').trim();
     if (h[0] === '#') {
       e.preventDefault();

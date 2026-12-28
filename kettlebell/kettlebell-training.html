@@ -124,7 +124,7 @@ dialog .main{margin:14px 0}
 #timer h2{font-size:21px;font-weight:750;margin:36px 0 4px}
 #timer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
-.switch input{appearance:none;-webkit-appearance:none;width:54px;height:32px;margin:0;border-radius:16px;background:var(--far);position:relative;transition:background .15s}
+.switch input{flex:none;appearance:none;-webkit-appearance:none;width:54px;height:32px;margin:0;border-radius:16px;background:var(--far);position:relative;transition:background .15s}
 .switch input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
 .switch input:checked{background:var(--ink)} .switch input:checked::after{transform:translateX(22px);background:var(--bg)}
 
@@ -171,6 +171,9 @@ textarea::placeholder{color:var(--soft);opacity:1}
 .main.red{margin-top:30px;background:none;color:#c22f25} @media (prefers-color-scheme:dark){.main.red{color:#ff8076}}
 #run.end{overflow-y:auto} .rend .nlabel{text-align:left;font-size:17px;margin-top:0} .rend textarea{width:min(82vw,400px);margin-bottom:18px;text-align:left}
 
+.data{min-height:44px;padding:0 18px;border-radius:22px;background:var(--stage);font-weight:650}
+dialog .switch{border-top:1px solid var(--line)} dialog ul{margin:0 0 16px;padding-left:20px} dialog li{margin:4px 0}
+
 dialog{width:min(100%,480px);max-width:none;margin:auto auto 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgb(8 11 14/.5)}
 dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(--soft);font-size:16px}
@@ -205,7 +208,7 @@ dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(-
 </main>
 
 <main id="plans" class="wrap" hidden>
-  <header class="top"><h1>Trainings</h1></header>
+  <header class="top"><h1>Trainings</h1><button class="data">Daten</button></header>
   <p class="lead" id="pEmpty">Stell dir ein Training aus deinen Übungen zusammen oder beginne mit einer Vorlage.</p>
   <button class="main" id="btnNew">Neues Training</button>
   <ul class="plans" id="pList"></ul>
@@ -221,7 +224,7 @@ dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(-
 </nav>
 
 <main id="log" class="wrap" hidden>
-  <header class="top"><h1>Verlauf</h1></header>
+  <header class="top"><h1>Verlauf</h1><button class="data">Daten</button></header>
   <p class="week" id="lWeek"></p>
   <div id="lList"></div>
 </main>
@@ -315,6 +318,7 @@ dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(-
   <div class="bells" id="bells"></div>
 </dialog>
 
+<input type="file" id="iFile" accept=".json,application/json" hidden>
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
 
 <script>
@@ -619,7 +623,7 @@ let db = { v: 1, weight: 16, plans: [], log: [], prep: 10, swap: 5, sound: true,
 try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) db = { ...db, ...d }; } catch (e) {}
 if (!Array.isArray(db.plans)) db.plans = [];
 if (!Array.isArray(db.log)) db.log = [];
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { return false; } };
 
 const PINK = '#f078ae', BLUE = '#3f9bea', YEL = '#f2b90c', PUR = '#a987ee', GRN = '#3bb273', ORG = '#f58a32', RED = '#ee6055';
 const BELLS = [[4, '#a9b4be'], [6, '#a9b4be'], [8, PINK], [10, PINK], [12, BLUE], [14, BLUE], [16, YEL], [18, YEL], [20, PUR], [22, PUR], [24, GRN], [28, ORG], [32, RED]];
@@ -1151,11 +1155,14 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 const freePlan = () => ({ ...db.free, format: 'free' });
 const freeTotal = () => { $('tTotal').textContent = `Insgesamt ${sec(duration(freePlan()))}`; };
 const fs = (label, key, ...a) => stepper(label, () => db.free[key], v => { db.free[key] = v; save(); freeTotal(); }, ...a);
+function renderTimer() {
 $('tSets').replaceChildren(fs('Belastung', 'work', 5, 900, 5, sec), fs('Pause', 'rest', 0, 600, 5, sec), fs('Runden', 'rounds', 1, 50, 1, v => v));
 const gs = (label, key) => stepper(label, () => db[key], v => { db[key] = v; save(); renderPlans(); }, 0, 60, 5, v => v ? sec(v) : 'aus');
 $('tAll').replaceChildren(gs('Vorbereitung vor dem Start', 'prep'), gs('Zeit zum Seitenwechsel', 'swap'));
-$('tGo').onclick = () => startRun(freePlan());
 freeTotal(); soundIcon();
+}
+$('tGo').onclick = () => startRun(freePlan());
+renderTimer();
 
 /* =====================================================================
    6. VERLAUF
@@ -1195,6 +1202,74 @@ $('nKg').onchange = e => { entry.kg = +e.target.value; save(); };
 $('nDel').onclick = () => dialog('Eintrag löschen?', el('p', { textContent: `„${entry.name}“ vom ${dDay(entry.at)} wird endgültig entfernt.` }), el('div', { className: 'pair' },
   el('button', { className: 'main', textContent: 'Abbrechen', onclick: () => dlg.close() }),
   el('button', { className: 'main', textContent: 'Löschen', onclick: () => { db.log = db.log.filter(e => e !== entry); save(); dlg.close(); closeEntry(); } })));
+
+/* =====================================================================
+   7. EXPORT UND IMPORT
+   Datei: { app, version, exported, data: { weight, prep, swap, sound, free, plans, log } }
+   Beim Import kommt nur dazu, was noch fehlt (Vergleich über id). Alle Werte werden geprüft.
+   ===================================================================== */
+const APP = 'kettlebell-training', SETTINGS = ['weight', 'prep', 'swap', 'sound', 'free'];
+function exportData() {
+  const d = new Date(), day = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+  const data = Object.fromEntries([...SETTINGS, 'plans', 'log'].map(k => [k, db[k]]));
+  const url = URL.createObjectURL(new Blob([JSON.stringify({ app: APP, version: 1, exported: d.toISOString(), data }, null, 1)], { type: 'application/json' }));
+  const a = el('a', { href: url, download: `kettlebell-${day}.json` }); a.hidden = true;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+const num = (v, min, max, def) => typeof v === 'number' && isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : def;
+const str = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
+const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+const arr = v => Array.isArray(v) ? v.map(obj) : [];
+function readPlan(p) {
+  const items = arr(p.items).filter(i => byId.has(i.ex)).map(i => ({ ex: i.ex, mode: i.mode === 'reps' && !byId.get(i.ex).time ? 'reps' : 'time', work: num(i.work, 5, 900, 40), reps: num(i.reps, 1, 100, 10), rest: num(i.rest, 0, 600, 20) }));
+  if (!str(p.id, 60) || !items.length) return null;
+  return { id: str(p.id, 60), name: str(p.name, 60).trim() || 'Mein Training', format: Object.hasOwn(FORMATS, p.format) ? p.format : 'rounds', rounds: num(p.rounds, 1, 20, 3), pause: num(p.pause, 0, 600, 60), sets: num(p.sets, 1, 20, 8), on: num(p.on, 5, 120, 20), off: num(p.off, 5, 120, 10), minutes: num(p.minutes, 1, 60, 12), items };
+}
+function readEntry(e) {
+  const at = num(e.at, 1, 4e12, 0); if (!str(e.id, 60) || !at) return null;
+  const items = arr(e.items).filter(i => str(i.ex, 40)).map(i => ({ ex: str(i.ex, 40), sets: num(i.sets, 1, 9999, 1), ...(i.reps ? { reps: num(i.reps, 1, 1000, 1) } : { work: num(i.work, 1, 9999, 1) }), ...(i.side === true ? { side: true } : {}) }));
+  const free = e.format === 'free' ? { sets: num(obj(e.free).sets, 1, 9999, 1), work: num(obj(e.free).work, 1, 9999, 1), rest: num(obj(e.free).rest, 0, 9999, 0) } : null;
+  if (!items.length && !free) return null;
+  return { id: str(e.id, 60), at, name: str(e.name, 60).trim() || 'Training', format: free ? 'free' : Object.hasOwn(FORMATS, e.format) ? e.format : 'rounds', secs: num(e.secs, 0, 1e6, 0), kg: num(e.kg, 1, 200, 16), items, note: str(e.note, 2000), ...(free ? { free } : {}), ...(e.part === true ? { part: true } : {}) };
+}
+function readSettings(d) {
+  const f = obj(d.free);
+  return { weight: BELLS.some(b => b[0] === d.weight) ? d.weight : db.weight, prep: num(d.prep, 0, 60, db.prep), swap: num(d.swap, 0, 60, db.swap), sound: typeof d.sound === 'boolean' ? d.sound : db.sound, free: { work: num(f.work, 5, 900, db.free.work), rest: num(f.rest, 0, 600, db.free.rest), rounds: num(f.rounds, 1, 50, db.free.rounds) } };
+}
+const okBtn = t => el('button', { className: 'main', textContent: t, onclick: () => dlg.close() });
+const tell = (title, text) => dialog(title, el('p', { textContent: text }), okBtn('OK'));
+const entries = n => n === 1 ? '1 Eintrag' : n + ' Einträge';
+async function importFile(file) {
+  let f; try { f = JSON.parse(await file.text()); } catch (e) {}
+  if (!f || f.app !== APP || !f.data || typeof f.data !== 'object') return tell('Import nicht möglich', 'Das ist keine Sicherung dieser App. Wähle eine Datei, die du hier exportiert hast.');
+  if (!(f.version <= 1)) return tell('Import nicht möglich', 'Die Sicherung stammt aus einer neueren Fassung der App. Lade zuerst die neue Fassung.');
+  let known = 0, bad = 0;
+  const fresh = (list, have, read) => {
+    const ids = new Set(have.map(x => x.id)), out = [];
+    for (const raw of arr(list)) { const x = read(raw); if (!x) bad++; else if (ids.has(x.id)) known++; else { ids.add(x.id); out.push(x); } }
+    return out;
+  };
+  const plans = fresh(f.data.plans, db.plans, readPlan), log = fresh(f.data.log, db.log, readEntry);
+  const box = el('input', { type: 'checkbox', checked: !db.plans.length && !db.log.length }); box.setAttribute('role', 'switch');
+  const li = t => el('li', { textContent: t });
+  dialog('Daten importieren', el('ul', {},
+    li(plans.length ? trainings(plans.length) + (plans.length === 1 ? ' kommt dazu' : ' kommen dazu') : 'Keine neuen Trainings'),
+    li(log.length ? entries(log.length) + (log.length === 1 ? ' kommt' : ' kommen') + ' in den Verlauf' : 'Keine neuen Einträge im Verlauf'),
+    ...(known ? [li(`${known} schon vorhanden, ${known === 1 ? 'bleibt' : 'bleiben'} unverändert`)] : []),
+    ...(bad ? [li(`${bad} fehlerhaft, ${bad === 1 ? 'wird' : 'werden'} ausgelassen`)] : [])),
+    el('label', { className: 'switch' }, 'Gewicht und Timer-Einstellungen übernehmen', box),
+    el('div', { className: 'pair' }, el('button', { className: 'main', textContent: 'Abbrechen', onclick: () => dlg.close() }),
+      el('button', { className: 'main', textContent: 'Importieren', onclick: () => {
+        const old = db; db = { ...db, ...(box.checked ? readSettings(f.data) : {}), plans: [...db.plans, ...plans], log: [...db.log, ...log].sort((a, b) => b.at - a.at) };
+        if (!save()) { db = old; return tell('Import nicht möglich', 'Der Speicher reicht nicht aus. Es wurde nichts geändert.'); }
+        applyWeight(); renderTimer(); renderPlans(); renderLog(); dlg.close();
+      } })));
+}
+$('iFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) importFile(f); };
+document.querySelectorAll('.data').forEach(b => { b.onclick = () => dialog('Daten',
+  el('p', { textContent: `Die Sicherung enthält ${trainings(db.plans.length)}, ${entries(db.log.length)} im Verlauf und deine Einstellungen. Beim Import bleibt alles Vorhandene erhalten.` }),
+  el('button', { className: 'main', textContent: 'Exportieren', onclick: () => { exportData(); dlg.close(); } }),
+  el('button', { className: 'main plain', textContent: 'Importieren', onclick: () => { dlg.close(); $('iFile').click(); } })); });
 
 applyWeight(); render(); renderPlans(); renderLog(); layers();
 </script>
