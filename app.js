@@ -224,7 +224,7 @@ function mount() {
   const cut = m ? m[0].length : 0;
   const frame = el('iframe', { title: f.title });
   frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads');
-  frame.setAttribute('allow', 'fullscreen; clipboard-write; autoplay');
+  frame.setAttribute('allow', 'fullscreen; clipboard-write; autoplay; screen-wake-lock *');
   frame.srcdoc = src.slice(0, cut) + script + src.slice(cut);
   doc.frame = frame; doc.booted = false;
   $('stage').replaceChildren(frame);

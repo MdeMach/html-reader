@@ -115,6 +115,45 @@ svg.fig{display:block;width:100%;height:100%}
 .pair .main{flex:1;padding:0 10px} .pair .main:first-child,.main.plain{background:var(--stage);color:var(--ink)}
 dialog .main{margin:14px 0}
 
+.plans li{position:relative} .plan b{padding-right:60px} .plan small{padding-right:60px}
+.go{position:absolute;top:14px;right:0;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--bell);color:var(--on)}
+.go svg{width:22px;height:22px}
+#edit .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.seg.four button{font-size:15px;padding:0}
+.hint{margin:4px 0 8px;font-size:15px;color:var(--soft)}
+#timer h2{font-size:21px;font-weight:750;margin:36px 0 4px}
+#timer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.switch input{appearance:none;-webkit-appearance:none;width:54px;height:32px;margin:0;border-radius:16px;background:var(--far);position:relative;transition:background .15s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch input:checked{background:var(--ink)} .switch input:checked::after{transform:translateX(22px);background:var(--bg)}
+
+#run{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;background:var(--stage);--veil:rgb(125 140 155/.2)}
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left))}
+.rtop span{font-weight:650;font-variant-numeric:tabular-nums;text-align:center}
+.rbar{height:5px;margin:0 18px;border-radius:3px;background:var(--line);overflow:hidden}
+.rbar i{display:block;height:100%;width:0;background:var(--ink)}
+.rfig{flex:1;min-height:0;padding:4px 0} .rfig.flip svg{transform:scaleX(-1)}
+.rpanel{flex:none;padding:16px max(18px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));text-align:center;background:var(--bg);border-radius:26px 26px 0 0}
+#run.work .rpanel{background:var(--bell);color:var(--on);--veil:rgb(20 24 29/.13)}
+#run.free .rfig{display:none} #run.free .rpanel{flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:14px}
+#run.free .big{font-size:min(44vw,34vh)}
+.rpanel h2{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.rsub{min-height:1.45em;margin:2px 0 0;font-weight:600}
+.big{font:800 min(29vw,17vh)/1 ui-rounded,-apple-system,system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.rnext{min-height:1.45em;margin:0 0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rdone{display:block;width:100%;max-width:440px;min-height:58px;margin:0 auto 12px;border-radius:29px;background:var(--ink);color:var(--bg);font-weight:750;font-size:19px;text-align:center}
+#run.work .rdone{background:var(--on);color:#fff}
+.rctl{display:flex;justify-content:center;align-items:center;gap:22px}
+.rctl button{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--veil)}
+.rctl button:nth-child(2){width:74px;height:74px} .rctl svg{width:26px;height:26px} .rctl button:nth-child(2) svg{width:34px;height:34px}
+.rend{margin:auto;padding:24px;text-align:center} .rend svg{width:110px;height:110px;color:var(--bell)}
+.rend h2{font-size:36px;font-weight:800;margin-top:14px} .rend p{font-size:19px;margin:8px 0 28px} .rend .main{min-width:240px}
+@media (orientation:landscape) and (max-height:560px){
+  #run:not(.free):not(.end){display:grid;grid-template:auto auto 1fr/1fr 1.1fr} .rtop,.rbar{grid-column:1/-1}
+  .rpanel{border-radius:26px 0 0 0;padding-top:10px;overflow-y:auto} .big{font-size:24vh}
+}
+
 dialog{width:min(100%,480px);max-width:none;margin:auto auto 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgb(8 11 14/.5)}
 dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(--soft);font-size:16px}
@@ -130,6 +169,11 @@ dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(-
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="2.200"/><circle cx="12" cy="12" r="2.200"/><circle cx="19" cy="12" r="2.200"/></g></symbol>
   <symbol id="i-grab" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 4.500v15l11-7.500zM17 4.500h3v15h-3z" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 4.500v15L8 12zM4 4.500h3v15H4z" fill="currentColor"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4.500v-15L7 9z" fill="currentColor"/><path d="M15.500 8.500a5 5 0 0 1 0 7M18.300 5.700a9 9 0 0 1 0 12.600" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4.500v-15L7 9z" fill="currentColor"/><path d="M16 9.500l5 5M21 9.500l-5 5" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z" fill="currentColor"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z" fill="currentColor"/></symbol>
 </defs></svg>
@@ -155,7 +199,20 @@ dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(-
 <nav class="tabs" id="tabs" aria-label="Hauptbereiche">
   <button data-tab="home" aria-pressed="true">Übungen</button>
   <button data-tab="plans" aria-pressed="false">Trainings</button>
+  <button data-tab="timer" aria-pressed="false">Timer</button>
 </nav>
+
+<main id="timer" class="wrap" hidden>
+  <header class="top"><h1>Timer</h1></header>
+  <p class="lead">Freier Intervall-Timer ohne Übungen.</p>
+  <div id="tSets"></div>
+  <p class="total" id="tTotal" aria-live="polite"></p>
+  <button class="main" id="tGo">Timer starten</button>
+  <h2>Für alle Trainings</h2>
+  <div id="tAll"></div>
+  <label class="switch">Signaltöne<input type="checkbox" id="tSound" role="switch"></label>
+  <p class="hint">Die Töne sind stumm, wenn das iPhone auf lautlos steht.</p>
+</main>
 
 <section id="edit" class="layer" hidden aria-label="Training bearbeiten">
   <div class="wrap">
@@ -164,8 +221,9 @@ dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(-
     <div id="eSets"></div>
     <p class="total" id="eTotal" aria-live="polite"></p>
     <ul class="items" id="eItems"></ul>
-    <button class="main" id="eAdd">Übungen hinzufügen</button>
+    <button class="main plain" id="eAdd">Übungen hinzufügen</button>
   </div>
+  <div class="foot" id="eFoot"><button class="main" id="eGo">Training starten</button></div>
 </section>
 
 <section id="pick" class="layer" hidden aria-label="Übungen auswählen">
@@ -196,6 +254,21 @@ dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(-
     <h3>Darauf achten</h3>
     <ul class="tips" id="dTips"></ul>
   </div>
+</section>
+
+<section id="run" hidden aria-label="Laufendes Training">
+  <div class="rtop"><button class="round" id="rEnd" aria-label="Training beenden"><svg><use href="#i-x"/></svg></button><span id="rPos"></span><button class="round" id="rSound"><svg><use id="rSoundI" href="#i-sound"/></svg></button></div>
+  <div class="rbar"><i id="rBar"></i></div>
+  <div class="rfig" id="rFig"></div>
+  <div class="rpanel" id="rPanel">
+    <h2 id="rName" aria-live="polite"></h2>
+    <p class="rsub" id="rSub"></p>
+    <div class="big" id="rBig" role="timer"></div>
+    <p class="rnext" id="rNext"></p>
+    <button class="rdone" id="rDone">Geschafft</button>
+    <div class="rctl"><button id="rPrev" aria-label="Zurück"><svg><use href="#i-prev"/></svg></button><button id="rPlay"><svg><use id="rPlayI" href="#i-pause"/></svg></button><button id="rSkip" aria-label="Weiter"><svg><use href="#i-next"/></svg></button></div>
+  </div>
+  <div class="rend" id="rFin" hidden><svg aria-hidden="true"><use href="#bell"/></svg><h2 id="rFinT" tabindex="-1">Geschafft!</h2><p id="rFinP"></p><button class="main" id="rFinB">Fertig</button></div>
 </section>
 
 <dialog id="sheet" aria-labelledby="sheetT">
@@ -504,7 +577,7 @@ const EX = [
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const KEY = 'kettlebell-training';
-let db = { v: 1, weight: 16, plans: [] };
+let db = { v: 1, weight: 16, plans: [], prep: 10, swap: 5, sound: true, free: { work: 40, rest: 20, rounds: 8 } };
 try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) db = { ...db, ...d }; } catch (e) {}
 if (!Array.isArray(db.plans)) db.plans = [];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
@@ -555,15 +628,15 @@ function render() {
 
 /* Sichtbare Ebenen: nur die oberste ist bedienbar */
 let tab = 'home';
-const LAYERS = ['edit', 'pick', 'detail'];
+const LAYERS = ['edit', 'pick', 'detail', 'run'];
 function layers() {
   const top = LAYERS.filter(id => !$(id).hidden).pop();
-  for (const id of ['home', 'plans']) { $(id).hidden = id !== tab; $(id).inert = !!top; }
+  for (const id of ['home', 'plans', 'timer']) { $(id).hidden = id !== tab; $(id).inert = !!top; }
   $('tabs').inert = !!top;
   for (const id of LAYERS) $(id).inert = id !== top;
   document.body.style.overflow = top ? 'hidden' : '';
 }
-const tabY = { home: 0, plans: 0 };
+const tabY = { home: 0, plans: 0, timer: 0 };
 $('tabs').onclick = e => {
   const t = e.target.dataset.tab; if (!t || t === tab) return;
   tabY[tab] = scrollY; tab = t;
@@ -617,14 +690,15 @@ $('btnPlay').onclick = () => play(!cur.play);
 $('btnSlow').onclick = () => { cur.slow = !cur.slow; $('btnSlow').setAttribute('aria-pressed', cur.slow); };
 addEventListener('keydown', e => {
   if (e.key !== 'Escape' || $('sheet').open || $('dlg').open) return;
-  if (cur) close(); else if (!$('pick').hidden) closePick(); else if (plan) closePlan();
+  if (run) askEnd(); else if (cur) close(); else if (!$('pick').hidden) closePick(); else if (plan) closePlan();
 });
 
 /* =====================================================================
    4. TRAININGS
-   plan = { id, name, rounds, pause, items: [{ ex, mode: 'time'|'reps', work, reps, rest }] }
+   plan = { id, name, format, rounds, pause, sets, on, off, minutes, items: [{ ex, mode: 'time'|'reps', work, reps, rest }] }
    work, rest und pause in Sekunden. Einseitige Übungen zählen je Seite.
    Nach der letzten Übung einer Runde gilt pause statt rest.
+   format: rounds | tabata (sets, on, off) | emom | amrap (minutes)
    ===================================================================== */
 const byId = new Map(EX.map(e => [e.id, e]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -633,37 +707,83 @@ const r = (id, reps, rest = 30) => newItem(id, { mode: 'reps', reps, rest });
 const TPL = [
   { name: 'Einstieg Ganzkörper', rounds: 3, pause: 60, items: [r('deadlift', 10), r('goblet', 10), r('row', 8), r('floorpress', 8), newItem('carry', { work: 30, rest: 30 })] },
   { name: 'Swing und Kraft', rounds: 4, pause: 90, items: [r('swing', 15), r('press', 6), r('frontsquat', 6), r('highpull', 10)] },
+  { name: 'Tabata Klassiker', format: 'tabata', pause: 60, items: ['swing', 'goblet', 'highpull'].map(id => newItem(id)) },
   { name: 'Starker Rumpf', rounds: 3, pause: 45, items: ['halo', 'twist', 'plankdrag', 'hipthrust', 'carry'].map(id => newItem(id, { work: 30, rest: 15 })) }
 ];
+const DEF = { format: 'rounds', rounds: 3, pause: 60, sets: 8, on: 20, off: 10, minutes: 12 };
+db.plans = db.plans.map(p => ({ ...DEF, ...p }));
 db.plans.forEach(p => { p.items = p.items.filter(i => byId.has(i.ex)); });
 db.plans = db.plans.filter(p => p.items.length);
 
 const sec = s => s < 60 ? s + ' s' : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + ' min';
-const amount = i => (i.mode === 'time' ? sec(i.work) : i.reps + (i.reps === 1 ? ' Wiederholung' : ' Wiederholungen')) + (byId.get(i.ex).side ? ' je Seite' : '');
-function duration(p) {
-  if (!p.items.length) return 0;
-  const one = i => (i.mode === 'time' ? i.work : i.reps * timeline(byId.get(i.ex)).T / 1000) * (byId.get(i.ex).side ? 2 : 1);
-  const round = p.items.reduce((n, i, k) => n + one(i) + (k < p.items.length - 1 ? i.rest : 0), 0);
-  return round * p.rounds + p.pause * (p.rounds - 1);
+const FORMATS = {
+  rounds: ['Runden', 'Alle Übungen nacheinander, mehrere Runden lang.'],
+  tabata: ['Tabata', 'Kurze, harte Intervalle: erst alle Sätze einer Übung, dann die nächste.'],
+  emom: ['EMOM', 'Jede Minute beginnt eine neue Übung. Bist du früher fertig, ist der Rest der Minute Pause.'],
+  amrap: ['AMRAP', 'So viele Runden wie möglich, bis die Zeit um ist.']
+};
+const reps = n => n + (n === 1 ? ' Wiederholung' : ' Wiederholungen');
+/* Was bei dieser Übung im jeweiligen Format zu tun ist */
+function amount(i, p) {
+  const ex = byId.get(i.ex), per = ex.side ? ' je Seite' : '';
+  if (p.format === 'tabata') return `${p.sets} × ${sec(p.on)}, ${sec(p.off)} Pause`;
+  if (p.format === 'emom' && ex.time) return sec(Math.min(i.work, per ? 25 : 50)) + per;
+  if (p.format !== 'rounds') return (ex.time ? sec(i.work) : reps(i.reps)) + per;
+  return (i.mode === 'time' ? sec(i.work) : reps(i.reps)) + per;
 }
+/* Ablauf als Liste von Phasen. dur in Sekunden; ohne dur wartet die Phase auf „Geschafft“, est ist dann die Schätzung. */
+function build(p) {
+  const ph = [], rest = (dur, name = 'Pause') => { if (dur) ph.push({ kind: 'rest', dur, name }); };
+  if (p.format === 'free') {
+    for (let r = 1; r <= p.rounds; r++) { ph.push({ kind: 'work', dur: p.work, name: 'Arbeit', pos: `Runde ${r} von ${p.rounds}` }); if (r < p.rounds) rest(p.rest); }
+  } else if (p.format === 'tabata') {
+    p.items.forEach((it, k) => {
+      for (let s = 1; s <= p.sets; s++) {
+        ph.push({ kind: 'work', dur: p.on, it, side: byId.get(it.ex).side ? (s % 2 ? 'r' : 'l') : '', pos: `Übung ${k + 1} von ${p.items.length}, Satz ${s} von ${p.sets}` });
+        if (s < p.sets) rest(p.off);
+      }
+      if (k < p.items.length - 1) rest(p.pause);
+    });
+  } else if (p.format === 'emom') {
+    for (let m = 0; m < p.minutes; m++) { const it = p.items[m % p.items.length]; ph.push({ kind: 'work', dur: 60, it, emom: true, goal: amount(it, p), pos: `Minute ${m + 1} von ${p.minutes}` }); }
+  } else if (p.format === 'amrap') {
+    ph.push({ kind: 'work', dur: p.minutes * 60, amrap: true, n: 0 });
+  } else {
+    for (let r = 1; r <= p.rounds; r++) p.items.forEach((it, k) => {
+      const ex = byId.get(it.ex), pos = `Runde ${r} von ${p.rounds}, Übung ${k + 1} von ${p.items.length}`;
+      (ex.side ? ['r', 'l'] : ['']).forEach((side, n) => {
+        if (n) rest(db.swap, 'Seite wechseln');
+        ph.push(it.mode === 'time' ? { kind: 'work', dur: it.work, it, side, pos } : { kind: 'work', reps: it.reps, est: it.reps * timeline(ex).T / 1000, it, side, pos });
+      });
+      if (k < p.items.length - 1) rest(it.rest); else if (r < p.rounds) rest(p.pause, 'Rundenpause');
+    });
+  }
+  let pos = ''; for (const x of ph) x.pos = pos = x.pos || pos;
+  return ph;
+}
+const duration = p => p.format !== 'free' && !p.items.length ? 0 : build(p).reduce((n, x) => n + (x.dur || x.est), 0);
 const count = n => n === 1 ? '1 Übung' : n + ' Übungen';
-const summary = p => `${p.rounds === 1 ? '1 Runde' : p.rounds + ' Runden'}, ${count(p.items.length)}, etwa ${Math.max(1, Math.round(duration(p) / 60))} min`;
+const summary = p => {
+  const m = Math.max(1, Math.round(duration(p) / 60)) + ' min', n = count(p.items.length);
+  return p.format === 'rounds' ? `${p.rounds === 1 ? '1 Runde' : p.rounds + ' Runden'}, ${n}, etwa ${m}` : `${FORMATS[p.format][0]}, ${n}, ${m}`;
+};
 
-function planRow(p, go) {
+function planRow(p, go, start) {
   const show = p.items.length > 5 ? 4 : 5;
   const strip = el('span', { className: 'strip' }, ...p.items.slice(0, show).map(i => el('span', {}, thumb(byId.get(i.ex)))));
   if (p.items.length > show) strip.append(el('span', { className: 'more', textContent: '+' + (p.items.length - show) }));
-  return el('li', {}, el('button', { className: 'plan', onclick: go }, el('b', { textContent: p.name }), el('small', { textContent: summary(p) }), strip));
+  const play = el('button', { className: 'go', onclick: start }, use('i-play')); play.setAttribute('aria-label', p.name + ' starten');
+  return el('li', {}, el('button', { className: 'plan', onclick: go }, el('b', { textContent: p.name }), el('small', { textContent: summary(p) }), strip), ...(start ? [play] : []));
 }
 function renderPlans() {
   $('pEmpty').hidden = !!db.plans.length;
-  $('pList').replaceChildren(...db.plans.map(p => planRow(p, () => openPlan(p))));
-  $('pTpl').replaceChildren(...TPL.map(t => planRow(t, () => addPlan(t))));
+  $('pList').replaceChildren(...db.plans.map(p => planRow(p, () => openPlan(p), () => startRun(p))));
+  $('pTpl').replaceChildren(...TPL.map(t => planRow({ ...DEF, ...t }, () => addPlan(t))));
 }
 function addPlan(from) {
   let name = from ? from.name : 'Mein Training', n = 2; const base = name;
   while (db.plans.some(p => p.name === name)) name = base + ' ' + n++;
-  const p = { ...(from ? structuredClone(from) : { rounds: 3, pause: 60, items: [] }), id: uid(), name };
+  const p = { ...DEF, ...(from ? structuredClone(from) : { items: [] }), id: uid(), name };
   db.plans.unshift(p); openPlan(p);
   if (from) save();
 }
@@ -697,10 +817,20 @@ const act = (t, fn, cls = '') => el('button', { className: 'act ' + cls, textCon
 let plan = null;
 function openPlan(p) {
   plan = p; $('eName').value = p.name;
-  $('eSets').replaceChildren(
-    stepper('Runden', () => p.rounds, v => { p.rounds = v; changed(); }, 1, 20, 1, v => v),
-    stepper('Pause zwischen den Runden', () => p.pause, v => { p.pause = v; changed(); }, 0, 600, 15, sec));
-  renderItems(); $('edit').hidden = false; $('edit').scrollTop = 0; layers();
+  renderSets(); renderItems(); $('edit').hidden = false; $('edit').scrollTop = 0; layers();
+}
+function renderSets() {
+  const p = plan, st = (label, key, ...a) => stepper(label, () => p[key], v => { p[key] = v; key === 'on' || key === 'off' || key === 'sets' ? renderItems() : changed(); }, ...a);
+  const seg = el('div', { className: 'seg four' }, ...Object.entries(FORMATS).map(([id, [name]]) => {
+    const b = el('button', { textContent: name, onclick: () => { p.format = id; renderSets(); renderItems(); } }); b.setAttribute('aria-pressed', p.format === id); return b;
+  }));
+  seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Format');
+  $('eSets').replaceChildren(seg, el('p', { className: 'hint', textContent: FORMATS[p.format][1] }), ...{
+    rounds: () => [st('Runden', 'rounds', 1, 20, 1, v => v), st('Pause zwischen den Runden', 'pause', 0, 600, 15, sec)],
+    tabata: () => [st('Belastung', 'on', 5, 120, 5, sec), st('Pause', 'off', 5, 120, 5, sec), st('Sätze je Übung', 'sets', 1, 20, 1, v => v), st('Pause zwischen den Übungen', 'pause', 0, 600, 15, sec)],
+    emom: () => [st('Dauer', 'minutes', 1, 60, 1, v => v + ' min')],
+    amrap: () => [st('Dauer', 'minutes', 1, 60, 1, v => v + ' min')]
+  }[p.format]());
 }
 function closePlan() {
   if (!plan.items.length) db.plans = db.plans.filter(p => p !== plan); // leeres Training nicht behalten
@@ -711,10 +841,10 @@ function changed() { save(); $('eTotal').textContent = plan.items.length ? summa
 function renderItems() {
   $('eItems').replaceChildren(...plan.items.map(it => {
     const ex = byId.get(it.ex), grab = el('span', { className: 'grab' }, use('i-grab'));
-    const li = el('li', {}, el('button', { className: 'ex', onclick: () => editItem(it) }, el('span', { className: 'thumb' }, thumb(ex)), el('span', {}, el('b', { textContent: ex.n }), el('small', { textContent: amount(it) + (it.rest ? `, ${sec(it.rest)} Pause` : ', ohne Pause') }))), grab);
+    const li = el('li', {}, el('button', { className: 'ex', onclick: () => editItem(it) }, el('span', { className: 'thumb' }, thumb(ex)), el('span', {}, el('b', { textContent: ex.n }), el('small', { textContent: amount(it, plan) + (plan.format !== 'rounds' ? '' : it.rest ? `, ${sec(it.rest)} Pause` : ', ohne Pause') }))), grab);
     li.item = it; grab.onpointerdown = e => drag(e, li, grab); return li;
   }));
-  $('eItems').hidden = !plan.items.length; changed();
+  $('eItems').hidden = $('eFoot').hidden = !plan.items.length; changed();
 }
 /* Sortieren durch Ziehen am Griff */
 function drag(e, li, grab) {
@@ -739,17 +869,17 @@ function drag(e, li, grab) {
   grab.onpointermove = move; grab.onpointerup = grab.onpointercancel = end; tick();
 }
 function editItem(it) {
-  const ex = byId.get(it.ex), i = plan.items.indexOf(it), per = ex.side ? ' je Seite' : '';
+  const ex = byId.get(it.ex), i = plan.items.indexOf(it), inR = plan.format === 'rounds', tab = plan.format === 'tabata', timed = inR ? it.mode === 'time' : ex.time, per = ex.side ? ' je Seite' : '';
   const seg = el('div', { className: 'seg' }, ...[['time', 'Zeit'], ['reps', 'Wiederholungen']].map(([m, t]) => {
     const b = el('button', { textContent: t, onclick: () => { it.mode = m; editItem(it); } }); b.setAttribute('aria-pressed', it.mode === m); return b;
   }));
   const move = d => () => { plan.items.splice(i, 1); plan.items.splice(i + d, 0, it); };
   const up = act('Nach oben', move(-1)), down = act('Nach unten', move(1)); up.disabled = !i; down.disabled = i === plan.items.length - 1;
-  dialog(ex.n, ...(ex.time ? [] : [seg]),
-    it.mode === 'time' ? stepper('Dauer' + per, () => it.work, v => { it.work = v; }, 5, 900, 5, sec) : stepper('Anzahl' + per, () => it.reps, v => { it.reps = v; }, 1, 100, 1, v => v),
-    stepper('Pause danach', () => it.rest, v => { it.rest = v; }, 0, 600, 5, sec),
+  dialog(ex.n, ...(ex.time || !inR ? [] : [seg]),
+    ...(tab ? [] : [timed ? stepper('Dauer' + per, () => it.work, v => { it.work = v; }, 5, 900, 5, sec) : stepper('Anzahl' + per, () => it.reps, v => { it.reps = v; }, 1, 100, 1, v => v)]),
+    ...(inR ? [stepper('Pause danach', () => it.rest, v => { it.rest = v; }, 0, 600, 5, sec)] : []),
     el('button', { className: 'main', textContent: 'Fertig', onclick: () => dlg.close() }),
-    ...(plan.items.length > 1 ? [act('Werte für alle Übungen übernehmen', () => plan.items.forEach(o => { o.rest = it.rest; if (it.mode === 'time' || !byId.get(o.ex).time) { o.mode = it.mode; o.work = it.work; o.reps = it.reps; } }))] : []),
+    ...(plan.items.length > 1 && inR ? [act('Werte für alle Übungen übernehmen', () => plan.items.forEach(o => { o.rest = it.rest; if (it.mode === 'time' || !byId.get(o.ex).time) { o.mode = it.mode; o.work = it.work; o.reps = it.reps; } }))] : []),
     act('Übung ansehen', () => open(ex)), up, down,
     act('Verdoppeln', () => plan.items.splice(i + 1, 0, { ...it })),
     act('Aus dem Training entfernen', () => plan.items.splice(i, 1), 'red'));
@@ -790,6 +920,170 @@ $('kGo').onclick = () => {
   plan.items.push(...picked.map(id => newItem(id, { ...o, mode: last && !byId.get(id).time ? last.mode : 'time' })));
   renderItems(); closePick();
 };
+
+/* =====================================================================
+   5. TIMER
+   Gerechnet wird mit der Uhrzeit, nicht mit gezählten Takten. So bleibt der Timer auch nach kurzem Wegwischen genau.
+   ===================================================================== */
+let audio = null;
+function wakeAudio() {
+  if (!db.sound) return;
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state !== 'running') audio.resume().catch(() => {}); } catch (e) {}
+}
+function tone(freq, at = 0, len = .12, vol = .5) {
+  if (!db.sound || !audio || audio.state !== 'running') return;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at;
+  o.type = 'triangle'; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.setValueAtTime(vol, t + len); g.gain.linearRampToValueAtTime(0, t + len + .06);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len + .08);
+}
+const SOUND = { count: () => tone(660, 0, .09, .4), work: () => tone(1175, 0, .45, .7), rest: () => { tone(520, 0, .16); tone(390, .22, .28); }, end: () => { tone(784); tone(988, .18); tone(1319, .36, .6, .7); } };
+
+let lock = null;
+async function keepAwake(on) {
+  try {
+    if (!on) { const l = lock; lock = null; if (l) await l.release(); return; }
+    if (navigator.wakeLock && (!lock || lock.released)) { const l = await navigator.wakeLock.request('screen'); if (run && !run.end) lock = l; else l.release(); }
+  } catch (e) {}
+}
+
+let run = null;
+function startRun(p) {
+  wakeAudio();
+  const ph = build(p); if (!ph.length) return;
+  if (db.prep) ph.unshift({ kind: 'prep', dur: db.prep, name: 'Mach dich bereit', pos: ph[0].pos || '' });
+  run = { p: structuredClone(p), ph, i: 0, el: 0, total: 0, last: Date.now(), paused: false, sec: -1, opener: document.activeElement };
+  run.id = setInterval(tick, 100);
+  $('run').hidden = false; $('run').classList.remove('end'); $('run').classList.toggle('free', p.format === 'free');
+  for (const id of ['rPanel', 'rFig']) $(id).hidden = false; $('rFin').hidden = true; $('rBar').parentNode.hidden = false; $('rSound').style.visibility = $('rEnd').style.visibility = '';
+  layers(); keepAwake(true); soundIcon(); showPause(); phase(); if (ph[0].kind !== 'prep') SOUND.work();
+  $('rPlay').focus({ preventScroll: true });
+}
+const itemOf = x => x.amrap ? run.p.items[x.n % run.p.items.length] : x.it;
+const kindOf = x => x.done ? 'rest' : x.kind;
+/* Alles, was sich nur beim Wechsel der Phase ändert */
+function phase() {
+  const x = run.ph[run.i], work = kindOf(x) === 'work', next = run.ph.slice(run.i + 1).find(o => o.kind === 'work');
+  $('run').classList.toggle('work', work);
+  const look = work || x.amrap ? x : next || x, it = itemOf(look), ex = it && byId.get(it.ex), items = run.p.items;
+  const sideName = s => s === 'r' ? 'Rechte Seite' : s === 'l' ? 'Linke Seite' : '';
+  $('rName').textContent = x.done ? 'Pause' : x.name || ex.n;
+  $('rSub').textContent = !work ? (ex ? [ex.n, sideName(look.side)].filter(Boolean).join(', ') : '') : x.amrap ? amount(it, run.p) : x.goal || sideName(x.side);
+  const what = o => { const e = byId.get(itemOf(o).ex); return e.n + (o.side ? `, ${sideName(o.side).replace(/^./, c => c.toLowerCase())}` : ''); };
+  $('rNext').textContent = x.amrap ? 'Danach: ' + byId.get(items[(x.n + 1) % items.length].ex).n
+    : !work && next && next.it ? (next.goal || (next.reps ? reps(next.reps) : sec(next.dur)))
+    : !next ? (x.it ? 'Letzte Übung' : work ? 'Letzte Runde' : '') : next.it ? 'Danach: ' + what(next) : '';
+  $('rPos').textContent = x.amrap ? `Runde ${Math.floor(x.n / items.length) + 1}, Übung ${x.n % items.length + 1} von ${items.length}` : x.pos;
+  $('rDone').hidden = !(work && (x.reps || x.emom || x.amrap));
+  if (ex) {
+    const front = ex.view === 'front' || ex.view === 'top';
+    /* Seitlich gezeigt ist die nahe Seite rechts, von vorn gesehen links. */
+    $('rFig').classList.toggle('flip', look.side === (front ? 'r' : 'l'));
+    if (!run.fig || run.ex !== ex) {
+      run.ex = ex; run.fig = Figure(ex); run.t = 0; $('rFig').replaceChildren(run.fig.svg);
+      const pose = timeline(ex).fr[ex.th]; run.fig.draw(solve(pose, pose, 0, run.fig.front));
+    }
+    if (!run.raf) animate();
+  }
+  paint();
+}
+function animate() {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  let last = 0; const me = run;
+  const f = now => {
+    if (run !== me || me.end) return;
+    if (!me.paused && me.fig) { me.t += last ? Math.min(100, now - last) : 0; sample(me.ex, me.fig, me.t); }
+    last = now; me.raf = requestAnimationFrame(f);
+  };
+  me.raf = requestAnimationFrame(f);
+}
+const clock = s => s < 60 ? String(s) : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function paint() {
+  const x = run.ph[run.i];
+  $('rBig').textContent = x.dur ? clock(Math.max(0, Math.ceil(x.dur - run.el / 1000))) : x.reps + '×';
+  const len = o => o.dur || o.est, all = run.ph.reduce((n, o) => n + len(o), 0), gone = run.ph.slice(0, run.i).reduce((n, o) => n + len(o), 0) + Math.min(len(x), run.el / 1000);
+  $('rBar').style.width = gone / all * 100 + '%';
+}
+function step(d, el = 0) {
+  if (run.i + d >= run.ph.length) return finish();
+  run.i = Math.max(0, run.i + d); run.el = el; run.sec = -1; run.ph[run.i].done = false;
+  return true;
+}
+function tick() {
+  if (!run || run.end) return;
+  const now = Date.now(), dt = Math.max(0, now - run.last); run.last = now;
+  if (run.paused) return;
+  const x = run.ph[run.i]; run.el += dt;
+  if (x.kind !== 'prep') run.total += dt; // Vorbereitung zählt nicht zur Trainingszeit
+  if (x.dur && run.el >= x.dur * 1000) {
+    const over = run.el - x.dur * 1000;
+    /* Lange weg gewesen (Bildschirm aus, andere App): beim nächsten Abschnitt warten, statt ohne dich weiterzulaufen. */
+    if (dt > 3000) { if (x.kind !== 'prep') run.total -= over; if (step(1)) { phase(); setPause(true); } return; }
+    if (step(1, over)) { phase(); SOUND[run.ph[run.i].kind === 'work' ? 'work' : 'rest'](); }
+    return;
+  }
+  if (x.dur) { const s = Math.ceil(x.dur - run.el / 1000); if (s !== run.sec) { run.sec = s; if (s <= 3 && s > 0) SOUND.count(); } }
+  paint();
+}
+function showPause() {
+  $('rPlayI').setAttribute('href', run.paused ? '#i-play' : '#i-pause'); $('rPlay').setAttribute('aria-label', run.paused ? 'Weiter trainieren' : 'Anhalten');
+}
+function setPause(on) { if (!run || run.end) return; tick(); if (!run || run.end) return; run.paused = on; run.last = Date.now(); showPause(); if (on) $('rNext').textContent = 'Angehalten'; else phase(); }
+/* „Geschafft“ und Weiter */
+function advance() {
+  const x = run.ph[run.i];
+  if (x.amrap) { x.n++; tone(880); phase(); return; }
+  if (step(1)) { phase(); SOUND[run.ph[run.i].kind === 'work' ? 'work' : 'rest'](); if (run.paused) $('rNext').textContent = 'Angehalten'; }
+}
+$('rDone').onclick = () => {
+  wakeAudio(); if (run.paused) setPause(false);
+  const x = run.ph[run.i];
+  if (x.emom && run.i < run.ph.length - 1) { x.done = true; SOUND.rest(); phase(); } else advance();
+};
+$('rSkip').onclick = () => { wakeAudio(); advance(); };
+$('rPrev').onclick = () => {
+  wakeAudio(); const x = run.ph[run.i];
+  if (x.amrap && x.n) x.n--; else step(run.el > 3000 && !x.amrap ? 0 : -1);
+  phase(); if (run.paused) $('rNext').textContent = 'Angehalten';
+};
+$('rPlay').onclick = () => { wakeAudio(); setPause(!run.paused); };
+function soundIcon() { $('rSoundI').setAttribute('href', db.sound ? '#i-sound' : '#i-mute'); $('rSound').setAttribute('aria-label', db.sound ? 'Töne ausschalten' : 'Töne einschalten'); $('tSound').checked = db.sound; }
+function setSound(on) { db.sound = on; save(); soundIcon(); if (on) { wakeAudio(); setTimeout(SOUND.count, 80); } }
+$('rSound').onclick = () => setSound(!db.sound);
+$('tSound').onchange = e => setSound(e.target.checked);
+
+function finish() {
+  const x = run.ph[run.ph.length - 1], p = run.p; run.end = true; clearInterval(run.id); keepAwake(false); SOUND.end();
+  const min = clock(Math.round(run.total / 1000)) + (run.total < 59500 ? ' Sekunden' : ' Minuten');
+  const n = p.items ? p.items.length : 0, full = x.amrap ? Math.floor(x.n / n) : 0, extra = x.amrap ? x.n % n : 0;
+  $('rFinP').textContent = x.amrap ? `${full === 1 ? '1 Runde' : full + ' Runden'}${extra ? ' und ' + count(extra) : ''} in ${min}` : `${p.name || 'Timer'} in ${min}`;
+  $('run').classList.remove('work'); $('run').classList.add('end');
+  $('rPanel').hidden = $('rFig').hidden = $('rBar').parentNode.hidden = true; $('rFin').hidden = false; $('rPos').textContent = ''; $('rSound').style.visibility = $('rEnd').style.visibility = 'hidden';
+  $('rFinT').focus({ preventScroll: true }); return false;
+}
+function endRun() {
+  if (!run) return; clearInterval(run.id); const o = run.opener; run = null; keepAwake(false);
+  $('rFig').replaceChildren(); $('run').hidden = true; layers(); if (o && o.isConnected) o.focus({ preventScroll: true });
+}
+function askEnd() {
+  if (run.end) return endRun();
+  const was = run.paused; setPause(true); if (!run || run.end) return;
+  dialog(run.p.format === 'free' ? 'Timer beenden?' : 'Training beenden?', el('p', { textContent: 'Der bisherige Ablauf geht dabei verloren.' }), el('div', { className: 'pair' },
+    el('button', { className: 'main', textContent: 'Beenden', onclick: () => { dlg.close(); endRun(); } }),
+    el('button', { className: 'main', textContent: 'Weiter', onclick: () => { wakeAudio(); dlg.close(); if (!was) setPause(false); } })));
+}
+$('rEnd').onclick = askEnd; $('rFinB').onclick = endRun; $('eGo').onclick = () => startRun(plan);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && run && !run.end) { tick(); keepAwake(true); wakeAudio(); } });
+
+/* ---------- Freier Timer und Einstellungen ---------- */
+const freePlan = () => ({ ...db.free, format: 'free' });
+const freeTotal = () => { $('tTotal').textContent = `Insgesamt ${sec(duration(freePlan()))}`; };
+const fs = (label, key, ...a) => stepper(label, () => db.free[key], v => { db.free[key] = v; save(); freeTotal(); }, ...a);
+$('tSets').replaceChildren(fs('Belastung', 'work', 5, 900, 5, sec), fs('Pause', 'rest', 0, 600, 5, sec), fs('Runden', 'rounds', 1, 50, 1, v => v));
+const gs = (label, key) => stepper(label, () => db[key], v => { db[key] = v; save(); renderPlans(); }, 0, 60, 5, v => v ? sec(v) : 'aus');
+$('tAll').replaceChildren(gs('Vorbereitung vor dem Start', 'prep'), gs('Zeit zum Seitenwechsel', 'swap'));
+$('tGo').onclick = () => startRun(freePlan());
+freeTotal(); soundIcon();
 
 applyWeight(); render(); renderPlans(); layers();
 </script>
