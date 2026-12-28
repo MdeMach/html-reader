@@ -134,6 +134,13 @@ svg.fig{display:block;width:100%;height:100%}
 dialog .main{margin:14px 0}
 
 .plans li{position:relative} .plan b{padding-right:60px} .plan small{padding-right:60px}
+.hero{position:relative;display:grid;place-items:center;margin:0 calc(-1*max(18px,env(safe-area-inset-right))) 0 calc(-1*max(18px,env(safe-area-inset-left)));padding:calc(76px + env(safe-area-inset-top)) 18px 64px;background:linear-gradient(transparent 72%,var(--bg)),var(--scene) center bottom/cover}
+.hero h1{line-height:0} .hero h1 svg{width:min(62vw,38vh,280px);aspect-ratio:1} .hero .weight{position:absolute;top:calc(18px + env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));background:var(--bg)}
+#start{padding-bottom:calc(96px + env(safe-area-inset-bottom))} @media (orientation:landscape) and (max-height:560px){.hero{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:36px}}
+@media (orientation:portrait){.fresh .hero{padding-top:calc(13vh + env(safe-area-inset-top));padding-bottom:12vh} .fresh .hero h1 svg{width:min(74vw,40vh,340px)}}
+#start h2{font-size:21px;font-weight:750;margin:30px 0 0}
+.sweek{display:block;width:100%;margin-top:12px;padding:16px;border-radius:18px;background:var(--panel)} .sweek span{display:block;font-size:15px;color:var(--soft)} .sweek b{font-size:20px;font-weight:700}
+#dlg .plans{padding:0;margin:10px 0 0} #dlg .plans li{margin:0} #dlg .plans li+li{margin-top:10px} #dlg .plan{min-height:76px} #dlg h3{font-size:18px;font-weight:750;margin:24px 0 0} #dlg .plans+.act{margin-top:20px}
 .go{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff}
 .go svg{width:22px;height:22px}
 #edit .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
@@ -223,6 +230,8 @@ dialog .err{min-height:1.5em;margin:6px 0 0;color:var(--red);font-weight:600} fo
   <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4.500v-15L7 9z" fill="currentColor"/><path d="M16 9.500l5 5M21 9.500l-5 5" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></symbol>
   <symbol id="t-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></symbol>
+  <symbol id="logo" viewBox="0 0 918 918"><rect width="918" height="918" rx="193" fill="#fff"/><path fill="#000" fill-rule="evenodd" d="M264 138H451V250.5L407 225V304H264ZM467 138H654V304H542.5L467 260ZM264 320H407V398L451 372.5V479H264ZM467 363 542 320H654V479H467ZM104.2 744.6C104.1 744.4 104 734.8 104.1 723.3L104.2 702.5L108.6 702.4C114.5 702.3 114 701.3 114 712.4C114 721.9 114.1 722.4 115.3 720.8C115.9 720 123.7 711.9 130.9 704.4L132.9 702.3L137.9 702.3C144.3 702.3 144.3 701.9 138 708.5C136 710.6 131.3 715.7 126.9 720.5C126 721.5 125.2 720.4 136.2 734.2C137.1 735.3 138.6 737.2 139.5 738.4C140.4 739.6 141.9 741.4 142.8 742.4C144.9 745 144.9 745 138.6 745L133.3 745L132.4 743.9C131.5 742.9 128.2 738.9 122.3 731.7C119.3 728 119.6 728.1 116.5 731.4L114 734L113.9 739.4L113.8 744.8L109.1 744.9C105.5 745 104.3 744.9 104.2 744.6ZM185.2 744.6C185.1 744.4 185 734.8 185.1 723.3L185.2 702.5L201 702.5L216.8 702.5L217 705.9C217.2 710.8 218.4 710.3 205.8 710.3L195 710.3L195.1 714.9L195.2 719.5L204.8 719.7L214.5 719.8L214.6 723.4L214.7 727L204.9 727.1L195.2 727.2L195.1 732.1L195 737L206.4 737.1L217.8 737.2L217.8 741L217.8 744.8L201.6 744.9C188.7 745 185.3 744.9 185.2 744.6ZM272 728.1C272 715.3 271.9 711 271.6 710.7C271.3 710.4 269.3 710.3 264.8 710.3C257.4 710.3 258.1 710.7 258.1 706.3C258.1 701.9 255.9 702.3 276.6 702.3C297.5 702.3 295.4 701.8 295.3 706.7L295.2 710.2L288.8 710.3C283.3 710.3 282.4 710.4 282.1 710.9C281.7 711.4 281.7 715.1 281.7 727.8C281.7 736.8 281.7 744.4 281.7 744.6C281.7 744.9 280.5 745 276.8 745L272 745L272 728.1ZM346 728.1C346 715.3 345.9 711 345.6 710.7C345.3 710.4 343.3 710.3 338.8 710.3C331.4 710.3 332.1 710.7 332.1 706.3C332.1 701.9 329.9 702.3 350.6 702.3C371.5 702.3 369.4 701.8 369.3 706.7L369.2 710.2L362.8 710.3C357.3 710.3 356.4 710.4 356.1 710.9C355.7 711.4 355.7 715.1 355.7 727.8C355.7 736.8 355.7 744.4 355.7 744.6C355.7 744.9 354.5 745 350.8 745L346 745L346 728.1ZM411.2 744.6C411.1 744.4 411 734.8 411.1 723.3L411.2 702.5L427 702.5L442.8 702.5L443 705.9C443.2 710.8 444.4 710.3 431.8 710.3L421 710.3L421.1 714.9L421.2 719.5L430.8 719.7L440.5 719.8L440.6 723.4L440.7 727L430.9 727.1L421.2 727.2L421.1 732.1L421 737L432.4 737.1L443.8 737.2L443.8 741L443.8 744.8L427.6 744.9C414.7 745 411.3 744.9 411.2 744.6ZM489.2 744.6C489.1 744.4 489 734.8 489.1 723.3L489.2 702.5L494 702.5L498.8 702.5L499 719.7L499.2 736.8L509.7 737L520.2 737.2L520.2 741L520.2 744.8L504.7 744.9C492.6 745 489.3 744.9 489.2 744.6ZM562.2 744.6C562.1 744.4 562 734.8 562.1 723.3L562.2 702.5L572.3 702.4C585.4 702.3 591.7 702.9 593.4 704.6C593.6 704.8 594 705 594.2 705C595 705 597.8 708.5 598.4 710.2C599.8 714.2 598.1 719.8 594.9 721.6C593.7 722.3 593.9 722.9 595.3 723.7C605.2 729 602.2 741.7 590.5 744.4C587.1 745.1 562.4 745.3 562.2 744.6ZM639.9 744.7C639.7 744.4 640.5 742.5 644 734.9C644.5 733.7 645 732.6 645 732.5C645 732.4 645.5 731.3 646 730.1C647 727.9 648 725.8 649.4 722.7C649.8 721.8 650.3 720.7 650.5 720.2C650.8 719.6 651.3 718.5 651.6 717.7C653.3 713.9 654.1 712.1 654.3 711.6C654.5 711.3 655.2 709.7 656 707.9C656.7 706.1 657.6 704.2 658 703.6L658.6 702.5L663.1 702.4C668.4 702.3 668.2 702.2 669.7 705.9C670.3 707.1 671 708.8 671.3 709.5C671.9 710.7 672.6 712.3 674.3 716.2C674.7 716.9 675.4 718.5 676 719.8C676.5 721 677 722.1 677 722.2C677 722.3 677.5 723.3 678 724.6C679.1 726.9 679.7 728.2 681.2 731.5C681.7 732.6 682.3 734 682.5 734.5C682.8 735 683.3 736.2 683.6 737C684 737.8 684.7 739.3 685.1 740.4C685.6 741.4 686 742.4 686 742.5C686 742.7 686.2 743 686.5 743.4C687.8 744.8 687 745 681.8 744.9L676.9 744.8L675.9 742.5C674.6 739.4 674 738 673.5 737L673.1 736.2L663.2 736.2L653.3 736.2L651.7 740C650.8 742.1 650 744.1 649.9 744.4C649.7 745.1 640.2 745.3 639.9 744.7ZM728.2 744.6C728.1 744.4 728 734.8 728.1 723.3L728.2 702.5L733 702.5L737.8 702.5L738 719.7L738.2 736.8L748.7 737L759.2 737.2L759.2 741L759.2 744.8L743.7 744.9C731.6 745 728.3 744.9 728.2 744.6ZM801.2 744.6C801.1 744.4 801 734.8 801.1 723.3L801.2 702.5L806 702.5L810.8 702.5L811 719.7L811.2 736.8L821.7 737L832.2 737.2L832.2 741L832.2 744.8L816.7 744.9C804.6 745 801.3 744.9 801.2 744.6ZM587.4 737C592.1 735.6 592.3 729.6 587.7 727.8C586.4 727.3 585.2 727.2 579.2 727.2L572.2 727.2L572.1 732C572 734.6 572.1 737 572.2 737.3C572.4 737.9 585.4 737.6 587.4 737ZM669.7 727.8C669.7 727.6 669.5 727.1 669.4 726.7C668.9 725.7 668.1 723.9 666.5 720C665.6 717.9 664.7 715.7 664.5 715.2C664.2 714.6 664 713.9 663.9 713.6C663.5 712.3 662.8 713.3 660.9 717.9C659.8 720.4 658.7 723 658.5 723.5C656.2 728.8 655.7 728.3 663.3 728.3C668.8 728.3 669.7 728.3 669.7 727.8ZM586.1 719C590 717.1 590 712.4 586.1 710.7C584.8 710.1 583.9 710 578.3 710L572 710L572 714.8C572 717.4 572.1 719.7 572.2 719.8C572.9 720.5 584.5 719.8 586.1 719ZM490.3 670.3C485.9 670 482 669.4 478.8 668.5C477.9 668.2 476.8 668 476.5 668C476.1 668 475.3 667.8 474.5 667.5C473.8 667.3 472.2 666.7 470.9 666.4C469.7 666 468.4 665.5 468.1 665.4C467.8 665.2 466.8 664.8 466 664.5C449.6 658.1 434.8 643.4 428.5 627.3C428.2 626.5 427.8 625.5 427.6 625C427.3 624.2 427 623.1 425.9 619.3C420.9 601.4 423.6 579.6 432.6 564.3C436.7 557.5 443.5 549.7 449.5 545.1C451.1 543.9 455 541.2 455.7 540.9C455.9 540.8 456.6 540.4 457.2 540C458.2 539.4 462.1 537.4 464.3 536.4C465 536.1 465.8 535.8 466.1 535.6C469.6 533.9 478.7 531.4 485 530.5C494.9 529.1 510.7 529.5 518.7 531.5C524.2 532.9 527.6 533.8 529.3 534.5C529.9 534.8 530.5 535 530.7 535C531.3 535 539.2 539 541.8 540.6C550 545.7 560.5 556.1 558.5 557.2C558.3 557.4 557.3 558.2 556.4 559C555.6 559.9 553.6 561.7 552 563C550.4 564.4 548.4 566.2 547.5 567C546.1 568.3 538.3 575.3 532.1 580.8L530.7 582L527.8 579C518.5 569.3 509.1 565.5 497.2 566.7C486.3 567.7 479.9 571.8 473.7 581.5C472.9 582.9 471.4 586.7 471 588.4C470.9 589 470.7 589.7 470.6 589.9C470.2 590.6 469.3 597.4 469.3 600.1C469.3 630.5 499.8 644.5 523.8 625.1C526.1 623.2 530 619.1 530 618.6C530 617.6 530.8 618.2 544.5 630.5C549.4 634.9 554.7 639.6 556.2 640.9C557.8 642.3 559 643.5 559 643.7C559 645.5 546.4 657.2 542.3 659.1C542.1 659.2 541.4 659.6 540.8 660C539.3 661 532 664.7 530.5 665.2C522.4 668.1 515 669.7 506.5 670.3C501.2 670.7 496.9 670.7 490.3 670.3ZM99.9 667.1C99.6 666.5 99.6 533.9 99.9 533.2C100.2 532.3 136.7 532.4 137.4 533.2C137.7 533.6 139.2 535.9 140.7 538.4C142.2 541 143.7 543.4 144 543.8C144.3 544.3 146.1 547.2 148 550.3C149.9 553.5 151.8 556.4 152.1 556.9C152.4 557.4 152.8 558.1 153 558.5C153.2 558.9 153.6 559.6 153.9 560.1C154.2 560.6 156.3 563.9 158.5 567.5C160.7 571.1 162.7 574.4 163 574.8C163.3 575.3 165.1 578.2 167 581.3C168.9 584.5 170.8 587.4 171.1 587.9C171.9 589.3 172.6 590.4 173 591.2C176.6 598 182 605.3 182 603.4C182 603.2 184 599.6 186.5 595.5C189 591.3 191 587.9 191 587.8C191 587.7 191.4 587.1 191.9 586.4C192.3 585.7 192.9 584.9 193 584.5C193.2 584.1 193.6 583.4 194 582.8C194.4 582.3 194.8 581.5 195 581.2C195.2 580.8 195.6 580 196 579.5C196.4 579 196.8 578.2 197 577.8C197.2 577.5 197.6 576.7 198 576.2C198.4 575.6 198.8 574.9 199 574.5C199.1 574.1 199.7 573.3 200.1 572.6C200.6 571.9 201 571.3 201 571.2C201 571.1 204.4 565.4 208.5 558.5C212.6 551.6 216 545.9 216 545.8C216 545.7 216.4 545.1 216.9 544.3C218.4 542 218.6 541.5 219 540.8C219.2 540.5 219.6 539.7 220 539.2C220.4 538.6 220.8 537.9 221 537.5C221.2 537.1 221.6 536.4 222 535.8C222.4 535.3 222.8 534.5 223 534.2C223.6 532.6 223.3 532.7 242.7 532.7L261.2 532.8L261.4 558.8C261.7 599.3 261.7 667.1 261.4 667.4C261.3 667.5 252 667.6 240.8 667.6L220.5 667.5L220.3 665C220.2 663.6 220.1 650 220 634.8C220 610.3 219.9 607 219.5 607C219.2 607 219 607.1 219 607.3C219 607.6 213.1 617.6 208 626C207.6 626.7 207.2 627.5 207 627.8C206.8 628.2 206.4 629 206 629.5C205.6 630 205.2 630.8 205 631.2C204.8 631.5 204.4 632.3 204 632.8C203.6 633.4 203.2 634.1 203.1 634.3C203 634.6 202.5 635.4 202 636.2C201.6 636.9 201 637.8 200.8 638.2C200.6 638.5 198.2 642.5 195.5 647.1L190.6 655.3L180.5 655.3L170.4 655.3L168.9 653C168.1 651.7 167.3 650.3 167 649.8C166.7 649.4 165.4 647.2 164 645C162.6 642.8 161.3 640.6 161 640.2C160.7 639.7 159.4 637.6 158 635.3C156.6 633.1 155.2 630.9 154.9 630.4C154.6 629.9 154.2 629.2 153.9 628.8C153.7 628.4 152.6 626.6 151.5 624.8C150.4 623.1 149.3 621.3 149 620.8C148 619.2 143.6 612.1 143.2 611.5C142.1 609.6 141.6 609 141.3 609.2C141.1 609.4 141 622.6 140.9 638.5L140.8 667.5L120.5 667.6C102.1 667.7 100.1 667.6 99.9 667.1ZM265.2 667.3C265.1 667.2 265.2 666.6 265.4 666.1C265.7 665.6 266.2 664.6 266.5 663.8C266.8 663.1 267.2 662.3 267.3 662C267.5 661.7 268.5 659.4 269.5 657C270.5 654.6 271.5 652.3 271.7 652C271.9 651.5 272.6 649.8 273.5 647.8C274.3 646 275.1 644.2 275.3 643.6C275.5 643.4 276.5 641.1 277.5 638.7C278.5 636.2 279.5 634 279.7 633.7C279.8 633.4 280.1 632.6 280.5 631.9C280.8 631.2 281.2 630.1 281.5 629.4C281.9 628.7 282.2 627.9 282.3 627.6C282.5 627.4 283.5 625.1 284.5 622.7C285.5 620.2 286.5 618 286.7 617.7C287 617 287.9 614.9 288.6 613.3C288.9 612.7 289.2 611.9 289.3 611.6C289.5 611.4 290.7 608.6 292 605.5C293.3 602.4 294.5 599.6 294.7 599.4C294.8 599.1 295.2 598.2 295.5 597.5C295.8 596.8 296.2 595.9 296.3 595.6C296.5 595.4 297.7 592.6 299 589.5C300.3 586.4 301.5 583.6 301.7 583.4C301.8 583.1 302.2 582.2 302.5 581.5C302.8 580.8 303.2 579.9 303.3 579.6C303.5 579.4 304.7 576.6 306 573.5C307.3 570.4 308.5 567.6 308.7 567.4C308.8 567.1 309.1 566.3 309.5 565.6C309.8 564.9 310.2 563.8 310.5 563.1C310.9 562.4 311.2 561.6 311.3 561.3C311.5 561 312.5 558.8 313.5 556.3C314.5 553.9 315.5 551.6 315.7 551.4C315.8 551.1 316.1 550.3 316.5 549.6C316.8 548.9 317.2 547.8 317.5 547.1C317.9 546.4 318.2 545.6 318.3 545.3C318.5 545 319.7 542.2 321 539.1C322.3 536 323.6 533.3 323.7 533.1C324 532.8 328.9 532.7 346.4 532.7L368.6 532.7L369.3 534.2C369.8 535.1 370.2 536.1 370.3 536.4C370.5 536.6 371.7 539.4 373 542.5C374.3 545.6 375.5 548.4 375.7 548.6C375.8 548.9 376.1 549.7 376.4 550.3C377.1 551.9 378 554 378.3 554.7C378.5 555 379.5 557.2 380.5 559.7C381.5 562.1 382.5 564.4 382.7 564.6C383 565.3 383.9 567.5 384.6 569C384.9 569.6 385.2 570.4 385.3 570.7C385.5 571 386.5 573.2 387.5 575.7C388.5 578.1 389.5 580.4 389.7 580.6C389.8 580.9 390.1 581.7 390.5 582.4C390.8 583.1 391.2 584.2 391.5 584.9C391.9 585.6 392.2 586.4 392.3 586.7C392.5 587 393.7 589.7 395 592.8C396.3 595.9 397.5 598.7 397.7 599C397.8 599.3 398.2 600 398.4 600.7C399.4 602.9 400.1 604.5 400.3 605C400.5 605.3 401.5 607.6 402.5 610C403.5 612.4 404.5 614.7 404.7 615C404.8 615.3 405.1 616.1 405.5 616.8C405.8 617.4 406.2 618.6 406.5 619.2C406.9 619.9 407.2 620.7 407.3 621C407.5 621.3 408.5 623.6 409.5 626C410.5 628.4 411.5 630.7 411.7 631C411.8 631.3 412.1 632 412.4 632.7C413 634.2 414 636.4 414.3 637C414.5 637.3 415.5 639.6 416.5 642C417.5 644.4 418.5 646.7 418.7 647C418.8 647.3 419.1 648.1 419.4 648.8C420.4 651 421.1 652.5 421.3 653C421.5 653.3 422.7 656.1 424 659.2C425.3 662.3 426.5 665 426.7 665.2C426.8 665.4 427 666 427.1 666.5L427.2 667.5L404.2 667.6C379.7 667.7 380 667.7 380 666.1C380 665.9 379.8 665.2 379.5 664.6C379.3 664 378.8 662.8 378.5 662C378.2 661.2 377.7 660 377.5 659.5C377.1 658.5 376.3 656.4 375.5 654.3C375.1 653.2 374.5 651.6 373.5 648.9C372.9 647.5 372.1 645.7 371.7 644.7C371.5 644.2 368.3 644.2 345.9 644.2L320.3 644.2L319.6 645.8C319.2 646.8 318.8 648 318.5 648.5C318.1 649.4 317.8 650.4 316.6 653.5C316.3 654.2 315.8 655.5 315.5 656.2C315.2 657 314.8 658.3 314.5 659.1C314.2 659.9 313.7 661 313.5 661.5C313.3 662 312.8 663.2 312.5 664C312.2 664.8 311.7 666 311.4 666.6L310.9 667.7L288.1 667.7C273.4 667.7 265.3 667.6 265.2 667.3ZM567.2 667.4C567.1 667.3 567 636.9 567 599.9L567 532.7L589.6 532.7L612.2 532.8L612.3 556.1C612.3 572.7 612.4 579.6 612.7 579.9C613.1 580.4 652.6 580.6 653.8 580.1C654.3 579.9 654.3 577.6 654.3 556.7C654.3 543.9 654.5 533.3 654.6 533.1C654.8 532.7 659.6 532.7 677.4 532.7L699.8 532.8L699.8 600.2L699.8 667.5L677.5 667.6C659 667.7 655 667.6 654.7 667.2C654.4 666.9 654.3 659.8 654.3 642.5L654.2 618.2L633.3 618.2L612.5 618.2L612.3 642.8C612.2 656.4 612.1 667.5 612.1 667.6C611.9 667.8 567.4 667.6 567.2 667.4ZM781.3 667.6C781.2 667.5 781.1 662.3 781 656L780.8 644.5L746 644.3L711.2 644.2L711.1 630L711 615.8L714.3 611C716.1 608.3 718.8 604.4 720.3 602.3C721.7 600.2 723.8 597.1 725 595.5C726.2 593.9 728.3 590.8 729.7 588.7C731.2 586.6 733.7 582.9 735.4 580.5C737 578.1 738.9 575.3 739.6 574.3C740.3 573.3 741.6 571.5 742.4 570.2C745.1 566.4 746.8 564 749.2 560.5C750.4 558.7 752.5 555.7 753.8 553.8C755.1 552 757.2 548.9 758.5 547C759.8 545.1 762.6 541.1 764.7 538.1L768.4 532.7L791.5 532.7C806 532.7 814.7 532.8 814.7 533C814.7 533.2 812 537.2 808.8 542C805.6 546.8 803 550.8 803 550.9C803 551 802.6 551.6 802 552.3C801.4 553 801 553.7 801 553.7C801 553.8 792.8 566.2 782.8 581.2C772.8 596.2 764.8 608.6 764.9 608.7C765.1 608.9 769.1 609 773.9 608.9L782.5 608.8L782.6 599C782.6 593.6 782.8 589.1 782.9 588.9C783.3 588.6 824.7 588.6 825.1 588.9C825.2 589.1 825.4 593.6 825.4 599L825.5 608.8L834 608.9C839.5 609 842.6 609.1 842.9 609.4C843.5 609.9 843.6 643.8 843 644.2C842.8 644.3 839 644.4 834.5 644.4C824.2 644.3 825.4 642.7 825.3 656.5L825.2 667.5L803.2 667.6C791.2 667.6 781.3 667.6 781.3 667.6ZM358.5 611C358.7 610.7 358 608.3 357.4 607.1C357.2 606.8 356.8 605.9 356.6 605.2C356.3 604.4 355.8 603.2 355.5 602.4C355.2 601.6 354.8 600.4 354.5 599.8C353.6 597.2 352.9 595.5 352.5 594.5C352.1 593.5 351.5 592 350.5 589.3C350.2 588.6 349.8 587.4 349.5 586.6C349.2 585.8 348.7 584.6 348.4 583.8C348.2 583.1 347.7 582 347.5 581.5C347.3 581 346.9 580 346.7 579.4C346.2 578.2 345.2 578 345.1 579.2C345 579.8 344.4 581.3 343.5 583.5C343.3 584 342.8 585.1 342.6 585.8C342.3 586.6 341.8 587.8 341.5 588.6C341.2 589.4 340.8 590.6 340.5 591.3C339.5 594 338.9 595.5 338.5 596.5C338.3 597 337.8 598.1 337.5 598.9C337.2 599.7 336.8 600.9 336.5 601.7C336.2 602.4 335.8 603.6 335.5 604.3C334.2 607.9 333.9 608.6 333.4 609.4C332.4 611.4 332.1 611.3 345.8 611.3C353.6 611.3 358.4 611.2 358.5 611Z"/></symbol>
+  <symbol id="t-start" viewBox="0 0 24 24"><path d="M3.500 11.500 12 4l8.500 7.500M6 9.800V20h12V9.800" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="t-time" viewBox="0 0 24 24"><path d="M12 5.500a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 9.500v4l2.500 2M9.500 2.500h5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="t-log" viewBox="0 0 24 24"><path d="M4.500 6.500h15v14h-15zM4.500 11h15M8.500 3.500v5M15.500 3.500v5M9 15.500l2 2 4-3.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="t-bell" viewBox="0 0 24 24"><path d="M8.300 10.500 7.200 5.800C6.800 4 7.800 3 9.400 3h5.200c1.600 0 2.600 1 2.200 2.800l-1.100 4.700M12 8.800a6.300 6.300 0 1 0 0 12.600 6.300 6.300 0 0 0 0-12.600z" fill="none" stroke="currentColor" stroke-width="2.200"/></symbol>
@@ -230,7 +239,17 @@ dialog .err{min-height:1.5em;margin:6px 0 0;color:var(--red);font-weight:600} fo
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z" fill="currentColor"/></symbol>
 </defs></svg>
 
-<main id="home" class="wrap">
+<main id="start" class="wrap">
+  <div class="hero">
+    <button class="weight" id="sWeight"><svg aria-hidden="true"><use href="#bell"/></svg><span></span></button>
+    <h1><svg role="img" aria-label="MACH4 Kettelball"><use href="#logo"/></svg></h1>
+  </div>
+  <button class="main" id="sGo">Neues Training starten</button>
+  <div id="sLast"></div>
+  <button class="sweek" id="sWeek"></button>
+</main>
+
+<main id="home" class="wrap" hidden>
   <header class="top">
     <h1>Übungen</h1>
     <button class="weight" id="btnWeight"><svg aria-hidden="true"><use href="#bell"/></svg><span id="wLabel"></span></button>
@@ -251,7 +270,8 @@ dialog .err{min-height:1.5em;margin:6px 0 0;color:var(--red);font-weight:600} fo
 </main>
 
 <nav class="tabs" id="tabs" aria-label="Hauptbereiche">
-  <button data-tab="home" aria-pressed="true"><svg aria-hidden="true"><use href="#t-bell"/></svg>Übungen</button>
+  <button data-tab="start" aria-pressed="true"><svg aria-hidden="true"><use href="#t-start"/></svg>Start</button>
+  <button data-tab="home" aria-pressed="false"><svg aria-hidden="true"><use href="#t-bell"/></svg>Übungen</button>
   <button data-tab="plans" aria-pressed="false"><svg aria-hidden="true"><use href="#t-list"/></svg>Trainings</button>
   <button data-tab="timer" aria-pressed="false"><svg aria-hidden="true"><use href="#t-time"/></svg>Timer</button>
   <button data-tab="log" aria-pressed="false"><svg aria-hidden="true"><use href="#t-log"/></svg>Verlauf</button>
@@ -740,7 +760,8 @@ function applyWeight() {
   if (!allBells().some(b => b[0] === db.weight)) db.weight = 16;
   document.documentElement.style.setProperty('--bell', allBells().find(b => b[0] === db.weight)[1]);
   $('wLabel').textContent = kgT(db.weight);
-  $('btnWeight').setAttribute('aria-label', `Deine Kettlebell: ${kgT(db.weight)}. Ändern`);
+  $('sWeight').lastChild.textContent = kgT(db.weight);
+  for (const id of ['btnWeight', 'sWeight']) $(id).setAttribute('aria-label', `Deine Kettlebell: ${kgT(db.weight)}. Ändern`);
 }
 const use = id => S('svg', { 'aria-hidden': 'true' }, S('use', { href: '#' + id }));
 let editBells = false;
@@ -754,7 +775,7 @@ function renderBells() {
   $('ownEdit').hidden = !db.bells.length; $('ownEdit').textContent = editBells ? 'Fertig' : 'Bearbeiten';
   $('ownHint').hidden = !!db.bells.length && !editBells; $('ownHint').textContent = editBells ? 'Tippe auf das Gewicht, das du ändern willst.' : 'Fehlt deine Kugel? Lege sie mit Gewicht und Farbe an.';
 }
-$('btnWeight').onclick = () => { editBells = false; renderBells(); $('sheet').showModal(); $('sheet').scrollTop = 0; };
+$('sWeight').onclick = $('btnWeight').onclick = () => { editBells = false; renderBells(); $('sheet').showModal(); $('sheet').scrollTop = 0; };
 $('ownEdit').onclick = () => { editBells = !editBells; renderBells(); };
 $('ownAdd').onclick = () => bellForm();
 /* Eigenes Gewicht anlegen (ohne b) oder ändern */
@@ -828,22 +849,25 @@ function render() {
 $('q').oninput = render;
 
 /* Sichtbare Ebenen: nur die oberste ist bedienbar */
-let tab = 'home';
+let tab = 'start';
 const LAYERS = ['entry', 'edit', 'pick', 'detail', 'run'];
 function layers() {
   const top = LAYERS.filter(id => !$(id).hidden).pop();
-  for (const id of ['home', 'plans', 'timer', 'log']) { $(id).hidden = id !== tab; $(id).inert = !!top; }
+  for (const id of ['start', 'home', 'plans', 'timer', 'log']) { $(id).hidden = id !== tab; $(id).inert = !!top; }
   $('tabs').inert = !!top;
   for (const id of LAYERS) $(id).inert = id !== top;
   document.body.style.overflow = top ? 'hidden' : '';
 }
-const tabY = { home: 0, plans: 0, timer: 0, log: 0 };
+const tabY = { start: 0, home: 0, plans: 0, timer: 0, log: 0 };
 $('tabs').onclick = e => {
-  const hit = e.target.closest('[data-tab]'), t = hit && hit.dataset.tab; if (!t || t === tab) return;
+  const hit = e.target.closest('[data-tab]'); if (hit) goTab(hit.dataset.tab);
+};
+function goTab(t) {
+  if (t === tab) return;
   tabY[tab] = scrollY; tab = t;
   for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.tab === t);
   layers(); window.scrollTo(0, tabY[t]);
-};
+}
 
 let cur = null, raf = 0;
 function mark(s) {
@@ -996,6 +1020,7 @@ function renderPlans() {
   $('pEmpty').hidden = !!db.plans.length;
   $('pList').replaceChildren(...db.plans.map(p => planRow(p, () => openPlan(p), () => startRun(p))));
   $('pTpl').replaceChildren(...TPL.map(t => planRow({ ...DEF, ...t }, () => addPlan(t))));
+  renderStart();
 }
 function addPlan(from) {
   let name = from ? from.name : 'Mein Training', n = 2; const base = name;
@@ -1389,7 +1414,29 @@ function renderLog() {
   for (const e of [...db.log].sort((a, b) => b.at - a.at)) { const m = dMonth(e.at); if (!months.has(m)) months.set(m, []); months.get(m).push(e); }
   $('lList').replaceChildren(...[...months].map(([m, list]) => el('section', {}, el('h2', { textContent: m }), el('ul', { className: 'plans' }, ...list.map(e =>
     el('li', {}, el('button', { className: 'plan', onclick: () => openEntry(e) }, el('b', { textContent: e.name }), el('small', { textContent: `${dDay(e.at)} · ${mins(e.secs)} · ${kgT(e.kg)}${e.part ? ' · vorzeitig beendet' : ''}` }), ...(e.note.trim() ? [el('span', { className: 'memo', textContent: e.note.trim() })] : []))))))));
+  renderStart();
 }
+/* ---------- Startseite ---------- */
+function renderStart() {
+  const d = new Date(), monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7).getTime(), week = db.log.filter(e => e.at >= monday);
+  /* Zuletzt trainiert, sonst das zuletzt angelegte Training */
+  const e = [...db.log].sort((a, b) => b.at - a.at).find(e => db.plans.some(p => p.id === e.plan)), p = e ? db.plans.find(p => p.id === e.plan) : db.plans.find(p => p.items.length);
+  $('sLast').replaceChildren(...(p ? [el('h2', { textContent: e ? 'Nochmal trainieren' : 'Dein Training' }), el('ul', { className: 'plans' }, planRow(p, () => openPlan(p), () => startRun(p)))] : []));
+  $('sWeek').hidden = !db.log.length;
+  $('start').classList.toggle('fresh', !p && !db.log.length);
+  $('sWeek').replaceChildren(el('span', { textContent: 'Diese Woche' }), el('b', { textContent: week.length ? `${trainings(week.length)}, ${mins(week.reduce((n, e) => n + e.secs, 0))}` : 'Noch kein Training' }));
+}
+$('sWeek').onclick = () => goTab('log');
+/* Training auswählen und sofort loslegen */
+$('sGo').onclick = () => {
+  const row = p => el('li', {}, el('button', { className: 'plan', onclick: () => { dlg.close(); startRun(p); } }, el('b', { textContent: p.name }), el('small', { textContent: summary(p) }), el('span', { className: 'go' }, use('i-play'))));
+  const list = (title, plans) => plans.length ? [el('h3', { textContent: title }), el('ul', { className: 'plans' }, ...plans.map(row))] : [];
+  dialog('Neues Training', el('p', { textContent: 'Tippe ein Training an, dann geht es gleich los.' }),
+    el('button', { className: 'main plain', textContent: 'Selbst zusammenstellen', onclick: () => { dlg.close(); $('btnNew').click(); } }),
+    ...list('Deine Trainings', db.plans.filter(p => p.items.length)), ...list('Vorlagen', TPL.map(t => ({ ...DEF, ...t }))),
+    act('Freier Timer ohne Übungen', () => goTab('timer')));
+};
+
 let entry = null;
 function openEntry(e) {
   entry = e; $('nName').textContent = e.name;
