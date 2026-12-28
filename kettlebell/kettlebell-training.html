@@ -202,6 +202,11 @@ dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(-
 .bells button{display:grid;justify-items:center;gap:4px;padding:10px 0 8px;border-radius:14px;border:2px solid transparent;background:var(--panel);font-weight:650;font-size:16px;font-variant-numeric:tabular-nums}
 .bells button[aria-pressed=true]{border-color:var(--ink)}
 .bells svg{width:34px;height:34px}
+#sheet .ghead{min-height:44px;margin-top:18px} #sheet h3{font-size:20px;font-weight:750} #sheet .main{margin-top:14px} #ownHint{margin:0 0 12px}
+.bells.edit button{border:2px dashed var(--soft)}
+#bKg{width:100%;min-height:54px;padding:0 16px;border:2px solid transparent;border-radius:14px;background:var(--panel);color:inherit;font:700 20px/1.2 Montserrat,-apple-system,system-ui,sans-serif} #bKg:focus{outline:0;border-color:#fff} #bKg::placeholder{color:var(--soft);font-weight:500;opacity:1}
+dialog .err{min-height:1.5em;margin:6px 0 0;color:var(--red);font-weight:600} form .nlabel{display:block;margin:14px 0 8px;font-size:16px;font-weight:700}
+.swatches{grid-template-columns:repeat(5,1fr);margin-bottom:22px} .swatches button{padding:9px 0}
 </style>
 </head>
 <body>
@@ -345,6 +350,10 @@ dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(-
   <h2 id="sheetT">Deine Kettlebell</h2>
   <p>Die Farben entsprechen den üblichen Farben von Wettkampf-Kettlebells.</p>
   <div class="bells" id="bells"></div>
+  <div class="ghead"><h3>Eigene Gewichte</h3><button id="ownEdit">Bearbeiten</button></div>
+  <p id="ownHint"></p>
+  <div class="bells" id="ownBells"></div>
+  <button class="main" id="ownAdd">Gewicht anlegen</button>
 </dialog>
 
 <input type="file" id="iFile" accept=".json,application/json" hidden>
@@ -701,7 +710,7 @@ const EX = [
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const KEY = 'kettlebell-training';
-let db = { v: 1, weight: 16, plans: [], log: [], prep: 10, swap: 5, sound: true, free: { work: 40, rest: 20, rounds: 8 } };
+let db = { v: 1, weight: 16, bells: [], plans: [], log: [], prep: 10, swap: 5, sound: true, free: { work: 40, rest: 20, rounds: 8 } };
 try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) db = { ...db, ...d }; } catch (e) {}
 if (!Array.isArray(db.plans)) db.plans = [];
 if (!Array.isArray(db.log)) db.log = [];
@@ -709,21 +718,74 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); return
 
 const PINK = '#f078ae', BLUE = '#3f9bea', YEL = '#f2b90c', PUR = '#a987ee', GRN = '#3bb273', ORG = '#f58a32', RED = '#ee6055';
 const BELLS = [[4, '#a9b4be'], [6, '#a9b4be'], [8, PINK], [10, PINK], [12, BLUE], [14, BLUE], [16, YEL], [18, YEL], [20, PUR], [22, PUR], [24, GRN], [28, ORG], [32, RED]];
+const COLORS = [['Grau', '#a9b4be'], ['Pink', PINK], ['Blau', BLUE], ['Gelb', YEL], ['Lila', PUR], ['Grün', GRN], ['Orange', ORG], ['Rot', RED], ['Türkis', '#35c4c4'], ['Weiß', '#ffffff']];
+const KG_MIN = 1, KG_MAX = 200, kgT = v => String(v).replace('.', ',') + ' kg';
+const kgNum = (v, def) => typeof v === 'number' && isFinite(v) ? Math.min(KG_MAX, Math.max(KG_MIN, Math.round(v * 100) / 100)) : def;
+/* Eigene Gewichte prüfen: nur neue Werte im erlaubten Bereich, jedes Gewicht gibt es einmal */
+function readBells(list, have) {
+  const seen = new Set([...BELLS.map(b => b[0]), ...have.map(b => b.kg)]), out = [];
+  for (const b of Array.isArray(list) ? list : []) {
+    const kg = b && b.kg >= KG_MIN && b.kg <= KG_MAX ? kgNum(b.kg, 0) : 0;
+    if (kg && !seen.has(kg)) { seen.add(kg); out.push({ kg, color: COLORS.some(c => c[1] === b.color) ? b.color : COLORS[0][1] }); }
+  }
+  return out;
+}
+const byKg = (a, b) => a.kg - b.kg;
+db.bells = readBells(db.bells, []).sort(byKg);
+const allBells = () => [...BELLS, ...db.bells.map(b => [b.kg, b.color])];
+const nearColor = kg => BELLS.reduce((a, b) => Math.abs(b[0] - kg) < Math.abs(a[0] - kg) ? b : a)[1];
 function applyWeight() {
-  const c = (BELLS.find(b => b[0] === db.weight) || BELLS[6])[1];
-  document.documentElement.style.setProperty('--bell', c);
-  $('wLabel').textContent = db.weight + ' kg';
-  $('btnWeight').setAttribute('aria-label', `Deine Kettlebell: ${db.weight} kg. Ändern`);
+  if (!allBells().some(b => b[0] === db.weight)) db.weight = 16;
+  document.documentElement.style.setProperty('--bell', allBells().find(b => b[0] === db.weight)[1]);
+  $('wLabel').textContent = kgT(db.weight);
+  $('btnWeight').setAttribute('aria-label', `Deine Kettlebell: ${kgT(db.weight)}. Ändern`);
 }
 const use = id => S('svg', { 'aria-hidden': 'true' }, S('use', { href: '#' + id }));
-$('btnWeight').onclick = () => {
-  $('bells').replaceChildren(...BELLS.map(([kg, c]) => {
-    const i = use('bell'); i.style.color = c;
-    const b = el('button', { onclick: () => { db.weight = kg; save(); applyWeight(); $('sheet').close(); } }, i, kg + ' kg');
-    b.setAttribute('aria-pressed', kg === db.weight); return b;
-  }));
-  $('sheet').showModal();
-};
+let editBells = false;
+function renderBells() {
+  if (!db.bells.length) editBells = false;
+  const tile = (kg, c, tap) => { const i = use('bell'); i.style.color = c; const b = el('button', { onclick: tap }, i, kgT(kg)); b.setAttribute('aria-pressed', kg === db.weight); return b; };
+  const pick = kg => () => { db.weight = kg; save(); applyWeight(); $('sheet').close(); };
+  $('bells').replaceChildren(...BELLS.map(([kg, c]) => tile(kg, c, pick(kg))));
+  $('ownBells').replaceChildren(...db.bells.map(b => { const t = tile(b.kg, b.color, editBells ? () => bellForm(b) : pick(b.kg)); if (editBells) t.setAttribute('aria-label', kgT(b.kg) + ' bearbeiten'); return t; }));
+  $('ownBells').classList.toggle('edit', editBells);
+  $('ownEdit').hidden = !db.bells.length; $('ownEdit').textContent = editBells ? 'Fertig' : 'Bearbeiten';
+  $('ownHint').hidden = !!db.bells.length && !editBells; $('ownHint').textContent = editBells ? 'Tippe auf das Gewicht, das du ändern willst.' : 'Fehlt deine Kugel? Lege sie mit Gewicht und Farbe an.';
+}
+$('btnWeight').onclick = () => { editBells = false; renderBells(); $('sheet').showModal(); $('sheet').scrollTop = 0; };
+$('ownEdit').onclick = () => { editBells = !editBells; renderBells(); };
+$('ownAdd').onclick = () => bellForm();
+/* Eigenes Gewicht anlegen (ohne b) oder ändern */
+function bellForm(b) {
+  let color = b ? b.color : YEL, chosen = !!b;
+  const input = el('input', { id: 'bKg', type: 'text', inputMode: 'decimal', enterKeyHint: 'done', autocomplete: 'off', maxLength: 9, placeholder: 'z. B. 13,5', value: b ? String(b.kg).replace('.', ',') : '' });
+  const err = el('p', { className: 'err', id: 'bErr' }); err.setAttribute('role', 'alert'); input.setAttribute('aria-describedby', 'bErr');
+  const value = () => { const t = input.value.trim().replace(/\s*kg$/i, '').replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) ? Math.round(t * 100) / 100 : NaN; };
+  const swatches = COLORS.map(([n, c]) => { const i = use('bell'); i.style.color = c; const w = el('button', { type: 'button', onclick: () => { color = c; chosen = true; mark(); } }, i); w.setAttribute('aria-label', n); return w; });
+  const mark = () => swatches.forEach((w, i) => w.setAttribute('aria-pressed', COLORS[i][1] === color));
+  input.oninput = () => { err.textContent = ''; const v = value(); if (!chosen && v) { color = nearColor(v); mark(); } };
+  const back = () => { dlg.close(); renderBells(); if (!$('sheet').open) $('sheet').showModal(); };
+  const store = (bells, weight) => {
+    const old = db; db = { ...db, bells: bells.sort(byKg), weight };
+    if (save()) return true;
+    db = old; err.textContent = 'Der Speicher ist voll. Es wurde nichts geändert.'; return false;
+  };
+  const submit = e => {
+    e.preventDefault(); const kg = value(), fail = t => { err.textContent = t; input.focus(); };
+    if (!(kg >= KG_MIN && kg <= KG_MAX)) return fail(`Gib ein Gewicht von ${KG_MIN} bis ${KG_MAX} kg ein.`);
+    if (allBells().some(x => x[0] === kg && !(b && b.kg === kg))) return fail(`${kgT(kg)} gibt es schon.`);
+    if (!store([...db.bells.filter(x => x !== b), { kg, color }], !b || db.weight === b.kg ? kg : db.weight)) return;
+    applyWeight(); if (b) back(); else { dlg.close(); $('sheet').close(); }
+  };
+  const remove = () => { if (store(db.bells.filter(x => x !== b), db.weight === b.kg ? 16 : db.weight)) { applyWeight(); back(); } };
+  mark();
+  dialog(b ? 'Gewicht ändern' : 'Eigenes Gewicht', el('form', { onsubmit: submit, noValidate: true },
+    el('label', { className: 'nlabel', htmlFor: 'bKg', textContent: 'Gewicht in kg' }), input, err,
+    el('span', { className: 'nlabel', textContent: 'Farbe' }), el('div', { className: 'bells swatches' }, ...swatches),
+    el('div', { className: 'pair' }, el('button', { type: 'button', className: 'main', textContent: 'Abbrechen', onclick: back }), el('button', { type: 'submit', className: 'main', textContent: b ? 'Speichern' : 'Anlegen' })),
+    ...(b ? [el('button', { type: 'button', className: 'main red', textContent: 'Gewicht löschen', onclick: remove })] : [])));
+  input.focus();
+}
 $('sheet').onclick = e => { if (e.target === $('sheet')) $('sheet').close(); };
 
 let cat = 'all';
@@ -804,7 +866,7 @@ function goStep(i) {
 /* Letzter Eintrag im Verlauf mit dieser Übung */
 function lastDone(ex) {
   const e = db.log.reduce((a, b) => b.items.some(i => i.ex === ex.id) && (!a || b.at > a.at) ? b : a, null); if (!e) return [];
-  return [el('dt', { textContent: 'Zuletzt' }), el('dd', { textContent: `${e.items.filter(i => i.ex === ex.id).map(done).join(' und ')} mit ${e.kg} kg, ${dDay(e.at)}` })];
+  return [el('dt', { textContent: 'Zuletzt' }), el('dd', { textContent: `${e.items.filter(i => i.ex === ex.id).map(done).join(' und ')} mit ${kgT(e.kg)}, ${dDay(e.at)}` })];
 }
 $('dAdd').onclick = () => {
   const ex = cur.ex, add = p => {
@@ -1310,13 +1372,13 @@ function renderLog() {
   const months = new Map();
   for (const e of [...db.log].sort((a, b) => b.at - a.at)) { const m = dMonth(e.at); if (!months.has(m)) months.set(m, []); months.get(m).push(e); }
   $('lList').replaceChildren(...[...months].map(([m, list]) => el('section', {}, el('h2', { textContent: m }), el('ul', { className: 'plans' }, ...list.map(e =>
-    el('li', {}, el('button', { className: 'plan', onclick: () => openEntry(e) }, el('b', { textContent: e.name }), el('small', { textContent: `${dDay(e.at)} · ${mins(e.secs)} · ${e.kg} kg${e.part ? ' · vorzeitig beendet' : ''}` }), ...(e.note.trim() ? [el('span', { className: 'memo', textContent: e.note.trim() })] : []))))))));
+    el('li', {}, el('button', { className: 'plan', onclick: () => openEntry(e) }, el('b', { textContent: e.name }), el('small', { textContent: `${dDay(e.at)} · ${mins(e.secs)} · ${kgT(e.kg)}${e.part ? ' · vorzeitig beendet' : ''}` }), ...(e.note.trim() ? [el('span', { className: 'memo', textContent: e.note.trim() })] : []))))))));
 }
 let entry = null;
 function openEntry(e) {
   entry = e; $('nName').textContent = e.name;
   $('nInfo').textContent = `${dFull(e.at)}, ${dTime(e.at)} Uhr. Dauer ${clock(e.secs)}${e.secs < 60 ? ' s' : ' min'}${e.format in FORMATS && e.format !== 'rounds' ? ', ' + FORMATS[e.format][0] : ''}${e.part ? ', vorzeitig beendet' : ''}.`;
-  $('nKg').replaceChildren(...[...new Set([...BELLS.map(b => b[0]), e.kg])].sort((a, b) => a - b).map(k => el('option', { value: k, textContent: k + ' kg' }))); $('nKg').value = e.kg;
+  $('nKg').replaceChildren(...[...new Set([...allBells().map(b => b[0]), e.kg])].sort((a, b) => a - b).map(k => el('option', { value: k, textContent: kgT(k) }))); $('nKg').value = e.kg;
   $('nDidT').textContent = e.free ? 'Intervalle' : 'Übungen';
   $('nDid').replaceChildren(...(e.free ? [el('li', { textContent: `${e.free.sets} × ${sec(e.free.work)} Belastung, ${e.free.rest ? sec(e.free.rest) + ' Pause' : 'ohne Pause'}` })] : e.items.map(i => {
     const ex = byId.get(i.ex);
@@ -1335,10 +1397,10 @@ $('nDel').onclick = () => dialog('Eintrag löschen?', el('p', { textContent: `�
 
 /* =====================================================================
    7. EXPORT UND IMPORT
-   Datei: { app, version, exported, data: { weight, prep, swap, sound, free, plans, log } }
+   Datei: { app, version, exported, data: { weight, bells, prep, swap, sound, free, plans, log } }
    Beim Import kommt nur dazu, was noch fehlt (Vergleich über id). Alle Werte werden geprüft.
    ===================================================================== */
-const APP = 'kettlebell-training', SETTINGS = ['weight', 'prep', 'swap', 'sound', 'free'];
+const APP = 'kettlebell-training', SETTINGS = ['weight', 'bells', 'prep', 'swap', 'sound', 'free'];
 function exportData() {
   const d = new Date(), day = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
   const data = Object.fromEntries([...SETTINGS, 'plans', 'log'].map(k => [k, db[k]]));
@@ -1360,11 +1422,11 @@ function readEntry(e) {
   const items = arr(e.items).filter(i => str(i.ex, 40)).map(i => ({ ex: str(i.ex, 40), sets: num(i.sets, 1, 9999, 1), ...(i.reps ? { reps: num(i.reps, 1, 1000, 1) } : { work: num(i.work, 1, 9999, 1) }), ...(i.side === true ? { side: true } : {}) }));
   const free = e.format === 'free' ? { sets: num(obj(e.free).sets, 1, 9999, 1), work: num(obj(e.free).work, 1, 9999, 1), rest: num(obj(e.free).rest, 0, 9999, 0) } : null;
   if (!items.length && !free) return null;
-  return { id: str(e.id, 60), at, name: str(e.name, 60).trim() || 'Training', format: free ? 'free' : Object.hasOwn(FORMATS, e.format) ? e.format : 'rounds', secs: num(e.secs, 0, 1e6, 0), kg: num(e.kg, 1, 200, 16), items, note: str(e.note, 2000), ...(free ? { free } : {}), ...(str(e.plan, 60) ? { plan: str(e.plan, 60) } : {}), ...(e.part === true ? { part: true } : {}) };
+  return { id: str(e.id, 60), at, name: str(e.name, 60).trim() || 'Training', format: free ? 'free' : Object.hasOwn(FORMATS, e.format) ? e.format : 'rounds', secs: num(e.secs, 0, 1e6, 0), kg: kgNum(e.kg, 16), items, note: str(e.note, 2000), ...(free ? { free } : {}), ...(str(e.plan, 60) ? { plan: str(e.plan, 60) } : {}), ...(e.part === true ? { part: true } : {}) };
 }
-function readSettings(d) {
+function readSettings(d, bells) {
   const f = obj(d.free);
-  return { weight: BELLS.some(b => b[0] === d.weight) ? d.weight : db.weight, prep: num(d.prep, 0, 60, db.prep), swap: num(d.swap, 0, 60, db.swap), sound: typeof d.sound === 'boolean' ? d.sound : db.sound, free: { work: num(f.work, 5, 900, db.free.work), rest: num(f.rest, 0, 600, db.free.rest), rounds: num(f.rounds, 1, 50, db.free.rounds) } };
+  return { weight: BELLS.some(b => b[0] === d.weight) || bells.some(b => b.kg === d.weight) ? d.weight : db.weight, prep: num(d.prep, 0, 60, db.prep), swap: num(d.swap, 0, 60, db.swap), sound: typeof d.sound === 'boolean' ? d.sound : db.sound, free: { work: num(f.work, 5, 900, db.free.work), rest: num(f.rest, 0, 600, db.free.rest), rounds: num(f.rounds, 1, 50, db.free.rounds) } };
 }
 const okBtn = t => el('button', { className: 'main', textContent: t, onclick: () => dlg.close() });
 const tell = (title, text) => dialog(title, el('p', { textContent: text }), okBtn('OK'));
@@ -1380,17 +1442,19 @@ async function importFile(file) {
     return out;
   };
   const plans = fresh(f.data.plans, db.plans, readPlan), log = fresh(f.data.log, db.log, readEntry);
+  const newBells = readBells(f.data.bells, db.bells), bells = [...db.bells, ...newBells].sort(byKg);
   const box = el('input', { type: 'checkbox', checked: !db.plans.length && !db.log.length }); box.setAttribute('role', 'switch');
   const li = t => el('li', { textContent: t });
   dialog('Daten importieren', el('ul', {},
     li(plans.length ? trainings(plans.length) + (plans.length === 1 ? ' kommt dazu' : ' kommen dazu') : 'Keine neuen Trainings'),
     li(log.length ? entries(log.length) + (log.length === 1 ? ' kommt' : ' kommen') + ' in den Verlauf' : 'Keine neuen Einträge im Verlauf'),
+    ...(newBells.length ? [li(newBells.length === 1 ? '1 eigenes Gewicht kommt dazu' : newBells.length + ' eigene Gewichte kommen dazu')] : []),
     ...(known ? [li(`${known} schon vorhanden, ${known === 1 ? 'bleibt' : 'bleiben'} unverändert`)] : []),
     ...(bad ? [li(`${bad} fehlerhaft, ${bad === 1 ? 'wird' : 'werden'} ausgelassen`)] : [])),
     el('label', { className: 'switch' }, 'Gewicht und Timer-Einstellungen übernehmen', box),
     el('div', { className: 'pair' }, el('button', { className: 'main', textContent: 'Abbrechen', onclick: () => dlg.close() }),
       el('button', { className: 'main', textContent: 'Importieren', onclick: () => {
-        const old = db; db = { ...db, ...(box.checked ? readSettings(f.data) : {}), plans: [...db.plans, ...plans], log: [...db.log, ...log].sort((a, b) => b.at - a.at) };
+        const old = db; db = { ...db, ...(box.checked ? readSettings(f.data, bells) : {}), bells, plans: [...db.plans, ...plans], log: [...db.log, ...log].sort((a, b) => b.at - a.at) };
         if (!save()) { db = old; return tell('Import nicht möglich', 'Der Speicher reicht nicht aus. Es wurde nichts geändert.'); }
         applyWeight(); renderTimer(); renderPlans(); renderLog(); dlg.close();
       } })));
