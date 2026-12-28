@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kettlebell Training</title>
+<style>
+:root{
+  --bg:#edf0f3; --stage:#dde3e8; --line:#cdd5dc; --ink:#14181d; --soft:#56616c;
+  --near:#2b343d; --torso:#46525e; --far:#8a97a3; --bell:#f2b90c; --bell-edge:#14181d; --on:#14181d;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#13171b; --stage:#20272e; --line:#323c45; --ink:#eef2f5; --soft:#a0acb7;
+  --near:#e6ebef; --torso:#b3bfc9; --far:#66737f; --bell-edge:#0b0e11;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:ui-rounded,-apple-system,system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 0 14px}
+.top h1{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.weight{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:22px;background:var(--bell);color:var(--on);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.weight svg{width:20px;height:20px}
+
+.chips{position:sticky;top:0;z-index:2;display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:8px 18px;background:var(--bg);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);font-weight:600;font-size:16px}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+.group{margin-top:22px}
+.group h2{font-size:21px;font-weight:750;margin-bottom:4px}
+.group ul{list-style:none;margin:0;padding:0}
+.group li+li{border-top:1px solid var(--line)}
+.ex{display:flex;align-items:center;gap:14px;width:100%;padding:10px 0}
+.ex .thumb{flex:none;width:84px;height:84px;border-radius:16px;background:var(--stage);overflow:hidden}
+.ex b{display:block;font-size:18px;font-weight:650;line-height:1.25}
+.ex small{display:block;margin-top:3px;font-size:15px;color:var(--soft)}
+svg.fig{display:block;width:100%;height:100%}
+
+#detail{position:fixed;inset:0;z-index:5;overflow-y:auto;background:var(--bg);-webkit-overflow-scrolling:touch}
+.stage{position:sticky;top:0;z-index:1;background:var(--stage)}
+.stage .in{max-width:640px;margin:0 auto;height:min(50vh,430px);height:min(50svh,430px);padding-top:env(safe-area-inset-top)}
+.round{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--bg)}
+.round svg{width:22px;height:22px}
+.back{position:absolute;top:calc(10px + env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left))}
+.ctl{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));display:flex;gap:8px}
+.ctl .slow{width:auto;padding:0 16px;border-radius:23px;font-weight:600;font-size:15px}
+.ctl .slow[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.viewnote{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:10px;font-size:14px;color:var(--soft)}
+#detail h2{font-size:30px;font-weight:800;letter-spacing:-.015em;margin-top:22px}
+.en{margin:4px 0 0;color:var(--soft)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0 0;font-size:16px}
+.facts dt{color:var(--soft)} .facts dd{margin:0}
+#detail h3{font-size:20px;font-weight:750;margin:28px 0 6px}
+.steps{list-style:none;margin:0 -12px;padding:0;counter-reset:s}
+.steps button{display:flex;gap:12px;width:100%;padding:11px 12px;border-radius:14px;counter-increment:s}
+.steps button::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;background:var(--stage);font-variant-numeric:tabular-nums}
+.steps button:disabled{color:inherit;cursor:default}
+.steps button.on{background:var(--stage)}
+.steps button.on::before{background:var(--bell);color:var(--on)}
+.tips{margin:0;padding-left:20px} .tips li{margin:6px 0}
+
+dialog{width:min(100%,480px);max-width:none;margin:auto auto 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(8 11 14/.5)}
+dialog h2{font-size:23px;font-weight:800} dialog p{margin:6px 0 16px;color:var(--soft);font-size:16px}
+.bells{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bells button{display:grid;justify-items:center;gap:4px;padding:10px 0 8px;border-radius:14px;border:2px solid transparent;background:var(--stage);font-weight:650;font-size:16px;font-variant-numeric:tabular-nums}
+.bells button[aria-pressed=true]{border-color:var(--ink)}
+.bells svg{width:34px;height:34px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M8.2 11 7 5.6C6.6 3.7 7.8 2.5 9.4 2.5h5.2c1.6 0 2.8 1.2 2.4 3.1L15.800 11" fill="none" stroke="currentColor" stroke-width="2.600"/><circle cx="12" cy="15" r="7.500" fill="currentColor"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<main id="home" class="wrap">
+  <header class="top">
+    <h1>Übungen</h1>
+    <button class="weight" id="btnWeight"><svg aria-hidden="true"><use href="#bell"/></svg><span id="wLabel"></span></button>
+  </header>
+  <nav class="chips" id="chips" aria-label="Bereich"></nav>
+  <div id="list"></div>
+</main>
+
+<section id="detail" hidden aria-labelledby="dName">
+  <div class="stage">
+    <div class="in" id="dStage"></div>
+    <button class="round back" id="btnBack" aria-label="Zurück zur Übersicht"><svg><use href="#i-back"/></svg></button>
+    <span class="viewnote" id="dView"></span>
+    <div class="ctl">
+      <button class="round slow" id="btnSlow" aria-pressed="false">Langsam</button>
+      <button class="round" id="btnPlay"><svg><use id="playIcon" href="#i-pause"/></svg></button>
+    </div>
+  </div>
+  <div class="wrap">
+    <h2 id="dName" tabindex="-1"></h2>
+    <p class="en" id="dEn"></p>
+    <dl class="facts" id="dFacts"></dl>
+    <h3>Ablauf</h3>
+    <ol class="steps" id="dSteps"></ol>
+    <h3>Darauf achten</h3>
+    <ul class="tips" id="dTips"></ul>
+  </div>
+</section>
+
+<dialog id="sheet" aria-labelledby="sheetT">
+  <h2 id="sheetT">Deine Kettlebell</h2>
+  <p>Die Farben entsprechen den üblichen Farben von Wettkampf-Kettlebells.</p>
+  <div class="bells" id="bells"></div>
+</dialog>
+
+<script>
+'use strict';
+/* =====================================================================
+   1. FIGUR
+   Koordinaten: x nach vorn, y nach oben, Boden = 0.
+   Eine Pose beschreibt nur Hüfte, Oberkörperwinkel, Füße, Hände und Kugel.
+   Knie und Ellenbogen werden berechnet.
+     hip [x,y]   t = Neigung des Oberkörpers (0 aufrecht, + nach vorn)
+     ln/lf       Fuß nah/fern: [x, y, Fußwinkel]
+     hn/hf       Hand nah/fern: [Winkel, Streckung 0-1] ab Schulter (0 unten, 90 vorn, 180 oben)
+                 oder {x,y} fest im Raum, {c:[dx,dy]} ab Schultermitte, 'b' = am Griff
+     en/ef       Seite des Ellenbogens (1 oder -1)
+     b           Kugel: on = 'n' | 'f' | 'hip' (mit off) | [x,y];  k = Richtung Griff -> Kugel (null = wie Arm)
+     z           Ebene der Kugel: front | mid (zwischen den Beinen) | back
+   ===================================================================== */
+const SHIN = 36, THIGH = 36, TORSO = 46, UPPER = 25, FORE = 24, ARM = 49, BELL = 15;
+const R = Math.PI / 180;
+const BASE = { hip: [0, 75], t: 0, hd: null, tl: 1, ln: [0, 4, 0], lf: [4, 4, 0], hn: [5, .992], hf: [-5, .992], en: 1, ef: 1, b: { on: 'n', k: null }, z: 'front', scroll: 0 };
+const mix = (a, b, u) => a + (b - a) * u;
+const mixP = (a, b, u) => a.map((v, i) => mix(v, b[i], u));
+
+function bend(a, b, l1, l2, dir) {
+  let dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || .001;
+  const max = l1 + l2 - .2;
+  if (d > max) { b = [a[0] + dx / d * max, a[1] + dy / d * max]; dx = b[0] - a[0]; dy = b[1] - a[1]; d = max; }
+  const m = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - m * m)) * dir;
+  return [[a[0] + dx / d * m + dy / d * h, a[1] + dy / d * m - dx / d * h], b];
+}
+/* Mischt zwei Posen und liefert alle Punkte des Körpers. */
+function solve(A, B, u, front) {
+  const near = u < .5 ? A : B, hip = mixP(A.hip, B.hip, u), t = mix(A.t, B.t, u), tl = mix(A.tl, B.tl, u);
+  const sc = [hip[0] + TORSO * tl * Math.sin(t * R), hip[1] + TORSO * tl * Math.cos(t * R)];
+  const w = front ? 12 : 0, hw = front ? 7 : 0;
+  const sh = { n: [sc[0] + w * Math.cos(t * R), sc[1] - w * Math.sin(t * R)], f: [sc[0] - w * Math.cos(t * R), sc[1] + w * Math.sin(t * R)] };
+  const pt = t * .35 * R, hj = { n: [hip[0] + hw * Math.cos(pt), hip[1] - hw * Math.sin(pt)], f: [hip[0] - hw * Math.cos(pt), hip[1] + hw * Math.sin(pt)] };
+  const side = s => front && s === 'f' ? -1 : 1;
+  const polar = (s, p) => [sh[s][0] + side(s) * ARM * p[1] * Math.sin(p[0] * R), sh[s][1] - ARM * p[1] * Math.cos(p[0] * R)];
+  const place = (s, h) => Array.isArray(h) ? polar(s, h) : h.c ? [sc[0] + h.c[0], sc[1] + h.c[1]] : [h.x, h.y];
+  const free = (s, key) => {
+    const a = A[key], b = B[key];
+    if (Array.isArray(a) && Array.isArray(b)) return polar(s, mixP(a, b, u));
+    return mixP(place(s, a), place(s, b), u);
+  };
+  const own = {};
+  const hand = s => own[s] || (own[s] = (() => {
+    const key = 'h' + s, a = A[key], b = B[key];
+    if (a !== 'b' && b !== 'b') return free(s, key);
+    const at = P => P[key] === 'b' ? grip(P) : place(s, P[key]);
+    return mixP(at(A), at(B), u);
+  })());
+  const grip = P => P.b.on === 'n' || P.b.on === 'f' ? (P['h' + P.b.on] === 'b' ? sc : (P === A ? A : B, handOf(P, P.b.on))) : P.b.on === 'hip' ? [hip[0] + P.b.off[0], hip[1] + P.b.off[1]] : P.b.on;
+  const handOf = (P, s) => { const o = P === A ? B : A, k = 'h' + s; return o[k] !== 'b' ? free(s, k) : place(s, P[k]); };
+  const kOf = P => P.b.k !== null ? P.b.k : Array.isArray(P['h' + P.b.on]) ? P['h' + P.b.on][0] * side(P.b.on) : 0;
+  const g = mixP(grip(A), grip(B), u), k = mix(kOf(A), kOf(B), u);
+  const J = { hip, t, sc, sh, hj, g, k, z: near.z, front };
+  for (const s of ['n', 'f']) {
+    const foot = mixP(A['l' + s], B['l' + s], u);
+    [J['k' + s], J['a' + s]] = bend(hj[s], foot, THIGH, SHIN, -side(s));
+    J['fa' + s] = foot[2];
+    const e = mix(A['e' + s], B['e' + s], u);
+    [J['e' + s], J['h' + s]] = bend(sh[s], hand(s), UPPER, FORE, front ? -side(s) * e : e);
+  }
+  const hd = P => P.hd === null ? (P.t > 0 && !front ? P.t * .75 : P.t) : P.hd;
+  J.hd = mix(hd(A), hd(B), u);
+  J.head = [sc[0] + 17 * Math.sin(J.hd * R), sc[1] + 17 * Math.cos(J.hd * R)];
+  J.ball = [g[0] + BELL * Math.sin(k * R), g[1] - BELL * Math.cos(k * R)];
+  return J;
+}
+
+const NS = 'http://www.w3.org/2000/svg';
+const S = (tag, at = {}, ...kids) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); n.append(...kids); return n; };
+const f1 = v => v.toFixed(1), P2 = p => f1(p[0]) + ' ' + f1(-p[1]);
+
+function Figure(ex) {
+  const front = ex.view === 'front' || ex.view === 'top', top = ex.view === 'top';
+  const svg = S('svg', { class: 'fig', viewBox: '-102 -199 204 212', 'aria-hidden': 'true' });
+  const ground = top ? S('rect', { x: -98, y: -152, width: 196, height: 104, rx: 8, fill: 'none', stroke: 'var(--far)', 'stroke-width': 1.5, 'stroke-dasharray': '2 5', 'stroke-linecap': 'round' })
+    : S('path', { d: 'M-90 1.500H90', stroke: 'var(--far)', 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none' });
+  const dash = S('path', { d: 'M-90 1.500H90', stroke: 'var(--stage)', 'stroke-width': 4, 'stroke-dasharray': '4 20', fill: 'none' });
+  const world = S('g', top ? { transform: 'translate(-78 -100) rotate(90)' } : {});
+  svg.append(ground); if (ex.walk) svg.append(dash); svg.append(world);
+  const limb = (c, w1, w2) => {
+    const o = S('path', { fill: 'none', stroke: 'var(--stage)', 'stroke-width': w1 + 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const a = S('path', { fill: 'none', stroke: c, 'stroke-width': w1, 'stroke-linecap': 'round' }), b = S('path', { fill: 'none', stroke: c, 'stroke-width': w2, 'stroke-linecap': 'round' });
+    return { g: S('g', {}, o, a, b), o, a, b };
+  };
+  const leg = c => { const l = limb(c, 13, 9.5); l.foot = S('path', { fill: 'none', stroke: c, 'stroke-width': 7, 'stroke-linecap': 'round' }); l.g.append(l.foot); return l; };
+  const farC = front ? 'var(--near)' : 'var(--far)';
+  const L = { n: leg('var(--near)'), f: leg(farC) }, A = { n: limb('var(--near)', 8.5, 7.5), f: limb(farC, 8.5, 7.5) };
+  const torso = S('path', { fill: 'var(--torso)', stroke: 'var(--torso)', 'stroke-width': 8, 'stroke-linejoin': 'round' });
+  const neck = S('path', { stroke: 'var(--near)', 'stroke-width': 7, 'stroke-linecap': 'round' });
+  const skull = S('g', {}, S('circle', { r: 12, fill: 'var(--stage)' }), S('circle', { r: 10, fill: 'var(--near)' }));
+  if (!front) skull.append(S('path', { d: 'M7 -4 12.500 1 8 4z', fill: 'var(--near)', stroke: 'var(--near)', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
+  const head = S('g', {}, neck, skull);
+  const bell = S('g', {}, S('path', { d: 'M-6 9 -7 2C-7.500 -2 -5.500 -3 -3 -3H3C5.500 -3 7.500 -2 7 2L6 9', fill: 'none', stroke: 'var(--bell-edge)', 'stroke-width': 6 }),
+    S('circle', { cy: BELL, r: 12, fill: 'var(--bell-edge)' }), S('path', { d: 'M-6 9 -7 2C-7.500 -2 -5.500 -3 -3 -3H3C5.500 -3 7.500 -2 7 2L6 9', fill: 'none', stroke: 'var(--bell)', 'stroke-width': 3.2 }), S('circle', { cy: BELL, r: 10.4, fill: 'var(--bell)' }));
+  let order = '';
+  const orders = {
+    front: () => [A.f.g, L.f.g, L.n.g, torso, head, bell, A.n.g],
+    frontF: () => [L.f.g, L.n.g, torso, head, bell, A.f.g, A.n.g],
+    mid: () => [A.f.g, L.f.g, bell, torso, head, A.n.g, L.n.g],
+    midF: () => [bell, L.f.g, L.n.g, torso, head, A.f.g, A.n.g],
+    back: () => [bell, A.f.g, L.f.g, L.n.g, torso, head, A.n.g],
+    backF: () => [bell, A.f.g, A.n.g, L.f.g, L.n.g, torso, head]
+  };
+  function draw(J, walk = 0) {
+    let z = J.z; if (z === 'mid' && !front && J.g[0] > J.hip[0] + 18) z = 'front';
+    const key = z + (front ? 'F' : '');
+    if (key !== order) { order = key; world.replaceChildren(...orders[key]()); }
+    for (const s of ['n', 'f']) {
+      const l = L[s], a = A[s], h = J.hj[s], k = J['k' + s], an = J['a' + s];
+      l.o.setAttribute('d', `M${P2(h)}L${P2(k)}L${P2(an)}`); l.a.setAttribute('d', `M${P2(h)}L${P2(k)}`); l.b.setAttribute('d', `M${P2(k)}L${P2(an)}`);
+      const fa = J['fa' + s] * R, dir = front ? (s === 'f' ? -.45 : .45) : 1;
+      l.foot.setAttribute('d', `M${P2([an[0] - 3 * dir * Math.cos(fa), an[1] - 3 * Math.sin(fa)])}L${P2([an[0] + 12 * dir * Math.cos(fa), an[1] + 12 * Math.sin(fa)])}`);
+      const sh = J.sh[s], e = J['e' + s], ha = J['h' + s];
+      a.o.setAttribute('d', `M${P2(sh)}L${P2(e)}L${P2(ha)}`); a.a.setAttribute('d', `M${P2(sh)}L${P2(e)}`); a.b.setAttribute('d', `M${P2(e)}L${P2(ha)}`);
+    }
+    const n = [Math.cos(J.t * R), -Math.sin(J.t * R)], q = (p, w, up) => P2([p[0] + n[0] * w + Math.sin(J.t * R) * up, p[1] + n[1] * w + Math.cos(J.t * R) * up]);
+    const sw = front ? 10 : 6, hw = front ? 6.5 : 4.5;
+    torso.setAttribute('d', `M${q(J.sc, -sw, 0)}L${q(J.sc, sw, 0)}L${q(J.hip, hw, 0)}L${q(J.hip, -hw, 0)}Z`);
+    neck.setAttribute('d', `M${P2(J.sc)}L${P2(J.head)}`);
+    skull.setAttribute('transform', `translate(${P2(J.head)}) rotate(${f1(J.hd)})`);
+    bell.setAttribute('transform', `translate(${P2(J.g)}) rotate(${f1(-J.k)})`);
+    if (ex.walk) dash.setAttribute('stroke-dashoffset', f1(walk * ex.walk));
+  }
+  return { svg, draw, front };
+}
+
+/* Bewegung: jede Pose erbt, was sie nicht selbst angibt, von der vorherigen. */
+function timeline(ex) {
+  if (ex.tl) return ex.tl;
+  let last = BASE; const fr = ex.f.map(x => (last = { ...last, hd: null, d: 700, hold: 0, s: undefined, ease: ex.ease, ...x }));
+  if (ex.rev) for (let i = fr.length - 2; i > 0; i--) fr.push({ ...fr[i], d: fr[i + 1].d, hold: fr[i].hold });
+  if (ex.rev) fr[0].d = fr[1].d;
+  const seg = []; let T = 0;
+  fr.forEach((a, i) => { const b = fr[(i + 1) % fr.length]; seg.push({ a, b, t0: T, hold: a.hold, d: b.d }); T += a.hold + b.d; });
+  return ex.tl = { fr, seg, T };
+}
+const EASE = { io: u => u * u * (3 - 2 * u), lin: u => u, in: u => u * u, out: u => u * (2 - u) };
+function sample(ex, fig, time) {
+  const { seg, T } = timeline(ex); time = ((time % T) + T) % T;
+  let i = seg.length - 1; while (i && seg[i].t0 > time) i--;
+  const s = seg[i], u = Math.min(1, Math.max(0, (time - s.t0 - s.hold) / s.d));
+  fig.draw(solve(s.a, s.b, (EASE[s.b.ease] || EASE.io)(u), fig.front), time / T);
+  return u > .45 ? s.b.s : s.a.s;
+}
+
+/* =====================================================================
+   2. ÜBUNGEN
+   ===================================================================== */
+const CATS = { hinge: 'Hüfte und Rücken', squat: 'Beine', push: 'Drücken', pull: 'Ziehen', core: 'Rumpf', full: 'Ganzkörper' };
+const LEVEL = ['', 'Einsteiger', 'Mittel', 'Fortgeschritten'];
+const RACK = [110, .28], RK = 50, TOP = [180, .998], TK = -35;
+const GOB = { hn: [95, .36], hf: 'b', b: { on: 'n', k: 10 } };
+const SQ = { hip: [-20, 37], t: 28 };
+const BACK = { hip: [-23, 58], t: 64, hd: 40 };
+const FREE = [-8, .95];
+
+const EX = [
+/* ---------- Hüfte und Rücken ---------- */
+{ id: 'deadlift', n: 'Kreuzheben', en: 'Deadlift', c: 'hinge', l: 1, m: 'Gesäß, Beinrückseite, unterer Rücken', th: 0,
+  st: ['Stell dich hüftbreit hin, die Kettlebell steht zwischen den Füßen. Schieb die Hüfte nach hinten und greif mit beiden Händen zu.', 'Drück die Füße in den Boden und richte dich auf, bis Hüfte und Knie gestreckt sind.', 'Schieb die Hüfte wieder zurück und stell die Kugel kontrolliert ab.'],
+  tip: ['Der Rücken bleibt vom Becken bis zum Kopf gerade.', 'Die Bewegung kommt aus der Hüfte, nicht aus den Knien.', 'Oben nicht ins Hohlkreuz gehen.'],
+  f: [{ hip: [-21, 50], t: 58, hn: [-12, 1], hf: 'b', b: { on: 'n', k: 0 }, s: 0, hold: 450, d: 1100 }, { hip: [0, 75], t: 0, hn: [8, .992], s: 1, hold: 500, d: 900 }, { hip: [-16, 60], t: 45, hn: [-6, .998], s: 2, d: 600, ease: 'in' }] },
+{ id: 'swing', n: 'Swing', en: 'Kettlebell Swing', c: 'hinge', l: 1, m: 'Gesäß, Beinrückseite, Rumpf, Ausdauer', th: 2, 
+  st: ['Schieb die Hüfte weit nach hinten und führ die Kugel hoch zwischen die Oberschenkel.', 'Streck die Hüfte explosiv. Gesäß und Bauch sind fest, die Arme bleiben locker.', 'Die Kugel schwebt bis etwa Brusthöhe. Du stehst gerade wie im Stütz.', 'Lass die Kugel fallen und klapp erst in der Hüfte ein, wenn die Arme den Körper berühren.'],
+  tip: ['Die Kraft kommt aus der Hüfte, die Arme heben nicht.', 'Es ist keine Kniebeuge: Die Schienbeine bleiben fast senkrecht.', 'Schultern tief und weg von den Ohren.'],
+  f: [{ ...BACK, hn: [-48, .998], hf: 'b', b: { on: 'n', k: -58 }, z: 'mid', s: 0, d: 420, ease: 'out', hold: 60 }, { hip: [-2, 74], t: 6, hn: [22, .998], b: { on: 'n', k: 14 }, s: 1, d: 330, ease: 'in' }, { hip: [1, 75], t: -3, hn: [84, .998], b: { on: 'n', k: 84 }, s: 2, d: 430, ease: 'out', hold: 90 }, { hip: [-1, 75], t: 2, hn: [22, .998], b: { on: 'n', k: 26 }, s: 3, d: 430, ease: 'in' }] },
+{ id: 'swing1', n: 'Einarmiger Swing', en: 'One-Arm Swing', c: 'hinge', l: 2, side: 1, m: 'Gesäß, Beinrückseite, seitlicher Rumpf, Griffkraft', th: 2,
+  st: ['Führ die Kugel mit einer Hand zwischen die Beine. Der freie Arm schwingt außen mit.', 'Streck die Hüfte explosiv und halte beide Schultern auf einer Höhe.', 'Die Kugel schwebt auf Brusthöhe, der Körper ist lang und fest.', 'Lass sie zurückfallen und bremse mit der Hüfte.'],
+  tip: ['Widersteh dem Zug zur Seite: Brust und Becken zeigen nach vorn.', 'Beide Füße gleich belasten.', 'Erst üben, wenn der beidhändige Swing sicher sitzt.'],
+  f: [{ ...BACK, hn: [-48, .998], hf: [-62, .9], b: { on: 'n', k: -58 }, z: 'mid', s: 0, d: 420, ease: 'out', hold: 60 }, { hip: [-2, 74], t: 6, hn: [22, .998], hf: [0, .9], b: { on: 'n', k: 14 }, s: 1, d: 330, ease: 'in' }, { hip: [1, 75], t: -3, hn: [84, .998], hf: [35, .8], b: { on: 'n', k: 84 }, s: 2, d: 430, ease: 'out', hold: 90 }, { hip: [-1, 75], t: 2, hn: [22, .998], hf: [0, .9], b: { on: 'n', k: 26 }, s: 3, d: 430, ease: 'in' }] },
+{ id: 'suitcasedl', n: 'Kofferheben', en: 'Suitcase Deadlift', c: 'hinge', l: 1, side: 1, m: 'Gesäß, Beine, seitlicher Rumpf, Griffkraft', th: 0,
+  st: ['Die Kettlebell steht außen neben deinem Fuß. Geh in Hüfte und Knie und greif sie mit einer Hand.', 'Steh auf, ohne dich zur Seite zu neigen.', 'Senk die Kugel gerade neben dem Fuß wieder ab.'],
+  tip: ['Beide Schultern bleiben auf gleicher Höhe.', 'Druck auf den Fersen halten, nicht auf die Zehen kippen.'],
+  f: [{ hip: [-21, 43], t: 44, hn: [-7, .99], hf: [20, .85], b: { on: 'n', k: 0 }, s: 0, hold: 400, d: 1100 }, { hip: [0, 75], t: 0, hn: [2, .992], hf: FREE, s: 1, hold: 500, d: 900 }, { hip: [-14, 57], t: 34, hn: [-4, .998], hf: [10, .9], s: 2, d: 600, ease: 'in' }] },
+{ id: 'sldl', n: 'Einbeiniges Kreuzheben', en: 'Single-Leg Deadlift', c: 'hinge', l: 2, side: 1, m: 'Gesäß, Beinrückseite, Gleichgewicht', th: 1,
+  st: ['Steh auf einem Bein, das Knie ist leicht gebeugt. Die Kugel hängt vor dem Standbein.', 'Kipp nach vorn, während das freie Bein nach hinten steigt. Kopf bis Ferse bilden eine Linie.', 'Zieh dich mit dem Gesäß des Standbeins wieder in den Stand.'],
+  tip: ['Das Becken bleibt gerade und dreht nicht auf.', 'Langsam arbeiten. Zum Üben an der Wand abstützen.'],
+  f: [{ hip: [-14, 74], t: 2, ln: [-14, 4, 0], lf: [-16, 10, -15], hn: [6, .992], hf: FREE, b: { on: 'n', k: 0 }, s: 0, hold: 400, d: 1300 }, { hip: [-20, 71], t: 78, hd: 65, lf: [-96, 80, -80], hn: [0, .992], hf: [10, .6], s: 1, hold: 500, d: 1500 }, { hip: [-17, 73], t: 40, lf: [-60, 36, -50], hn: [2, .992], s: 2, d: 700, ease: 'in' }] },
+{ id: 'hipthrust', n: 'Hüftheben am Boden', en: 'Hip Thrust / Glute Bridge', c: 'hinge', l: 1, m: 'Gesäß, Beinrückseite', th: 1,
+  st: ['Leg dich auf den Rücken und stell die Füße auf. Die Kugel liegt auf der Hüfte, beide Hände halten sie fest.', 'Drück die Fersen in den Boden und heb die Hüfte, bis Knie, Hüfte und Schultern eine Linie bilden.', 'Senk die Hüfte langsam ab, ohne sie ganz abzulegen.'],
+  tip: ['Oben das Gesäß eine Sekunde fest anspannen.', 'Die Rippen bleiben unten, kein Hohlkreuz.'],
+  f: [{ hip: [4, 10], t: -90, hd: -92, ln: [42, 4, 0], lf: [45, 4, 0], hn: 'b', hf: 'b', b: { on: 'hip', off: [-9, 19], k: 95 }, s: 0, hold: 300, d: 1100 }, { hip: [-1, 33], t: -120, hd: -92, b: { on: 'hip', off: [-10, 17], k: 70 }, s: 1, hold: 900, d: 1000 }, { hip: [2, 20], t: -103, hd: -92, b: { on: 'hip', off: [-9, 18], k: 82 }, s: 2, d: 600, ease: 'in' }] },
+
+/* ---------- Beine ---------- */
+{ id: 'goblet', n: 'Goblet Squat', en: 'Goblet Squat', c: 'squat', l: 1, m: 'Oberschenkel, Gesäß, Rumpf', th: 1,
+  st: ['Halte die Kugel mit beiden Händen dicht vor der Brust. Die Füße stehen etwas breiter als die Hüfte.', 'Setz dich tief zwischen die Beine. Die Brust bleibt aufrecht.', 'Drück dich über den ganzen Fuß wieder nach oben.'],
+  tip: ['Die Knie zeigen in Richtung der Zehen.', 'Die Fersen bleiben am Boden.', 'Nur so tief gehen, wie der Rücken gerade bleibt.'],
+  f: [{ ...GOB, s: 0, hold: 350, d: 900 }, { ...SQ, s: 1, hold: 450, d: 1300 }, { hip: [-9, 60], t: 14, s: 2, d: 550, ease: 'in' }] },
+{ id: 'frontsquat', n: 'Kniebeuge mit Kugel an der Schulter', en: 'Racked Front Squat', c: 'squat', l: 2, side: 1, m: 'Oberschenkel, Gesäß, seitlicher Rumpf', th: 1,
+  st: ['Die Kugel liegt in der Rack-Position: Faust am Schlüsselbein, Ellenbogen am Körper.', 'Geh tief in die Kniebeuge und bleib dabei gerade, obwohl eine Seite schwerer ist.', 'Steh kraftvoll auf.'],
+  tip: ['Das Handgelenk bleibt gerade.', 'Nicht zur Seite der Kugel kippen.'],
+  f: [{ hn: RACK, hf: [30, .8], b: { on: 'n', k: RK }, s: 0, hold: 350, d: 900 }, { ...SQ, hf: [80, .9], s: 1, hold: 450, d: 1300 }, { hip: [-9, 60], t: 14, hf: [55, .85], s: 2, d: 550, ease: 'in' }] },
+{ id: 'lunge', n: 'Ausfallschritt rückwärts', en: 'Reverse Lunge', c: 'squat', l: 1, side: 1, m: 'Oberschenkel, Gesäß, Gleichgewicht', th: 1,
+  st: ['Halte die Kugel mit beiden Händen vor der Brust und steh aufrecht.', 'Mach einen großen Schritt zurück und senk das hintere Knie bis kurz über den Boden.', 'Drück dich über die vordere Ferse zurück in den Stand.'],
+  tip: ['Das vordere Knie bleibt über dem Fuß.', 'Der Oberkörper bleibt aufrecht.'],
+  f: [{ ...GOB, hip: [10, 75], ln: [10, 4, 0], lf: [12, 4, 0], s: 0, hold: 350, d: 1000 }, { hip: [-4, 43], t: 6, ln: [14, 4, 0], lf: [-42, 13, -55], s: 1, hold: 400, d: 1300 }, { hip: [5, 62], t: 5, ln: [12, 4, 0], lf: [-22, 14, -45], s: 2, d: 550, ease: 'in' }] },
+{ id: 'latlunge', n: 'Seitlicher Ausfallschritt', en: 'Lateral Goblet Lunge', c: 'squat', l: 2, side: 1, view: 'front', m: 'Oberschenkel, Innenseite der Beine, Gesäß', th: 1,
+  st: ['Steh aufrecht, die Füße eng. Die Kugel hältst du vor der Brust.', 'Mach einen weiten Schritt zur Seite und setz dich auf dieses Bein. Das andere bleibt gestreckt.', 'Stoß dich vom gebeugten Bein zurück in die Mitte.'],
+  tip: ['Beide Füße zeigen nach vorn und bleiben ganz am Boden.', 'Die Hüfte geht nach hinten, nicht nur das Knie nach vorn.'],
+  f: [{ hip: [-26, 75], ln: [-18, 4, 0], lf: [-36, 4, 0], hn: { c: [4, -4] }, hf: { c: [-4, -4] }, b: { on: 'n', k: -14 }, s: 0, hold: 350, d: 1000 }, { hip: [23, 46], t: 6, tl: .9, ln: [50, 4, 0], s: 1, hold: 500, d: 1300 }, { hip: [0, 66], t: 3, tl: .95, ln: [18, 14, 0], s: 2, d: 550, ease: 'in' }] },
+
+/* ---------- Drücken ---------- */
+{ id: 'press', n: 'Schulterdrücken', en: 'Military Press', c: 'push', l: 2, side: 1, m: 'Schultern, Trizeps, Rumpf', th: 1,
+  st: ['Die Kugel liegt in der Rack-Position an der Schulter. Spann Gesäß und Bauch an.', 'Drück die Kugel gerade nach oben, bis der Arm neben dem Ohr gestreckt ist.', 'Zieh sie kontrolliert in die Rack-Position zurück.'],
+  tip: ['Nicht ins Hohlkreuz ausweichen.', 'Die Schulter bleibt tief, auch oben.', 'Das Handgelenk bleibt gerade.'],
+  f: [{ hn: RACK, hf: FREE, b: { on: 'n', k: RK }, s: 0, hold: 400, d: 700 }, { hn: TOP, b: { on: 'n', k: TK }, s: 1, hold: 500, d: 1300 }, { hn: [150, .62], b: { on: 'n', k: 10 }, s: 2, d: 650, ease: 'in' }] },
+{ id: 'pushpress', n: 'Schwungdrücken', en: 'Push Press', c: 'push', l: 2, side: 1, m: 'Schultern, Trizeps, Beine', th: 1,
+  st: ['Beginne aufrecht mit der Kugel in der Rack-Position.', 'Geh kurz und flach in die Knie. Der Oberkörper bleibt senkrecht.', 'Streck die Beine explosiv und nutz den Schwung, um die Kugel nach oben zu drücken.', 'Senk die Kugel zurück in die Rack-Position und fang sie weich ab.'],
+  tip: ['Nur etwa zehn Zentimeter tief gehen.', 'Beinstoß und Armdruck gehen fließend ineinander über.'],
+  f: [{ hn: RACK, hf: FREE, b: { on: 'n', k: RK }, s: 0, hold: 350, d: 500 }, { hip: [-4, 64], t: 2, s: 1, d: 380 }, { hip: [0, 75], t: 0, hn: TOP, b: { on: 'n', k: TK }, s: 2, d: 420, ease: 'out', hold: 600 }, { hip: [-2, 71], hn: [118, .32], b: { on: 'n', k: 40 }, s: 3, d: 750 }] },
+{ id: 'floorpress', n: 'Drücken am Boden', en: 'Floor Press', c: 'push', l: 1, side: 1, m: 'Brust, Trizeps, vordere Schulter', th: 1,
+  st: ['Leg dich auf den Rücken, die Füße stehen. Der Oberarm liegt am Boden, der Unterarm steht senkrecht.', 'Drück die Kugel nach oben, bis der Arm gestreckt ist.', 'Senk den Arm langsam, bis der Oberarm den Boden berührt.'],
+  tip: ['Zum Aufnehmen und Ablegen beide Hände benutzen.', 'Der Ellenbogen liegt etwa 45 Grad neben dem Körper.'],
+  f: [{ hip: [18, 10], t: -90, hd: -92, ln: [56, 4, 0], lf: [59, 4, 0], hn: [133, .67], hf: { x: 4, y: 5 }, ef: .1, b: { on: 'n', k: TK }, s: 0, hold: 350, d: 700 }, { hn: TOP, s: 1, hold: 500, d: 1100 }, { hn: [156, .84], s: 2, d: 600, ease: 'in' }] },
+{ id: 'bottomsup', n: 'Drücken mit Kugel nach oben', en: 'Bottoms-Up Press', c: 'push', l: 3, side: 1, m: 'Schulterstabilität, Griffkraft, Trizeps', th: 0,
+  st: ['Halte den Griff fest, die Kugel steht senkrecht über der Faust. Der Ellenbogen ist nah am Körper.', 'Drück langsam nach oben und halte die Kugel im Gleichgewicht.', 'Senk den Arm ebenso langsam ab.'],
+  tip: ['Deutlich leichter beginnen als beim Schulterdrücken.', 'Wenn die Kugel kippt, lass sie nach außen fallen und geh aus dem Weg.'],
+  f: [{ hn: [105, .42], hf: FREE, b: { on: 'n', k: 180 }, s: 0, hold: 500, d: 900 }, { hn: [180, .95], b: { on: 'n', k: 180 }, s: 1, hold: 600, d: 1800 }, { hn: [150, .64], s: 2, d: 900, ease: 'in' }] },
+{ id: 'triceps', n: 'Trizepsstrecken über Kopf', en: 'Overhead Triceps Extension', c: 'push', l: 1, m: 'Trizeps, Schultern', th: 1,
+  st: ['Halte die Kugel mit beiden Händen gestreckt über dem Kopf.', 'Beug nur die Ellenbogen und senk die Kugel hinter den Kopf.', 'Streck die Arme wieder ganz nach oben.'],
+  tip: ['Die Oberarme bleiben neben den Ohren.', 'Bauch fest, damit der Rücken nicht nachgibt.'],
+  f: [{ hn: [180, .93], hf: 'b', b: { on: 'n', k: 180 }, s: 0, hold: 400, d: 600 }, { hn: [238, .44], b: { on: 'n', k: 285 }, s: 1, hold: 300, d: 1300 }, { hn: [204, .74], b: { on: 'n', k: 215 }, s: 2, d: 600, ease: 'in' }] },
+
+/* ---------- Ziehen ---------- */
+{ id: 'row', n: 'Einarmiges Rudern', en: 'One-Arm Row', c: 'pull', l: 1, side: 1, m: 'Breiter Rücken, hintere Schulter, Bizeps', th: 1,
+  st: ['Geh in Schrittstellung, neig den Oberkörper vor und stütz dich auf den vorderen Oberschenkel. Die Kugel hängt frei.', 'Zieh den Ellenbogen dicht am Körper nach hinten oben.', 'Senk die Kugel kontrolliert, bis der Arm wieder lang ist.'],
+  tip: ['Der Rücken bleibt gerade und dreht nicht mit.', 'Zur Hüfte ziehen, nicht zur Schulter.'],
+  f: [{ hip: [-16, 63], t: 60, ln: [-42, 7, -18], lf: [18, 4, 0], hn: [0, .992], hf: { x: 14, y: 42 }, b: { on: 'n', k: 0 }, s: 0, hold: 350, d: 700 }, { hn: [-44, .54], b: { on: 'n', k: 0 }, s: 1, hold: 450, d: 800 }, { hn: [-24, .72], s: 2, d: 500, ease: 'in' }] },
+{ id: 'highpull', n: 'High Pull', en: 'Sumo Deadlift High Pull', c: 'pull', l: 2, m: 'Gesäß, oberer Rücken, Schultern', th: 1,
+  st: ['Steh breit über der Kugel, geh in Hüfte und Knie und greif mit beiden Händen zu.', 'Streck dich kraftvoll und zieh die Kugel mit dem Schwung bis zur Brust. Die Ellenbogen führen nach oben.', 'Lass die Kugel nah am Körper sinken und geh wieder tief.'],
+  tip: ['Erst Beine und Hüfte, dann die Arme.', 'Ellenbogen höchstens etwas über Schulterhöhe.'],
+  f: [{ hip: [-20, 46], t: 50, hn: [-12, 1], hf: 'b', b: { on: 'n', k: 0 }, s: 0, hold: 300, d: 700 }, { hip: [1, 75], t: -2, hn: [52, .4], en: -.8, ef: -.8, b: { on: 'n', k: 12 }, s: 1, d: 650, hold: 250, ease: 'out' }, { hip: [-3, 72], t: 8, hn: [12, .93], en: 1, ef: 1, b: { on: 'n', k: 4 }, s: 2, d: 550, ease: 'in' }] },
+{ id: 'curl', n: 'Bizeps-Curl', en: 'Biceps Curl', c: 'pull', l: 1, m: 'Bizeps, Unterarme', th: 1,
+  st: ['Steh aufrecht und halte die Kugel mit beiden Händen seitlich am Griff. Die Arme sind lang.', 'Beug die Ellenbogen und führ die Kugel zur Brust.', 'Senk sie langsam wieder ab.'],
+  tip: ['Die Ellenbogen bleiben seitlich am Körper.', 'Keinen Schwung aus dem Rücken holen.'],
+  f: [{ hn: [10, .95], hf: 'b', b: { on: 'n', k: 5 }, s: 0, hold: 300, d: 800 }, { hn: [72, .36], b: { on: 'n', k: 75 }, s: 1, hold: 350, d: 900 }, { hn: [44, .7], b: { on: 'n', k: 40 }, s: 2, d: 700, ease: 'in' }] },
+
+/* ---------- Rumpf ---------- */
+{ id: 'halo', n: 'Halo', en: 'Halo', c: 'core', l: 1, view: 'front', m: 'Schultern, oberer Rücken, Rumpf', th: 0, ease: 'lin',
+  st: ['Halte die Kugel verkehrt herum vor der Brust, beide Hände seitlich am Griff.', 'Führ sie dicht am Kopf vorbei zur Seite.', 'Weiter hinter den Kopf. Die Ellenbogen bleiben eng.', 'Über die andere Seite zurück nach vorn. Danach die Richtung wechseln.'],
+  tip: ['Der Kopf bleibt ruhig, die Kugel kreist um ihn.', 'Bauch und Gesäß fest, die Rippen bleiben unten.'],
+  f: [{ ln: [13, 4, 0], lf: [-13, 4, 0], hn: { c: [4, -26] }, hf: { c: [-4, -26] }, en: 1, ef: 1, b: { on: 'n', k: 180 }, s: 0, hold: 200, d: 500 }, { hn: { c: [20, 4] }, hf: { c: [15, 2] }, en: -.5, ef: -.5, b: { on: 'n', k: 165 }, s: 1, d: 420 }, { hn: { c: [22, 18] }, hf: { c: [16, 19] }, en: -1, ef: -1, b: { on: 'n', k: 170 }, z: 'back', s: 1, d: 380 }, { hn: { c: [3, 20] }, hf: { c: [-3, 20] }, b: { on: 'n', k: 180 }, z: 'back', s: 2, d: 480 }, { hn: { c: [-16, 19] }, hf: { c: [-22, 18] }, b: { on: 'f', k: 190 }, z: 'back', s: 2, d: 480 }, { hn: { c: [-15, 2] }, hf: { c: [-20, 4] }, en: -.5, ef: -.5, b: { on: 'f', k: 195 }, z: 'front', s: 3, d: 380 }] },
+{ id: 'windmill', n: 'Windmühle', en: 'Windmill', c: 'core', l: 3, side: 1, view: 'front', m: 'Seitlicher Rumpf, Schulterstabilität, Beinrückseite', th: 1,
+  st: ['Streck die Kugel mit einem Arm über den Kopf. Die Füße stehen breit und zeigen leicht von der Kugel weg.', 'Schieb die Hüfte unter die Kugel und beug dich zur anderen Seite. Die freie Hand gleitet am Bein hinab.', 'Richte dich über die Hüfte wieder auf. Der obere Arm bleibt die ganze Zeit senkrecht.'],
+  tip: ['Den Blick auf die Kugel richten.', 'Das Bein unter der Kugel bleibt gestreckt.', 'Zuerst ohne Gewicht üben.'],
+  f: [{ hip: [0, 74], ln: [16, 4, 0], lf: [-18, 4, 0], hn: TOP, hf: [8, .95], b: { on: 'n', k: 30 }, s: 0, hold: 500, d: 1000 }, { hip: [10, 72], t: -82, hn: TOP, hf: { x: -30, y: 20 }, s: 1, hold: 600, d: 2100 }, { hip: [6, 73], t: -40, hn: TOP, hf: { x: -30, y: 46 }, s: 2, d: 1000, ease: 'in' }] },
+{ id: 'twist', n: 'Russischer Twist', en: 'Russian Twist', c: 'core', l: 1, m: 'Schräge Bauchmuskeln, Rumpf', th: 0,
+  st: ['Setz dich hin, beug die Knie und lehn dich leicht zurück. Dreh den Oberkörper und führ die Kugel neben die Hüfte.', 'Führ die Kugel über die Körpermitte.', 'Dreh dich zur anderen Seite. Schultern und Blick gehen mit.'],
+  tip: ['Aus dem Oberkörper drehen, nicht nur mit den Armen.', 'Der Rücken bleibt lang.', 'Leichter: die Fersen am Boden lassen.'],
+  f: [{ hip: [-18, 11], t: -27, hd: -14, ln: [32, 12, 25], lf: [36, 13, 25], hn: { x: -8, y: 28 }, hf: 'b', b: { on: 'n', k: 20 }, s: 0, hold: 250, d: 550 }, { hn: { x: 8, y: 52 }, b: { on: 'n', k: 60 }, s: 1, d: 520, ease: 'lin' }, { hn: { x: -2, y: 32 }, b: { on: 'n', k: 25 }, z: 'back', s: 2, d: 550, hold: 250 }, { hn: { x: 8, y: 52 }, b: { on: 'n', k: 60 }, z: 'front', s: 1, d: 520, ease: 'lin' }] },
+{ id: 'plankdrag', n: 'Stütz mit Durchziehen', en: 'Plank Drag', c: 'core', l: 2, view: 'top', m: 'Gerader und schräger Bauch, Schultern', th: 1,
+  st: ['Geh in den hohen Stütz. Die Kugel liegt neben dir auf Brusthöhe.', 'Greif mit der gegenüberliegenden Hand unter dem Körper hindurch und zieh die Kugel auf die andere Seite.', 'Setz die Hand wieder auf und wiederhole mit dem anderen Arm.'],
+  tip: ['Hüfte und Schultern bleiben ruhig und parallel zum Boden.', 'Füße breiter stellen, wenn du kippst.'],
+  f: [{ hip: [0, 75], ln: [16, 6, 0], lf: [-16, 6, 0], hn: { c: [18, 17] }, hf: { c: [-18, 17] }, en: 1, ef: 1, b: { on: [34, 100], k: 0 }, z: 'back', s: 0, hold: 300, d: 500 }, { hf: { x: 34, y: 100 }, s: 1, d: 600 }, { hf: { x: -34, y: 100 }, b: { on: [-34, 100], k: 0 }, s: 1, d: 900 }, { hf: { c: [-18, 17] }, s: 2, d: 500, hold: 300 }, { hn: { x: -34, y: 100 }, s: 1, d: 600 }, { hn: { x: 34, y: 100 }, b: { on: [34, 100], k: 0 }, s: 1, d: 900 }] },
+{ id: 'carry', n: 'Koffertragen', en: 'Suitcase Carry', c: 'core', l: 1, side: 1, walk: -72, time: 1, m: 'Seitlicher Rumpf, Griffkraft, Schultern', th: 0, ease: 'lin',
+  st: ['Heb die Kugel mit einer Hand seitlich vom Boden auf.', 'Geh mit ruhigen, kurzen Schritten und bleib ganz aufrecht.', 'Stell die Kugel ab und wechsle die Seite.'],
+  tip: ['Nicht zur Kugel und nicht von ihr weg lehnen.', 'Schulter tief, ruhig weiteratmen.'],
+  f: [{ hip: [0, 72.5], ln: [18, 5, 14], lf: [-19, 10, -38], hn: [0, .992], hf: [22, .92], b: { on: 'n', k: 0 }, s: 1, d: 330 }, { hip: [0, 75], ln: [0, 4, 0], lf: [2, 13, -18], hf: [-3, .95], s: 1, d: 330 }, { hip: [0, 72.5], ln: [-19, 10, -38], lf: [18, 5, 14], hf: [-26, .95], s: 1, d: 330 }, { hip: [0, 75], ln: [2, 13, -18], lf: [0, 4, 0], hf: [-3, .95], s: 1, d: 330 }] },
+{ id: 'rackcarry', n: 'Gehen mit Kugel an der Schulter', en: 'Rack Walk', c: 'core', l: 2, side: 1, walk: -72, time: 1, m: 'Rumpf, oberer Rücken, Atmung', th: 0, ease: 'lin',
+  st: ['Bring die Kugel in die Rack-Position an die Schulter.', 'Geh aufrecht mit ruhigen Schritten. Der Ellenbogen bleibt am Körper.', 'Setz die Kugel sicher ab und wechsle die Seite.'],
+  tip: ['Die Rippen unten halten, nicht nach hinten lehnen.', 'Das Handgelenk bleibt gerade.'],
+  f: [{ hip: [0, 72.5], ln: [18, 5, 14], lf: [-19, 10, -38], hn: RACK, hf: [22, .92], b: { on: 'n', k: RK }, s: 1, d: 330 }, { hip: [0, 75], ln: [0, 4, 0], lf: [2, 13, -18], hf: [-3, .95], s: 1, d: 330 }, { hip: [0, 72.5], ln: [-19, 10, -38], lf: [18, 5, 14], hf: [-26, .95], s: 1, d: 330 }, { hip: [0, 75], ln: [2, 13, -18], lf: [0, 4, 0], hf: [-3, .95], s: 1, d: 330 }] },
+{ id: 'figure8', n: 'Achterkreisen', en: 'Figure 8', c: 'core', l: 2, view: 'front', m: 'Rumpf, Beine, Griffkraft, Koordination', th: 0, ease: 'lin',
+  st: ['Steh breit, leicht in den Knien, der Oberkörper ist mit geradem Rücken vorgeneigt. Halte die Kugel vor dir.', 'Reich sie zwischen den Beinen hindurch nach hinten an die andere Hand.', 'Führ sie außen um das Bein nach vorn und reich sie wieder zwischen den Beinen durch.'],
+  tip: ['Der Rücken bleibt gerade, auch wenn du tief bist.', 'Langsam beginnen, bis die Übergabe sicher ist.'],
+  f: [{ hip: [0, 55], tl: .62, hd: 0, ln: [30, 4, 0], lf: [-30, 4, 0], hn: { x: 3, y: 42 }, hf: { x: -3, y: 42 }, en: .8, ef: .8, b: { on: [0, 40], k: 0 }, s: 0, d: 330 }, { hn: { x: 26, y: 50 }, hf: { x: -14, y: 36 }, b: { on: [-14, 36], k: 0 }, z: 'back', s: 1, d: 300 }, { hf: { x: -46, y: 42 }, b: { on: [-46, 42], k: -12 }, z: 'back', s: 2, d: 400 }, { hf: { x: -34, y: 40 }, b: { on: [-34, 40], k: 0 }, z: 'front', s: 2, d: 260 }, { hn: { x: 3, y: 42 }, hf: { x: -3, y: 42 }, b: { on: [0, 40], k: 0 }, s: 1, d: 330 }, { hf: { x: -26, y: 50 }, hn: { x: 14, y: 36 }, b: { on: [14, 36], k: 0 }, z: 'back', s: 1, d: 300 }, { hn: { x: 46, y: 42 }, b: { on: [46, 42], k: 12 }, z: 'back', s: 2, d: 400 }, { hn: { x: 34, y: 40 }, b: { on: [34, 40], k: 0 }, z: 'front', s: 2, d: 260 }] },
+
+/* ---------- Ganzkörper ---------- */
+{ id: 'clean', n: 'Clean', en: 'Clean', c: 'full', l: 2, side: 1, m: 'Gesäß, Rücken, Arme, Koordination', th: 2,
+  st: ['Hol wie beim einarmigen Swing zwischen den Beinen Schwung.', 'Streck die Hüfte und führ die Kugel eng am Körper nach oben.', 'Schieb die Hand durch den Griff und lande weich in der Rack-Position an der Schulter.', 'Lass die Kugel nah am Körper fallen und fang sie mit der Hüfte ab.'],
+  tip: ['Die Kugel rollt um die Hand, sie schlägt nicht auf den Unterarm.', 'Stell dir vor, du ziehst einen Reißverschluss hoch.'],
+  f: [{ ...BACK, hn: [-46, .998], hf: [-60, .9], b: { on: 'n', k: -56 }, z: 'mid', s: 0, d: 430, ease: 'out', hold: 60 }, { hip: [0, 75], t: 0, hn: [26, .74], hf: [0, .9], b: { on: 'n', k: 14 }, s: 1, d: 380, ease: 'lin' }, { hn: RACK, hf: [15, .9], b: { on: 'n', k: RK }, s: 2, d: 330, ease: 'out', hold: 700 }, { hip: [-2, 74], t: 6, hn: [16, .95], hf: [0, .9], b: { on: 'n', k: 14 }, s: 3, d: 430, ease: 'in' }] },
+{ id: 'snatch', n: 'Snatch', en: 'Snatch', c: 'full', l: 3, side: 1, m: 'Ganzer Körper, Explosivkraft, Ausdauer', th: 3,
+  st: ['Hol zwischen den Beinen Schwung wie beim einarmigen Swing.', 'Streck die Hüfte explosiv und führ die Kugel nah am Körper hoch.', 'Stoß die Hand oben durch den Griff, bis der Arm gestreckt ist. Die Kugel legt sich weich auf den Unterarm.', 'Lass die Kugel in einem engen Bogen zurück in den Schwung fallen.'],
+  tip: ['Erst lernen, wenn Swing, Clean und Drücken sicher sitzen.', 'Schlägt die Kugel auf, stoß die Hand früher durch.', 'Oben kurz fest und ruhig stehen.'],
+  f: [{ ...BACK, hn: [-48, .998], hf: [-60, .9], b: { on: 'n', k: -58 }, z: 'mid', s: 0, d: 420, ease: 'out', hold: 60 }, { hip: [0, 75], t: 0, hn: [50, .78], hf: [0, .9], b: { on: 'n', k: 42 }, s: 1, d: 380, ease: 'in' }, { hn: [140, .72], b: { on: 'n', k: 170 }, s: 1, d: 260, ease: 'lin' }, { hn: TOP, hf: [12, .9], b: { on: 'n', k: 325 }, s: 2, d: 260, ease: 'out', hold: 800 }, { hn: [120, .8], b: { on: 'n', k: 150 }, s: 3, d: 420, ease: 'in' }, { hip: [-2, 74], t: 6, hn: [20, .998], hf: [0, .9], b: { on: 'n', k: 25 }, s: 3, d: 330, ease: 'lin' }] },
+{ id: 'thruster', n: 'Thruster', en: 'Single-Arm Thruster', c: 'full', l: 2, side: 1, m: 'Beine, Gesäß, Schultern, Ausdauer', th: 2,
+  st: ['Steh aufrecht, die Kugel liegt in der Rack-Position.', 'Geh tief in die Kniebeuge.', 'Steh explosiv auf und drück die Kugel mit dem Schwung über den Kopf.', 'Senk die Kugel zur Schulter und geh direkt in die nächste Wiederholung.'],
+  tip: ['Kniebeuge und Drücken sind eine fließende Bewegung.', 'Die Fersen bleiben am Boden.'],
+  f: [{ hn: RACK, hf: [20, .85], b: { on: 'n', k: RK }, s: 0, hold: 250, d: 700 }, { ...SQ, hf: [80, .9], s: 1, hold: 150, d: 1000 }, { hip: [0, 75], t: 0, hn: TOP, hf: [10, .9], b: { on: 'n', k: TK }, s: 2, d: 800, hold: 500 }, { hn: [130, .45], b: { on: 'n', k: 25 }, s: 3, d: 500, ease: 'in' }] },
+{ id: 'situppress', n: 'Aufsitzen und Drücken', en: 'Sit and Press', c: 'full', l: 2, m: 'Bauch, Schultern, Trizeps', th: 2,
+  st: ['Leg dich auf den Rücken, die Füße stehen. Halte die Kugel mit beiden Händen auf der Brust.', 'Rolle dich auf, bis du aufrecht sitzt.', 'Drück die Kugel gerade über den Kopf.', 'Hol sie zur Brust zurück und roll Wirbel für Wirbel ab.'],
+  tip: ['Die Füße bleiben am Boden.', 'Möglichst ohne Schwung arbeiten.'],
+  f: [{ hip: [-4, 10], t: -90, hd: -92, ln: [36, 4, 0], lf: [39, 4, 0], hn: [120, .5], hf: 'b', en: .3, ef: .3, b: { on: 'n', k: 60 }, s: 0, hold: 350, d: 900 }, { t: -8, hd: 0, hn: [95, .38], en: 1, ef: 1, b: { on: 'n', k: 20 }, s: 1, d: 1200 }, { t: -2, hd: 0, hn: [180, .95], b: { on: 'n', k: 180 }, s: 2, d: 900, hold: 500 }, { t: -8, hd: 0, hn: [95, .38], b: { on: 'n', k: 20 }, s: 3, d: 800 }, { t: -50, hd: -35, hn: [100, .38], b: { on: 'n', k: 35 }, s: 3, d: 700, ease: 'in' }] },
+{ id: 'getup', n: 'Türkisches Aufstehen', en: 'Turkish Get-up', c: 'full', l: 3, side: 1, rev: 1, m: 'Ganzer Körper, Schulterstabilität, Beweglichkeit', th: 4,
+  st: ['Leg dich auf den Rücken und streck die Kugel nach oben. Das Bein auf dieser Seite ist aufgestellt, das andere liegt gestreckt.', 'Roll dich auf den freien Ellenbogen.', 'Streck den freien Arm und setz dich auf.', 'Heb die Hüfte und führ das gestreckte Bein unter dir zurück, bis das Knie am Boden ist.', 'Richte den Oberkörper in den Halbkniestand auf.', 'Steh auf. Danach gehst du dieselben Schritte rückwärts bis in die Rückenlage.'],
+  tip: ['Der Arm mit der Kugel bleibt immer senkrecht, der Blick geht zur Kugel.', 'Nach jedem Schritt kurz anhalten.', 'Zuerst ohne Gewicht oder mit einem Schuh auf der Faust üben.'],
+  f: [{ hip: [0, 10], t: -90, hd: -92, ln: [36, 4, 0], lf: [71, 6, 75], hn: TOP, hf: { x: -4, y: 5 }, ef: .1, b: { on: 'n', k: TK }, s: 0, hold: 700 }, { t: -50, hd: -45, hf: { x: -14, y: 5 }, ef: 1, s: 1, d: 1000, hold: 400 }, { t: -26, hd: -20, hf: { x: -36, y: 5 }, ef: .4, s: 2, d: 800, hold: 400 }, { hip: [3, 32], t: -68, hd: -55, lf: [66, 6, 60], hf: { x: -42, y: 5 }, s: 3, d: 800, hold: 150 }, { hip: [2, 46], t: -74, hd: -55, lf: [-31, 9, -60], hf: { x: -44, y: 5 }, s: 3, d: 1000, hold: 400 }, { hip: [2, 46], t: 0, hd: 0, hf: FREE, ef: 1, s: 4, d: 1000, hold: 400 }, { hip: [32, 75], t: 0, lf: [31, 4, 0], hf: FREE, s: 5, d: 1200, hold: 700 }] }
+];
+
+/* =====================================================================
+   3. OBERFLÄCHE
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const KEY = 'kettlebell-training';
+let db = { v: 1, weight: 16 };
+try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) db = { ...db, ...d }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
+
+const PINK = '#f078ae', BLUE = '#3f9bea', YEL = '#f2b90c', PUR = '#a987ee', GRN = '#3bb273', ORG = '#f58a32', RED = '#ee6055';
+const BELLS = [[4, '#a9b4be'], [6, '#a9b4be'], [8, PINK], [10, PINK], [12, BLUE], [14, BLUE], [16, YEL], [18, YEL], [20, PUR], [22, PUR], [24, GRN], [28, ORG], [32, RED]];
+function applyWeight() {
+  const c = (BELLS.find(b => b[0] === db.weight) || BELLS[6])[1];
+  document.documentElement.style.setProperty('--bell', c);
+  $('wLabel').textContent = db.weight + ' kg';
+  $('btnWeight').setAttribute('aria-label', `Deine Kettlebell: ${db.weight} kg. Ändern`);
+}
+const use = id => S('svg', { 'aria-hidden': 'true' }, S('use', { href: '#' + id }));
+$('btnWeight').onclick = () => {
+  $('bells').replaceChildren(...BELLS.map(([kg, c]) => {
+    const i = use('bell'); i.style.color = c;
+    const b = el('button', { onclick: () => { db.weight = kg; save(); applyWeight(); $('sheet').close(); } }, i, kg + ' kg');
+    b.setAttribute('aria-pressed', kg === db.weight); return b;
+  }));
+  $('sheet').showModal();
+};
+$('sheet').onclick = e => { if (e.target === $('sheet')) $('sheet').close(); };
+
+let cat = 'all';
+const rows = new Map();
+function row(ex) {
+  if (rows.has(ex.id)) return rows.get(ex.id);
+  const fig = Figure(ex), p = timeline(ex).fr[ex.th]; fig.draw(solve(p, p, 0, fig.front));
+  const r = el('li', {}, el('button', { className: 'ex', onclick: () => open(ex) }, el('span', { className: 'thumb' }, fig.svg), el('span', {}, el('b', { textContent: ex.n }), el('small', { textContent: `${LEVEL[ex.l]}, ${ex.m.split(', ').slice(0, 2).join(' und ')}` }))));
+  rows.set(ex.id, r); return r;
+}
+function render() {
+  $('chips').replaceChildren(...[['all', 'Alle'], ...Object.entries(CATS)].map(([id, name]) => {
+    const b = el('button', { textContent: name, onclick: () => { cat = id; const y = $('chips').scrollLeft; render(); $('chips').scrollLeft = y; window.scrollTo(0, 0); } });
+    b.setAttribute('aria-pressed', id === cat); return b;
+  }));
+  $('list').replaceChildren(...Object.entries(CATS).filter(([id]) => cat === 'all' || cat === id).map(([id, name]) =>
+    el('section', { className: 'group' }, el('h2', { textContent: name }), el('ul', {}, ...EX.filter(e => e.c === id).map(row)))));
+}
+
+let cur = null, raf = 0;
+function mark(s) {
+  if (s === cur.step) return; cur.step = s;
+  [...$('dSteps').children].forEach((li, i) => { li.firstChild.classList.toggle('on', i === s); });
+}
+function frame(now) {
+  if (!cur) return;
+  if (cur.play) cur.t += Math.min(100, now - (cur.last || now)) * (cur.slow ? .4 : 1);
+  cur.last = now; mark(sample(cur.ex, cur.fig, cur.t));
+  raf = cur.play ? requestAnimationFrame(frame) : 0;
+}
+function play(on) {
+  cur.play = on; cur.last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+  $('playIcon').setAttribute('href', on ? '#i-pause' : '#i-play');
+  $('btnPlay').setAttribute('aria-label', on ? 'Animation anhalten' : 'Animation abspielen');
+}
+function goStep(i) {
+  const s = timeline(cur.ex).seg.find(x => x.a.s === i);
+  if (s) { cur.t = s.t0; play(false); }
+}
+let opener = null;
+function open(ex) {
+  opener = document.activeElement;
+  const fig = Figure(ex); cur = { ex, fig, t: 0, slow: false, step: -1 };
+  $('btnSlow').setAttribute('aria-pressed', false);
+  $('dStage').replaceChildren(fig.svg);
+  $('dView').textContent = ex.view === 'top' ? 'Ansicht von oben' : ex.view === 'front' ? 'Ansicht von vorn' : '';
+  $('dName').textContent = ex.n; $('dEn').textContent = ex.en; $('dEn').hidden = ex.en === ex.n;
+  const fact = (k, v) => [el('dt', { textContent: k }), el('dd', { textContent: v })];
+  $('dFacts').replaceChildren(...fact('Stufe', LEVEL[ex.l]), ...fact('Trainiert', ex.m), ...fact('Seiten', ex.side ? 'Beide Seiten nacheinander' : 'Beide Seiten gleichzeitig'));
+  $('dSteps').replaceChildren(...ex.st.map((t, i) => el('li', {}, el('button', { disabled: !timeline(ex).fr.some(x => x.s === i), onclick: () => goStep(i) }, el('span', { textContent: t })))));
+  $('dTips').replaceChildren(...ex.tip.map(t => el('li', { textContent: t })));
+  $('detail').hidden = false; $('detail').scrollTop = 0; $('home').inert = true; document.body.style.overflow = 'hidden';
+  $('dName').focus({ preventScroll: true });
+  play(!matchMedia('(prefers-reduced-motion:reduce)').matches);
+}
+function close() {
+  if (!cur) return;
+  cancelAnimationFrame(raf); cur = null; $('detail').hidden = true; $('home').inert = false; document.body.style.overflow = '';
+  if (opener) opener.focus({ preventScroll: true });
+}
+$('btnBack').onclick = close;
+$('btnPlay').onclick = () => play(!cur.play);
+$('btnSlow').onclick = () => { cur.slow = !cur.slow; $('btnSlow').setAttribute('aria-pressed', cur.slow); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').open) close(); });
+
+applyWeight(); render();
+</script>
+</body>
+</html>

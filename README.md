@@ -5,3 +5,7 @@ Web-App (PWA) für das iPhone, um HTML-Dateien zu speichern, zu lesen und zu nut
 - Installieren: Adresse in Safari öffnen, dann „Teilen“ → „Zum Home-Bildschirm“.
 - Bereitstellen: statische Dateien, kein Build-Schritt. Zum Beispiel über GitHub Pages (Branch `main`, Ordner `/ (root)`).
 - Aktualisieren: bei jeder Änderung die Versionsnummer `CACHE` in `sw.js` erhöhen.
+
+## Kettlebell Training
+
+`kettlebell/kettlebell-training.html` ist eine eigenständige Trainings-App in einer einzigen Datei. Im Reader über „Öffnen“ laden. Bisher enthalten: 30 animierte Übungen und die Auswahl des Gewichts.
