@@ -8,4 +8,6 @@ Web-App (PWA) für das iPhone, um HTML-Dateien zu speichern, zu lesen und zu nut
 
 ## Kettlebell Training
 
-`kettlebell/kettlebell-training.html` ist eine eigenständige Trainings-App in einer einzigen Datei. Im Reader über „Öffnen“ laden. Bisher enthalten: 30 animierte Übungen und die Auswahl des Gewichts.
+`kettlebell/kettlebell-training.html` ist eine eigenständige Trainings-App in einer einzigen Datei. Im Reader über „Öffnen“ laden. Bisher enthalten: 30 animierte Übungen, die Auswahl des Gewichts und eigene Trainings mit Vorlagen.
+
+Neue Fassung laden, ohne gespeicherte Trainings zu verlieren: im Reader bei der Datei auf die drei Punkte tippen, dann „Datei ersetzen“.

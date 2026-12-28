@@ -87,6 +87,7 @@ function fileMenu(f) {
   menu(f.title, [
     ['In Ordner verschieben', () => moveMenu(f)],
     ['Umbenennen', () => ask('Umbenennen', f.title, 'Speichern', v => { f.title = v; saveMeta(f); render(); })],
+    ['Datei ersetzen', () => { replacing = f; $('replace').click(); }],
     ['Datei teilen oder sichern', async () => shareFile(new File([(await get('html', f.id))], /\.x?html?$/i.test(f.name) ? f.name : f.name + '.html', { type: 'text/html' }))],
     ['Löschen', () => confirmSheet('Datei löschen?', `„${f.title}“ und darin gespeicherte Eingaben werden aus dieser App entfernt.`, 'Löschen', async () => {
       try { await tx(['meta', 'html', 'store'], 'readwrite', (a, b, c) => { a.delete(f.id); b.delete(f.id); c.delete(f.id); }); } catch (e) { return fail(e); }
@@ -144,6 +145,19 @@ $('file').onchange = async e => {
   if (picked.length === 1 && last) return openFile(last);
   if (bad && !added && !dup) toast('Das ist keine HTML-Datei.');
   else if (picked.length > 1 && last) toast([added && added + ' hinzugefügt', dup && dup + ' schon vorhanden', bad && bad + ' übersprungen (kein HTML)'].filter(Boolean).join(', '));
+};
+/* Neue Fassung einer Datei: Titel, Ordner, Darstellung und gespeicherte Eingaben bleiben erhalten. */
+let replacing = null;
+$('replace').onchange = async e => {
+  const p = e.target.files[0], f = replacing; e.target.value = ''; replacing = null;
+  if (!p || !f) return;
+  if (!/\.x?html?$/i.test(p.name) && !/html/.test(p.type)) return toast('Das ist keine HTML-Datei.');
+  let html; try { html = decode(await p.arrayBuffer()); } catch (x) { return toast('Die Datei konnte nicht gelesen werden.'); }
+  confirmSheet('Datei ersetzen?', `„${f.title}“ wird durch „${p.name}“ ersetzt. Darin gespeicherte Eingaben bleiben erhalten.`, 'Ersetzen', async () => {
+    const next = { ...f, name: p.name, size: new Blob([html]).size, chars: html.length };
+    try { await tx(['meta', 'html'], 'readwrite', (a, b) => { a.put(next); b.put(html, f.id); }); } catch (x) { return fail(x); }
+    Object.assign(f, next); render(); toast('Datei ersetzt');
+  });
 };
 function pasteSheet() {
   const t = el('textarea', { placeholder: '<!DOCTYPE html> …', spellcheck: false }); t.setAttribute('aria-label', 'HTML-Code'); t.setAttribute('autocapitalize', 'off');
