@@ -398,11 +398,12 @@ dialog .err{min-height:1.5em;margin:6px 0 0;color:var(--red);font-weight:600} fo
                  oder {x,y} fest im Raum, {c:[dx,dy]} ab Schultermitte, 'b' = am Griff
      en/ef       Seite des Ellenbogens (1 oder -1)
      b           Kugel: on = 'n' | 'f' | 'hip' (mit off) | [x,y];  k = Richtung Griff -> Kugel (null = wie Arm)
+     ht          wie stark das Becken von vorn gesehen mitkippt (0-1)
      z           Ebene der Kugel: front | mid (zwischen den Beinen) | back
    ===================================================================== */
 const SHIN = 36, THIGH = 36, TORSO = 46, UPPER = 25, FORE = 24, ARM = 49, BELL = 15;
 const R = Math.PI / 180;
-const BASE = { hip: [0, 75.8], t: 0, hd: null, tl: 1, ln: [0, 4, 0], lf: [4, 4, 0], hn: [5, .992], hf: [-5, .992], en: 1, ef: 1, b: { on: 'n', k: null }, z: 'front', scroll: 0 };
+const BASE = { hip: [0, 75.8], t: 0, hd: null, tl: 1, ln: [0, 4, 0], lf: [4, 4, 0], hn: [5, .992], hf: [-5, .992], en: 1, ef: 1, b: { on: 'n', k: null }, z: 'front', scroll: 0, ht: .35 };
 const mix = (a, b, u) => a + (b - a) * u;
 const mixP = (a, b, u) => a.map((v, i) => mix(v, b[i], u));
 
@@ -419,7 +420,7 @@ function solve(A, B, u, front) {
   const sc = [hip[0] + TORSO * tl * Math.sin(t * R), hip[1] + TORSO * tl * Math.cos(t * R)];
   const w = front ? 12 : 0, hw = front ? 7 : 0;
   const sh = { n: [sc[0] + w * Math.cos(t * R), sc[1] - w * Math.sin(t * R)], f: [sc[0] - w * Math.cos(t * R), sc[1] + w * Math.sin(t * R)] };
-  const pt = t * .35 * R, hj = { n: [hip[0] + hw * Math.cos(pt), hip[1] - hw * Math.sin(pt)], f: [hip[0] - hw * Math.cos(pt), hip[1] + hw * Math.sin(pt)] };
+  const pt = t * mix(A.ht, B.ht, u) * R, hj = { n: [hip[0] + hw * Math.cos(pt), hip[1] - hw * Math.sin(pt)], f: [hip[0] - hw * Math.cos(pt), hip[1] + hw * Math.sin(pt)] };
   const side = s => front && s === 'f' ? -1 : 1;
   const polar = (s, p) => [sh[s][0] + side(s) * ARM * p[1] * Math.sin(p[0] * R), sh[s][1] - ARM * p[1] * Math.cos(p[0] * R)];
   const place = (s, h) => Array.isArray(h) ? polar(s, h) : h.c ? [sc[0] + h.c[0], sc[1] + h.c[1]] : [h.x, h.y];
@@ -535,6 +536,7 @@ function Figure(ex) {
   }
   const grip = 'M-6 8 -7.300 1.500C-7.800 -2.300 -5.800 -3.600 -3 -3.600H3C5.800 -3.600 7.800 -2.300 7.300 1.500L6 8';
   const bell = S('g', {}, line(grip, EDGE, 6.400), S('circle', { cy: BELL + .5, r: 12.700, fill: EDGE }), line(grip, '#a3a9b8', 3.700), S('circle', { cy: BELL + .5, r: 11.300, fill: '#343846' }), S('circle', { cy: BELL + .5, r: 6.600, fill: 'var(--bell)' }), line('M-8.200 11.500A9.300 9.300 0 0 1 -2 6.600', '#7d849a', 1.800));
+  if (ex.free) bell.setAttribute('display', 'none');
   let order = '';
   const orders = {
     front: () => [A.f.g, L.f.g, hips, L.n.g, neck, body, skull, bell, A.n.g],
@@ -588,7 +590,7 @@ function sample(ex, fig, time) {
 /* =====================================================================
    2. ÜBUNGEN
    ===================================================================== */
-const CATS = { hinge: 'Hüfte und Rücken', squat: 'Beine', push: 'Drücken', pull: 'Ziehen', core: 'Rumpf', full: 'Ganzkörper' };
+const CATS = { hinge: 'Hüfte und Rücken', squat: 'Beine', push: 'Drücken', pull: 'Ziehen', core: 'Rumpf', full: 'Ganzkörper', body: 'Ohne Kettlebell' };
 const LEVEL = ['', 'Einsteiger', 'Mittel', 'Fortgeschritten'];
 const RACK = [110, .28], RK = 50, TOP = [188, .998], UP = [180, .998], TK = -35;
 const GOB = { hn: [95, .36], hf: 'b', b: { on: 'n', k: 10 } };
@@ -596,6 +598,8 @@ const SQ = { hip: [-20, 37], t: 28 };
 const BACK = { hip: [-23, 58], t: 64, hd: 40 };
 const FREE = [-8, .95];
 
+/* Stütz: gestreckte Arme, unten, auf den Unterarmen */
+const HIGH = { hip: [1.4, 36.4], t: 71.6, hd: 70, ln: [-66.8, 14, -75], lf: [-66, 13.5, -75], hn: { x: 45, y: 4 }, hf: { x: 49, y: 4 } };
 const EX = [
 /* ---------- Hüfte und Rücken ---------- */
 { id: 'deadlift', n: 'Kreuzheben', en: 'Deadlift', c: 'hinge', l: 1, m: 'Gesäß, Beinrückseite, unterer Rücken', th: 0,
@@ -727,7 +731,29 @@ const EX = [
 { id: 'getup', n: 'Türkisches Aufstehen', en: 'Turkish Get-up', c: 'full', l: 3, side: 1, rev: 1, m: 'Ganzer Körper, Schulterstabilität, Beweglichkeit', th: 4,
   st: ['Leg dich auf den Rücken und streck die Kugel nach oben. Das Bein auf dieser Seite ist aufgestellt, das andere liegt gestreckt.', 'Roll dich auf den freien Ellenbogen.', 'Streck den freien Arm und setz dich auf.', 'Heb die Hüfte und führ das gestreckte Bein unter dir zurück, bis das Knie am Boden ist.', 'Richte den Oberkörper in den Halbkniestand auf.', 'Steh auf. Danach gehst du dieselben Schritte rückwärts bis in die Rückenlage.'],
   tip: ['Der Arm mit der Kugel bleibt immer senkrecht, der Blick geht zur Kugel.', 'Nach jedem Schritt kurz anhalten.', 'Zuerst ohne Gewicht oder mit einem Schuh auf der Faust üben.'],
-  f: [{ hip: [0, 10], t: -90, hd: -92, ln: [36, 4, 0], lf: [71, 6, 75.8], hn: UP, hf: { x: -4, y: 5 }, ef: .1, b: { on: 'n', k: TK }, s: 0, hold: 700 }, { t: -50, hd: -45, hf: { x: -14, y: 5 }, ef: 1, s: 1, d: 1000, hold: 400 }, { t: -26, hd: -20, hf: { x: -36, y: 5 }, ef: .4, s: 2, d: 800, hold: 400 }, { hip: [3, 32], t: -68, hd: -55, lf: [66, 6, 60], hf: { x: -42, y: 5 }, s: 3, d: 800, hold: 150 }, { hip: [2, 46], t: -74, hd: -55, lf: [-31, 9, -60], hf: { x: -44, y: 5 }, s: 3, d: 1000, hold: 400 }, { hip: [2, 46], t: 0, hn: TOP, hd: 0, hf: FREE, ef: 1, s: 4, d: 1000, hold: 400 }, { hip: [32, 75.8], t: 0, hn: TOP, lf: [31, 4, 0], hf: FREE, s: 5, d: 1200, hold: 700 }] }
+  f: [{ hip: [0, 10], t: -90, hd: -92, ln: [36, 4, 0], lf: [71, 6, 75.8], hn: UP, hf: { x: -4, y: 5 }, ef: .1, b: { on: 'n', k: TK }, s: 0, hold: 700 }, { t: -50, hd: -45, hf: { x: -14, y: 5 }, ef: 1, s: 1, d: 1000, hold: 400 }, { t: -26, hd: -20, hf: { x: -36, y: 5 }, ef: .4, s: 2, d: 800, hold: 400 }, { hip: [3, 32], t: -68, hd: -55, lf: [66, 6, 60], hf: { x: -42, y: 5 }, s: 3, d: 800, hold: 150 }, { hip: [2, 46], t: -74, hd: -55, lf: [-31, 9, -60], hf: { x: -44, y: 5 }, s: 3, d: 1000, hold: 400 }, { hip: [2, 46], t: 0, hn: TOP, hd: 0, hf: FREE, ef: 1, s: 4, d: 1000, hold: 400 }, { hip: [32, 75.8], t: 0, hn: TOP, lf: [31, 4, 0], hf: FREE, s: 5, d: 1200, hold: 700 }] },
+
+/* ---------- Ohne Kettlebell (free: 1 blendet die Kugel aus) ---------- */
+{ id: 'pushup', n: 'Liegestütz', en: 'Push-up', c: 'body', l: 1, free: 1, m: 'Brust, Trizeps, vordere Schulter, Rumpf', th: 0,
+  st: ['Geh in den hohen Stütz. Die Hände stehen unter den Schultern, der Körper ist von Kopf bis Ferse gerade.', 'Senk den ganzen Körper ab, bis die Brust kurz über dem Boden ist.', 'Drück dich wieder hoch, bis die Arme gestreckt sind.'],
+  tip: ['Bauch und Gesäß fest, die Hüfte hängt nicht durch.', 'Die Ellenbogen zeigen schräg nach hinten, nicht zur Seite.', 'Leichter: die Knie auf den Boden setzen.'],
+  f: [{ ...HIGH, s: 0, hold: 350, d: 800 }, { hip: [5, 15.5], t: 88, hd: 84, s: 1, d: 1000, hold: 200 }, { hip: [3.8, 26], t: 80, hd: 77, s: 2, d: 450, ease: 'in' }] },
+{ id: 'burpee', n: 'Burpee', en: 'Burpee', c: 'body', l: 2, free: 1, m: 'Ganzer Körper, Ausdauer, Explosivkraft', th: 4,
+  st: ['Steh aufrecht, die Füße hüftbreit.', 'Geh in die Hocke und setz die Hände vor den Füßen auf.', 'Spring mit den Füßen nach hinten in den hohen Stütz.', 'Spring mit den Füßen wieder nach vorn zu den Händen.', 'Spring nach oben und streck die Arme über den Kopf. Lande weich.'],
+  tip: ['Im Stütz bleibt der Körper gerade.', 'Weich über den ganzen Fuß landen.', 'Leichter: die Füße einzeln zurücksetzen und den Sprung weglassen. Schwerer: im Stütz einen Liegestütz machen.'],
+  f: [{ hip: [12, 75.8], ln: [12, 4, 0], lf: [16, 4, 0], hn: [4, .99], hf: [-4, .99], s: 0, hold: 200, d: 420 }, { hip: [-6, 32], t: 66, hd: 45, ln: [12, 7, -18], lf: [16, 7, -18], hn: { x: 45, y: 4 }, hf: { x: 49, y: 4 }, s: 1, d: 520, hold: 60 }, { ...HIGH, s: 2, d: 380, ease: 'out', hold: 220 }, { hip: [-6, 32], t: 66, hd: 45, ln: [12, 7, -18], lf: [16, 7, -18], s: 3, d: 400, hold: 60 }, { hip: [12, 92], t: 0, hd: 0, ln: [10, 20, -45], lf: [14, 20, -45], hn: [174, .99], hf: [168, .99], s: 4, d: 430, ease: 'out', hold: 60 }] },
+{ id: 'situp', n: 'Sit-up', en: 'Sit-up', c: 'body', l: 1, free: 1, m: 'Gerader Bauch, Hüftbeuger', th: 1,
+  st: ['Leg dich auf den Rücken und stell die Füße auf. Kreuz die Arme vor der Brust.', 'Roll dich Wirbel für Wirbel auf, bis du aufrecht sitzt.', 'Roll dich langsam wieder ab.'],
+  tip: ['Nicht mit Schwung arbeiten und nicht am Kopf ziehen.', 'Beim Hochkommen ausatmen.', 'Leichter: die Arme nach vorn strecken.'],
+  f: [{ hip: [-4, 10], t: -90, hd: -92, ln: [36, 4, 0], lf: [39, 4, 0], hn: { c: [14, 12] }, hf: { c: [17, 11] }, en: .3, ef: .3, s: 0, hold: 300, d: 1100 }, { t: 6, hd: 8, hn: { c: [14, -12] }, hf: { c: [13, -16] }, en: .7, ef: .7, s: 1, d: 1100, hold: 350 }, { t: -50, hd: -38, hn: { c: [19, 2] }, hf: { c: [20, -1] }, en: .4, ef: .4, s: 2, d: 700, ease: 'in' }] },
+{ id: 'plank', n: 'Plank', en: 'Forearm Plank', c: 'body', l: 1, free: 1, time: 1, m: 'Gerader und tiefer Bauch, Schultern, Gesäß', th: 0,
+  st: ['Leg dich auf den Bauch und stell die Ellenbogen unter die Schultern. Die Unterarme liegen am Boden.', 'Heb Hüfte und Knie an, bis der Körper von Kopf bis Ferse eine Linie bildet.', 'Halte die Spannung und atme ruhig weiter.'],
+  tip: ['Bauch und Gesäß fest anspannen, kein Hohlkreuz.', 'Die Hüfte weder durchhängen lassen noch nach oben schieben.', 'Leichter: die Knie am Boden lassen.'],
+  f: [{ hip: [.4, 23.1], t: 82.6, hd: 78, ln: [-70.7, 14, -75], lf: [-70, 13.5, -75], hn: { x: 70, y: 4 }, hf: { x: 74, y: 4 }, s: 2, d: 1700 }, { hip: [.4, 24.6], t: 83.6, hd: 79, s: 2, d: 1700 }] },
+{ id: 'sideplank', n: 'Seitlicher Plank', en: 'Side Plank', c: 'body', l: 2, free: 1, time: 1, side: 1, view: 'front', m: 'Seitlicher Bauch, Hüfte, Schultern', th: 0,
+  st: ['Leg dich auf die Seite und stell den Ellenbogen unter die Schulter. Die Beine liegen gestreckt aufeinander.', 'Heb die Hüfte, bis der Körper von Kopf bis Fuß eine Linie bildet. Streck den oberen Arm nach oben.', 'Halte die Spannung, dann wechsle die Seite.'],
+  tip: ['Die Hüfte sinkt nicht ab.', 'Schultern und Becken stehen genau übereinander.', 'Leichter: das untere Knie am Boden ablegen.'],
+  f: [{ hip: [-3.7, 28.2], t: 74.3, hd: 74, ht: 1, ln: [-72, 8, -80], lf: [-75, 17, -80], hn: { x: 69, y: 4 }, en: -1, hf: [180, .98], s: 1, d: 1700 }, { hip: [-3.7, 30], t: 75.6, hd: 75, s: 1, d: 1700 }] }
 ];
 
 /* =====================================================================
@@ -896,7 +922,7 @@ function goStep(i) {
 /* Letzter Eintrag im Verlauf mit dieser Übung */
 function lastDone(ex) {
   const e = db.log.reduce((a, b) => b.items.some(i => i.ex === ex.id) && (!a || b.at > a.at) ? b : a, null); if (!e) return [];
-  return [el('dt', { textContent: 'Zuletzt' }), el('dd', { textContent: `${e.items.filter(i => i.ex === ex.id).map(done).join(' und ')} mit ${kgT(e.kg)}, ${dDay(e.at)}` })];
+  return [el('dt', { textContent: 'Zuletzt' }), el('dd', { textContent: `${e.items.filter(i => i.ex === ex.id).map(done).join(' und ')}${ex.free ? '' : ` mit ${kgT(e.kg)}`}, ${dDay(e.at)}` })];
 }
 $('dAdd').onclick = () => {
   const ex = cur.ex, add = p => {
@@ -952,7 +978,8 @@ const TPL = [
   { name: 'Einstieg Ganzkörper', rounds: 3, pause: 60, items: [r('deadlift', 10), r('goblet', 10), r('row', 8), r('floorpress', 8), newItem('carry', { work: 30, rest: 30 })] },
   { name: 'Swing und Kraft', rounds: 4, pause: 90, items: [r('swing', 15), r('press', 6), r('frontsquat', 6), r('highpull', 10)] },
   { name: 'Tabata Klassiker', format: 'tabata', pause: 60, items: ['swing', 'goblet', 'highpull'].map(id => newItem(id)) },
-  { name: 'Starker Rumpf', rounds: 3, pause: 45, items: ['halo', 'twist', 'plankdrag', 'hipthrust', 'carry'].map(id => newItem(id, { work: 30, rest: 15 })) }
+  { name: 'Starker Rumpf', rounds: 3, pause: 45, items: ['halo', 'twist', 'plankdrag', 'hipthrust', 'carry'].map(id => newItem(id, { work: 30, rest: 15 })) },
+  { name: 'Ohne Kettlebell', rounds: 3, pause: 60, items: ['pushup', 'situp', 'burpee', 'plank', 'sideplank'].map(id => newItem(id, { work: 30, rest: 15 })) }
 ];
 const DEF = { format: 'rounds', rounds: 3, pause: 60, sets: 8, on: 20, off: 10, minutes: 12 };
 db.plans = db.plans.map(p => ({ ...DEF, ...p }));
@@ -963,7 +990,7 @@ const sec = s => s < 60 ? s + ' s' : Math.floor(s / 60) + ':' + String(s % 60).p
 const FORMATS = {
   rounds: ['Runden', 'Alle Übungen nacheinander, mehrere Runden lang.'],
   tabata: ['Tabata', 'Kurze, harte Intervalle: erst alle Sätze einer Übung, dann die nächste.'],
-  emom: ['EMOM', 'Jede Minute beginnt eine neue Übung. Bist du früher fertig, ist der Rest der Minute Pause.'],
+  emom: ['EMOM', 'Jede Minute eine neue Übung, ohne Pause. Gib die ganze Minute Vollgas. Einseitige Übungen wechseln bei Halbzeit die Seite.'],
   amrap: ['AMRAP', 'So viele Runden wie möglich, bis die Zeit um ist.']
 };
 const reps = n => n + (n === 1 ? ' Wiederholung' : ' Wiederholungen');
@@ -971,7 +998,7 @@ const reps = n => n + (n === 1 ? ' Wiederholung' : ' Wiederholungen');
 function amount(i, p) {
   const ex = byId.get(i.ex), per = ex.side ? ' je Seite' : '';
   if (p.format === 'tabata') return `${p.sets} × ${sec(p.on)}, ${sec(p.off)} Pause`;
-  if (p.format === 'emom' && ex.time) return sec(Math.min(i.work, per ? 25 : 50)) + per;
+  if (p.format === 'emom') return per ? sec(30) + per : sec(60);
   if (p.format !== 'rounds') return (ex.time ? sec(i.work) : reps(i.reps)) + per;
   return (i.mode === 'time' ? sec(i.work) : reps(i.reps)) + per;
 }
@@ -989,7 +1016,7 @@ function build(p) {
       if (k < p.items.length - 1) rest(p.pause);
     });
   } else if (p.format === 'emom') {
-    for (let m = 0; m < p.minutes; m++) { const it = p.items[m % p.items.length]; ph.push({ kind: 'work', dur: 60, it, emom: true, round: m + 1, goal: amount(it, p), pos: `Minute ${m + 1} von ${p.minutes}` }); }
+    for (let m = 0; m < p.minutes; m++) { const it = p.items[m % p.items.length]; ph.push({ kind: 'work', dur: 60, it, emom: true, round: m + 1, side: byId.get(it.ex).side ? 'r' : '', pos: `Minute ${m + 1} von ${p.minutes}` }); }
   } else if (p.format === 'amrap') {
     ph.push({ kind: 'work', dur: p.minutes * 60, amrap: true, n: 0, round: 1 });
   } else {
@@ -1117,7 +1144,7 @@ function drag(e, li, grab) {
   grab.onpointermove = move; grab.onpointerup = grab.onpointercancel = end; tick();
 }
 function editItem(it) {
-  const ex = byId.get(it.ex), i = plan.items.indexOf(it), inR = plan.format === 'rounds', tab = plan.format === 'tabata', timed = inR ? it.mode === 'time' : ex.time, per = ex.side ? ' je Seite' : '';
+  const ex = byId.get(it.ex), i = plan.items.indexOf(it), inR = plan.format === 'rounds', tab = plan.format === 'tabata' || plan.format === 'emom', timed = inR ? it.mode === 'time' : ex.time, per = ex.side ? ' je Seite' : '';
   const seg = el('div', { className: 'seg' }, ...[['time', 'Zeit'], ['reps', 'Wiederholungen']].map(([m, t]) => {
     const b = el('button', { textContent: t, onclick: () => { it.mode = m; editItem(it); } }); b.setAttribute('aria-pressed', it.mode === m); return b;
   }));
@@ -1245,7 +1272,7 @@ let run = null;
 const RUNKEY = KEY + '-run';
 function remember() {
   if (!run || run.end) return; const last = run.ph[run.ph.length - 1];
-  try { localStorage.setItem(RUNKEY, JSON.stringify({ at: Date.now(), p: run.p, i: run.i, el: run.el, total: run.total, start: run.start, n: last.n || 0, ok: run.ph.map(x => x.ok ? 1 : 0), done: run.ph.map(x => x.done ? 1 : 0) })); } catch (e) {}
+  try { localStorage.setItem(RUNKEY, JSON.stringify({ at: Date.now(), p: run.p, i: run.i, el: run.el, total: run.total, start: run.start, n: last.n || 0, ok: run.ph.map(x => x.ok ? 1 : 0) })); } catch (e) {}
 }
 function forget() { try { localStorage.removeItem(RUNKEY); } catch (e) {} }
 function resume() {
@@ -1265,28 +1292,28 @@ function startRun(p, saved) {
   for (const id of ['rPanel', 'rFig']) $(id).hidden = false; $('rFin').hidden = true; $('rBar').parentNode.hidden = false; $('rSound').style.visibility = $('rEnd').style.visibility = '';
   if (saved) {
     Object.assign(run, { i: Math.min(saved.i, ph.length - 1), el: saved.el, total: saved.total, start: saved.start, paused: true });
-    ph.forEach((x, k) => { x.ok = !!saved.ok[k]; x.done = !!saved.done[k]; if (x.amrap) x.n = saved.n; });
+    ph.forEach((x, k) => { x.ok = !!saved.ok[k]; if (x.amrap) x.n = saved.n; });
   }
   layers(); keepAwake(true); soundIcon(); showPause(); phase();
   if (saved) $('rNext').textContent = 'Angehalten, tippe auf Start'; else if (ph[0].kind !== 'prep') SOUND.work(ph[0]);
   $('rName').focus({ preventScroll: true });
 }
 const itemOf = x => x.amrap ? run.p.items[x.n % run.p.items.length] : x.it;
-const kindOf = x => x.done ? 'rest' : x.kind;
 /* Alles, was sich nur beim Wechsel der Phase ändert */
 function phase() {
-  const x = run.ph[run.i], work = kindOf(x) === 'work', next = run.ph.slice(run.i + 1).find(o => o.kind === 'work');
+  const x = run.ph[run.i], work = x.kind === 'work', next = run.ph.slice(run.i + 1).find(o => o.kind === 'work');
   $('run').classList.toggle('work', work);
+  if (x.emom && x.side) x.side = run.el < x.dur * 500 ? 'r' : 'l'; // EMOM: zweite Hälfte der Minute mit der anderen Seite
   const look = work || x.amrap ? x : next || x, it = itemOf(look), ex = it && byId.get(it.ex), items = run.p.items;
   const sideName = s => s === 'r' ? 'Rechte Seite' : s === 'l' ? 'Linke Seite' : '';
-  $('rName').textContent = x.done ? 'Pause' : x.name || ex.n;
-  $('rSub').textContent = !work ? (ex ? [ex.n, sideName(look.side)].filter(Boolean).join(', ') : '') : x.amrap ? amount(it, run.p) : x.goal || sideName(x.side);
+  $('rName').textContent = x.name || ex.n;
+  $('rSub').textContent = !work ? (ex ? [ex.n, sideName(look.side)].filter(Boolean).join(', ') : '') : x.amrap ? amount(it, run.p) : sideName(x.side);
   const what = o => { const e = byId.get(itemOf(o).ex); return e.n + (o.side ? `, ${sideName(o.side).replace(/^./, c => c.toLowerCase())}` : ''); };
   $('rNext').textContent = x.amrap ? 'Danach: ' + byId.get(items[(x.n + 1) % items.length].ex).n
-    : !work && next && next.it ? (next.goal || (next.reps ? reps(next.reps) : sec(next.dur)))
+    : !work && next && next.it ? (next.reps ? reps(next.reps) : sec(next.dur))
     : !next ? (x.it ? 'Letzte Übung' : work ? 'Letzte Runde' : '') : next.it ? 'Danach: ' + what(next) : '';
   $('rPos').textContent = x.amrap ? `Runde ${Math.floor(x.n / items.length) + 1}, Übung ${x.n % items.length + 1} von ${items.length}` : x.pos;
-  $('rDone').hidden = !(work && (x.reps || x.emom || x.amrap));
+  $('rDone').hidden = !(work && (x.reps || x.amrap));
   if (ex) {
     const front = ex.view === 'front' || ex.view === 'top';
     /* Seitlich gezeigt ist die nahe Seite rechts, von vorn gesehen links. */
@@ -1327,7 +1354,7 @@ function paint() {
 }
 function step(d, el = 0) {
   if (run.i + d >= run.ph.length) return finish();
-  run.i = Math.max(0, run.i + d); run.el = el; run.sec = -1; run.ph[run.i].done = run.ph[run.i].ok = false;
+  run.i = Math.max(0, run.i + d); run.el = el; run.sec = -1; run.ph[run.i].ok = false;
   return true;
 }
 function tick() {
@@ -1345,6 +1372,7 @@ function tick() {
     return;
   }
   if (x.dur) { const s = Math.ceil(x.dur - run.el / 1000); if (s !== run.sec) { run.sec = s; if (s <= 3 && s > 0) SOUND.count(s); } const c = dt < 1500 && cue(x, from, run.el); if (c) SOUND[c](); }
+  if (x.emom && x.side === 'r' && run.el >= x.dur * 500) phase();
   paint();
 }
 function showPause() {
@@ -1360,7 +1388,7 @@ function advance() {
 $('rDone').onclick = () => {
   wakeAudio(); if (run.paused) setPause(false);
   const x = run.ph[run.i]; x.ok = true;
-  if (x.emom && run.i < run.ph.length - 1) { x.done = true; SOUND.rest(); phase(); } else advance();
+  advance();
 };
 $('rSkip').onclick = () => { wakeAudio(); advance(); };
 $('rPrev').onclick = () => {
@@ -1392,7 +1420,7 @@ function results() {
     const both = p.format === 'rounds' && side; // rechts und links ergeben zusammen einen Satz
     const o = { ex: it.ex, sets: both ? Math.ceil(n / 2) : n };
     if (p.format === 'tabata') o.work = p.on;
-    else { if (p.format === 'rounds' ? it.mode === 'time' : ex.time) o.work = p.format === 'emom' ? Math.min(it.work, side ? 25 : 50) : it.work; else o.reps = it.reps; if (side) o.side = true; }
+    else { if (p.format === 'emom') o.work = side ? 30 : 60; else if (p.format === 'rounds' ? it.mode === 'time' : ex.time) o.work = it.work; else o.reps = it.reps; if (side) o.side = true; }
     if (o.sets) sum.push(o);
   });
   return { sets: sum.reduce((n, o) => n + o.sets, 0), items: sum };
