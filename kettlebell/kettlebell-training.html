@@ -11,7 +11,7 @@
 :root{
   --bg:#12152a; --panel:#252a47; --line:#363c60; --ink:#fff; --soft:#aeb3d0;
   --grad:linear-gradient(100deg,#c4207c,#e5533d); --bell:#f2b90c; --red:#ff8a80;
-  --scene:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMidYMax slice'%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%238494d8'/%3E%3Cstop offset='.55' stop-color='%23c3b9e6'/%3E%3Cstop offset='.8' stop-color='%23f3c3cb'/%3E%3C/linearGradient%3E%3Crect width='400' height='300' fill='url%28%23s%29'/%3E%3Cpath d='M0 190 45 140 80 168 135 96 180 150 215 122 262 172 310 108 352 156 400 118V300H0Z' fill='%23a9a5d8'/%3E%3Cpath d='M135 96 112 126 128 121 139 131 152 117ZM310 108 292 131 306 127 316 136 327 127Z' fill='%23e6e0f5'/%3E%3Cpath d='M0 226 60 188 120 220 190 178 250 216 330 180 400 214V300H0Z' fill='%239390c9'/%3E%3Cpath d='M0 243Q200 226 400 243V300H0Z' fill='%23cdc6e8'/%3E%3C/svg%3E");
+  --scene:radial-gradient(ellipse 75% 70% at 50% 42%,#454e78,#262c49 62%,#191d33);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -240,6 +240,7 @@ dialog .err{min-height:1.5em;margin:6px 0 0;color:var(--red);font-weight:600} fo
   <symbol id="t-bell" viewBox="0 0 24 24"><path d="M8.300 10.500 7.200 5.800C6.800 4 7.800 3 9.400 3h5.200c1.600 0 2.600 1 2.200 2.800l-1.100 4.700M12 8.800a6.300 6.300 0 1 0 0 12.600 6.300 6.300 0 0 0 0-12.600z" fill="none" stroke="currentColor" stroke-width="2.200"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z" fill="currentColor"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z" fill="currentColor"/></symbol>
+<linearGradient id="fL" gradientUnits="userSpaceOnUse" x1="-9" x2="9" y1="0" y2="0"><stop offset="0" stop-color="#5f667c"/><stop offset="0.35" stop-color="#959cb0"/><stop offset="0.72" stop-color="#dde0e9"/><stop offset="1" stop-color="#b3b9c9"/></linearGradient><linearGradient id="fF" gradientUnits="userSpaceOnUse" x1="-9" x2="9" y1="0" y2="0"><stop offset="0" stop-color="#4c5268"/><stop offset="0.35" stop-color="#6a7187"/><stop offset="0.72" stop-color="#8b92a7"/><stop offset="1" stop-color="#747b91"/></linearGradient><linearGradient id="fT" gradientUnits="userSpaceOnUse" x1="-12" x2="12" y1="0" y2="0"><stop offset="0" stop-color="#636a80"/><stop offset="0.35" stop-color="#969db1"/><stop offset="0.72" stop-color="#d6dae4"/><stop offset="1" stop-color="#c6cbd7"/></linearGradient><linearGradient id="fC" gradientUnits="userSpaceOnUse" x1="-10" x2="10" y1="0" y2="0"><stop offset="0" stop-color="#747b91"/><stop offset="0.5" stop-color="#e6e9f0"/><stop offset="1" stop-color="#747b91"/></linearGradient><linearGradient id="fW" gradientUnits="userSpaceOnUse" x1="-17" x2="17" y1="0" y2="0"><stop offset="0" stop-color="#6f768c"/><stop offset="0.5" stop-color="#e8ebf2"/><stop offset="1" stop-color="#6f768c"/></linearGradient><linearGradient id="fS" gradientUnits="userSpaceOnUse" x1="-11" x2="11" y1="0" y2="0"><stop offset="0" stop-color="#14161f"/><stop offset="0.6" stop-color="#3a3f52"/><stop offset="1" stop-color="#232735"/></linearGradient><linearGradient id="fD" gradientUnits="userSpaceOnUse" x1="-11" x2="11" y1="0" y2="0"><stop offset="0" stop-color="#0f1119"/><stop offset="0.6" stop-color="#262a38"/><stop offset="1" stop-color="#181b26"/></linearGradient><radialGradient id="mG" cx=".55" cy=".4" r=".62"><stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.08"/><stop offset="1" stop-color="#4a5169" stop-opacity="0.5"/></radialGradient><radialGradient id="mH" cx=".55" cy=".4" r=".62"><stop offset="0" stop-color="#ffb35c" stop-opacity="1"/><stop offset="0.55" stop-color="#ff7a2b" stop-opacity="1"/><stop offset="1" stop-color="#cf3f12" stop-opacity="1"/></radialGradient><radialGradient id="mS" cx=".55" cy=".4" r=".62"><stop offset="0" stop-color="#ffc58a" stop-opacity="0.85"/><stop offset="0.6" stop-color="#f58a4a" stop-opacity="0.75"/><stop offset="1" stop-color="#c0532a" stop-opacity="0.7"/></radialGradient><radialGradient id="fB" cx=".55" cy=".4" r=".62"><stop offset="0" stop-color="#8b93aa" stop-opacity="1"/><stop offset="0.6" stop-color="#4b5166" stop-opacity="1"/><stop offset="1" stop-color="#2a2e3d" stop-opacity="1"/></radialGradient>
 </defs></svg>
 
 <main id="start" class="wrap">
@@ -468,74 +469,112 @@ function blob(p) {
   }
   return d + 'Z';
 }
-/* Farben des Sportlers; fern = abgedunkelt für Arm und Bein auf der abgewandten Seite */
-const SKIN = ['#f0b48a', '#d48c62'], SKIN_F = ['#c98d68', '#ab6f4e'], TEE = ['#2a9fe0', '#1b7cb8'], TEE_F = ['#1b74aa', '#155d8a'];
-const SHORT = ['#2b2e3b', '#1c1e28'], SHORT_F = ['#1f212b', '#15161d'], SHOE = '#e23b34', SHOE_F = '#a92a27', HAIR = '#5a3522', EDGE = '#171826';
-/* Alle Formen zeigen im Ruhezustand nach unten, +x ist vorn. Paare: [Kontur, Schattenseite] */
+/* Aussehen: graue Modellfigur, die arbeitenden Muskeln leuchten orange. Verläufe stehen oben in <defs>. */
+const EDGE = '#1a1e30', LINE = '#646b82', HAIR = '#2c3142';
+/* Alle Formen zeigen im Ruhezustand nach unten, +x ist vorn (Ansicht von vorn: außen). */
 const SHAPE = {
-  thigh: [blob([[8, -4], [9.6, 9], [8.4, 24], [6.4, 37], [0, 40], [-6, 36], [-7.6, 23], [-9.2, 9], [-8, -4], [0, -8]]), blob([[-2, -6], [-4, 12], [-2.500, 26], [-2, 38], [-6, 35], [-7.4, 23], [-9, 9], [-8, -4]])],
-  short: [blob([[8.8, -5], [10.8, 8], [10.6, 24], [3, 26.5], [-9.8, 24.5], [-10.6, 8], [-9, -5], [0, -9]]), blob([[-3, -7], [-4.500, 8], [-4, 25], [-9.600, 24], [-10.400, 8], [-9, -5]])],
-  calf: [blob([[6, -3], [5.8, 10], [4, 24], [3.500, 35], [-3.300, 35], [-4.200, 25], [-8.300, 11], [-6, -3], [0, -6]]), blob([[-2, -3], [-3.800, 11], [-1, 25], [-1, 35], [-3.300, 34], [-4.200, 25], [-8.200, 11], [-6, -3]])],
-  sock: ['M-4.600 27.500 4.600 27.500 4 36-4 36Z'],
-  shoe: [blob([[-4.800, -4.500], [2.500, -5], [6, -1.500], [12, .3], [15, 3], [13, 5], [0, 5], [-7.500, 5], [-8, 0]])],
-  upper: [blob([[5.500, -3], [6.600, 8], [5.600, 18], [4.200, 26], [0, 28], [-4.300, 25], [-5.800, 14], [-6, 0], [0, -6]]), blob([[-1, -4], [-2.500, 10], [-1, 26], [-4.200, 25], [-5.700, 14], [-6, 0]])],
-  sleeve: [blob([[6.600, -3], [7.800, 7], [7, 15.500], [0, 17], [-7, 15.500], [-7.300, 6], [-7, -3], [0, -7.500]]), blob([[-2, -5], [-3, 6], [-2.500, 16], [-6.800, 15], [-7.200, 6], [-7, -3]])],
-  fore: [blob([[4.600, -2], [5.300, 7], [3.400, 19], [3, 24], [-3, 24], [-3.600, 18], [-5.200, 7], [-4.400, -2], [0, -5]]), blob([[-1, -3], [-2, 8], [-1, 23], [-3, 23], [-3.600, 18], [-5.100, 7], [-4.400, -2]])],
-  fist: [blob([[4.600, 21], [5.600, 25], [3.600, 29], [-2.500, 29], [-4.800, 25.500], [-4, 21]])]
+  thigh: blob([[8.500, -4], [10.400, 8], [9.600, 20], [6.600, 32], [5.800, 38], [0, 40], [-5.200, 37], [-6.200, 30], [-8.600, 19], [-9.800, 7], [-8.500, -4], [0, -8]]),
+  short: blob([[9.200, -5], [11.200, 5], [10.900, 14.500], [2, 16.500], [-9.800, 14], [-10.800, 5], [-9.400, -5], [0, -9]]),
+  calf: blob([[5.600, -3], [5.400, 6], [4.300, 20], [3, 34], [-2.800, 34], [-3.600, 25], [-7.600, 13], [-7, 5], [-5.200, -3], [0, -6]]),
+  shoe: blob([[-4.200, -5], [2.800, -5.200], [6, -1.800], [12, .3], [14.500, 3], [12.500, 5], [0, 5], [-6.800, 5], [-7.300, 0]]),
+  upper: blob([[6.600, -4], [7.900, 4], [6.700, 14], [4.600, 24], [0, 28], [-4.400, 24], [-6.700, 13], [-7.200, 3], [-6.300, -4], [0, -8]]),
+  fore: blob([[4.800, -2], [5.700, 6], [3.700, 17], [2.700, 24], [-2.700, 24], [-3.700, 16], [-5.400, 6], [-4.500, -2], [0, -5]]),
+  fist: blob([[4.100, 21], [5.100, 25], [3.400, 28.800], [-2.400, 28.800], [-4.400, 25.500], [-3.500, 21]])
 };
-const TORSO_SIDE = { hip: [blob([[8.500, -9], [9.500, 0], [8, 8], [-2, 10], [-10.500, 7], [-10.500, -2], [-8.500, -9]])],
-  tee: [blob([[8, 2], [8, -12], [9.500, -24], [11.500, -35], [8.500, -45], [2, -51], [-5, -50], [-11, -42], [-11, -30], [-8.500, -15], [-9, 1], [0, 4]]), blob([[-3, 3], [-3, -15], [-4, -32], [-3, -50], [-10.500, -42], [-10.700, -30], [-8.300, -15], [-8.800, 1]])],
-  lines: 'M10.500 -31Q6 -27 1 -29M7.500 -20 3 -19M7 -12 3 -11.500' };
-const TORSO_FRONT = { hip: [blob([[10, -8], [13.500, 0], [13, 9], [5, 11], [0, 8], [-5, 11], [-13, 9], [-13.500, 0], [-10, -8]])],
-  tee: [blob([[10.500, 2], [9.800, -12], [13.500, -28], [16.500, -40], [13, -48], [5, -51.500], [-5, -51.500], [-13, -48], [-16.500, -40], [-13.500, -28], [-9.800, -12], [-10.500, 2], [0, 4]]), blob([[-6, 3], [-5, -12], [-8, -28], [-9, -48], [-13, -47], [-16, -40], [-13, -28], [-9.600, -12], [-10.200, 2]])],
-  lines: 'M-10 -31Q-5 -27 0 -31Q5 -27 10 -31M0 -27V-6M-5 -20H5M-5 -13H5' };
+const HIPS = { side: blob([[8.500, -9], [9.500, 0], [8, 8], [-2, 10], [-10.500, 7], [-11, -2], [-8.500, -9]]), front: blob([[10, -8], [13.500, 0], [13, 9], [5, 11], [0, 8], [-5, 11], [-13, 9], [-13.500, 0], [-10, -8]]) };
+const CHEST = { side: blob([[7.800, -5], [7.800, -13], [9, -23], [12.300, -34], [10, -43], [3, -50.500], [-5, -50.500], [-11, -43], [-12.200, -32], [-9, -16], [-8.800, -5], [0, -3.500]]),
+  front: blob([[10, -5], [9.600, -12], [13.500, -25], [16.800, -37], [14, -46.500], [6, -51], [-6, -51], [-14, -46.500], [-16.800, -37], [-13.500, -25], [-9.600, -12], [-10, -5], [0, -3.500]]) };
+/* Muskeln je Ansicht und Körperteil. Gespiegelte Paare entstehen in pair(). */
+const pair = p => [blob(p), blob(p.map(([x, y]) => [-x, y]))];
+const abs = (x0, x1) => [[-29, -23.500], [-22.500, -17], [-16, -11], [-10, -5.500]].map(([a, b]) => blob([[x0 + .6, a], [x1 - .6, a], [x1, (a + b) / 2], [x1 - .6, b], [x0 + .6, b], [x0, (a + b) / 2]]));
+const MUSCLE = {
+  side: {
+    torso: { back: [blob([[-3, -50], [-10, -43], [-11.500, -35], [-6, -36], [-2, -43]])], lat: [blob([[-5, -36], [-11.400, -32], [-8.800, -16], [-5, -14], [-1.500, -26]])], low: [blob([[-8.600, -15], [-8.300, -6], [-4.500, -5.500], [-4.500, -13]])], chest: [blob([[11.800, -34], [9.500, -42], [2.500, -44], [1, -36], [4, -29.500], [9, -29]])], abs: abs(3.600, 8.600), obl: [blob([[2.800, -26], [3, -6], [-3.600, -5.500], [-3.800, -13], [-.5, -25]])] },
+    thigh: { quad: [blob([[8.600, 6], [9.600, 16], [6.800, 30], [2.500, 33], [.8, 20], [2, 6]])], ham: [blob([[-1, 8], [-1.200, 24], [-4.500, 34], [-7.600, 22], [-9, 8]])] },
+    seat: { glute: [blob([[-1, -7], [-9, -5.500], [-11, 3], [-8.500, 10.500], [-2, 9], [1, 1]])], hip: [blob([[8.600, -5], [10, 4], [5, 7], [2, -2], [4, -7]])] },
+    calf: { calf: [blob([[-1, 1], [-6.300, 4], [-7.100, 13], [-3.600, 23], [-1, 16]])] },
+    upper: { bic: [blob([[6.600, 6], [6, 15], [3.600, 23], [1, 19], [1.500, 8]])], tri: [blob([[-1, 6], [-.5, 16], [-3.500, 23], [-6.200, 13], [-6.300, 5]])], delt: [blob([[6.400, -4], [7.300, 4], [1.500, 12], [-5.500, 5], [-6, -3], [0, -7.300]])] },
+    fore: { fore: [blob([[4.200, 0], [5, 6], [2.500, 16], [-2.500, 16], [-4.600, 6], [-3.800, 0], [0, -2]])] }
+  },
+  front: {
+    torso: { back: pair([[3.500, -50.500], [10, -48.500], [12.500, -46], [4, -44.500]]), lat: pair([[15.600, -35], [13, -25], [10.400, -17], [9.800, -26], [12.500, -33]]), chest: pair([[1, -43], [9, -44.500], [14.800, -39], [12.500, -32], [5, -29.500], [1, -32]]), abs: [...abs(.7, 5.600), ...abs(-5.600, -.7)], obl: pair([[6.800, -27], [10.300, -21], [8.800, -12], [9, -6], [6.500, -6.500], [6.500, -15]]) },
+    thigh: { quad: [blob([[8.800, 8], [8.600, 20], [5.400, 32], [1, 34], [-2.800, 28], [-1, 14], [1, 7]])], add: [blob([[-2, 6], [-3.200, 18], [-5.500, 27], [-8.300, 17], [-9, 7]])] },
+    seat: { glute: [blob([[8.600, -3], [9.800, 5], [8, 12], [5, 5], [5.500, -4]])], hip: [blob([[5, -6], [8, 2], [3, 8], [-1, 1], [1, -6]])] },
+    calf: { calf: [blob([[4.600, 2], [4.300, 14], [2.500, 22], [1.500, 10]]), blob([[-4.600, 2], [-7, 11], [-4, 22], [-2.500, 10]])] },
+    upper: { bic: [blob([[3, 7], [3, 16], [.5, 23], [-3.500, 19], [-4, 9]])], tri: [blob([[6.700, 8], [6, 15], [3.800, 21], [4, 12]])], delt: [blob([[6.200, -4], [7.400, 4], [2, 12], [-5, 5], [-5.500, -3], [0, -7.300]])] },
+    fore: { fore: [blob([[4.200, 0], [5, 6], [2.500, 16], [-2.500, 16], [-4.600, 6], [-3.800, 0], [0, -2]])] }
+  }
+};
+/* Von oben sieht man den Rücken und die Rückseite der Beine */
+MUSCLE.top = { ...MUSCLE.front,
+  torso: { back: pair([[.6, -50], [7, -48], [12, -43], [6, -36], [.6, -24]]), lat: pair([[15.400, -36], [12.800, -25], [9.600, -14], [4, -16], [3, -27], [8, -35]]), low: pair([[.6, -21], [3, -15], [4, -6], [.6, -5.500]]), obl: pair([[9, -14], [9.600, -6], [6, -6], [5, -13]]) },
+  thigh: { ham: [blob([[1, 8], [8.600, 9], [7.500, 24], [4, 34], [.5, 24]]), blob([[-1, 8], [-8.300, 9], [-7, 22], [-4, 33], [-.8, 24]])] },
+  seat: { glute: [blob([[7.500, -5], [8.500, 5], [2, 11], [-6, 8], [-6, -4], [1, -7]])] },
+  upper: { tri: [blob([[4.500, 8], [4.500, 17], [.5, 23], [-4, 17], [-4.500, 8]])], delt: MUSCLE.front.upper.delt }
+};
+/* Arbeitende Muskeln: 'Hauptmuskeln / Helfer' */
+const WORK = {
+  deadlift: 'glute ham low / quad back fore', swing: 'glute ham / low abs obl back', swing1: 'glute ham / obl low back fore', suitcasedl: 'glute quad / ham obl fore low', sldl: 'glute ham / low obl', hipthrust: 'glute ham / abs low',
+  goblet: 'quad glute / abs obl add', frontsquat: 'quad glute / obl abs add', lunge: 'quad glute / ham obl', latlunge: 'quad add glute / obl',
+  press: 'delt tri / abs obl', pushpress: 'delt tri / quad glute', floorpress: 'chest tri / delt', bottomsup: 'delt fore / tri', triceps: 'tri / delt abs',
+  row: 'lat back / delt bic', highpull: 'glute back delt / ham lat', curl: 'bic / fore', halo: 'delt back / abs obl', windmill: 'obl delt / ham glute', twist: 'obl abs / hip', plankdrag: 'abs obl / delt tri lat',
+  carry: 'obl fore / delt back', rackcarry: 'abs obl / back delt', figure8: 'abs obl / quad fore', clean: 'glute ham back / bic delt fore', snatch: 'glute ham delt back / low tri quad', thruster: 'quad glute delt / tri abs',
+  situppress: 'abs delt / tri hip', getup: 'delt abs obl / glute quad tri', pushup: 'chest tri / delt abs', burpee: 'quad chest delt / glute tri abs calf', situp: 'abs / hip obl', plank: 'abs / obl delt glute', sideplank: 'obl / glute delt abs'
+};
 
 function Figure(ex) {
   const top = ex.view === 'top', front = top || ex.view === 'front';
   const svg = S('svg', { class: 'fig', viewBox: '-102 -199 204 212', 'aria-hidden': 'true' });
   const path = (d, fill, more = {}) => S('path', { d, fill, ...more });
-  const edge = (d, w = 2.4) => path(d, EDGE, { stroke: EDGE, 'stroke-width': w, 'stroke-linejoin': 'round' });
+  const edge = (d, w = 1.5) => path(d, EDGE, { stroke: EDGE, 'stroke-width': w, 'stroke-linejoin': 'round' });
   const line = (d, stroke, w) => path(d, 'none', { stroke, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-  const solid = ([d, shade], [c, dark]) => shade ? [path(d, c), path(shade, dark)] : [path(d, c)];
-  const world = S('g', top ? { transform: 'translate(-78 -100) rotate(90)' } : {});
-  svg.append(top ? S('rect', { x: -98, y: -152, width: 196, height: 104, rx: 9, fill: '#7f6fc4', stroke: '#fff', 'stroke-opacity': .35, 'stroke-width': 1.500 }) : line('M-92 2.500H92', '#4d4a7d', 2.500));
-  const dash = line('M-92 2.500H92', '#e9e4f6', 3.500); dash.setAttribute('stroke-dasharray', '4 20'); dash.setAttribute('stroke-linecap', 'butt');
+  const world = S('g', top ? { transform: 'translate(-78 -100) rotate(90)' } : {}), shadow = S('ellipse', { cy: 3, ry: 4.500, fill: '#0b0d18', 'fill-opacity': .55 });
+  svg.append(top ? S('rect', { x: -98, y: -152, width: 196, height: 104, rx: 9, fill: '#303858', stroke: '#fff', 'stroke-opacity': .18, 'stroke-width': 1.500 }) : line('M-92 2.500H92', '#5a638c', 1.600));
+  if (!top) svg.append(shadow);
+  const dash = line('M-92 2.500H92', '#a9b2d6', 2.600); dash.setAttribute('stroke-dasharray', '4 20'); dash.setAttribute('stroke-linecap', 'butt');
   if (ex.walk) svg.append(dash); svg.append(world);
 
   /* Gliedmaßen: erst alle Umrisse, dann alle Flächen. So gibt es an Knie und Ellenbogen keine Trennlinie. */
   const part = (under, over) => { const o = S('g', {}, ...under), f = S('g', {}, ...over); return { o, f, set(t) { o.setAttribute('transform', t); f.setAttribute('transform', t); } }; };
-  const leg = (sk, sh, shoe, near) => {
-    const up = part([edge(SHAPE.thigh[0]), edge(SHAPE.short[0])], [...solid(SHAPE.thigh, sk)]);
-    const cl = S('g', {}, ...solid(SHAPE.short, sh)); if (near) cl.append(line('M-1.500 -4 -1.800 25M1.500 -4 1.300 25.500', '#e8eaf2', 1.100));
-    const low = part([edge(SHAPE.calf[0]), edge(SHAPE.sock[0])], [...solid(SHAPE.calf, sk), path(SHAPE.sock[0], near ? '#fff' : '#c3c6d6')]);
-    const foot = S('g', {}, edge(SHAPE.shoe[0]), path(SHAPE.shoe[0], shoe), line('M-7 4.300H13.500', near ? '#fff' : '#c3c6d6', 1.700), line('M3.500 -2.800 5.500 -.8M1 -2.500 3 -.2', near ? '#fff' : '#c3c6d6', 1));
+  const [main, help] = (WORK[ex.id] || '').split(' / ').map(x => x.split(' ')), M = MUSCLE[top ? 'top' : front ? 'front' : 'side'];
+  const idle = ex.side && !ex.f.some(p => p.hf === 'b'); /* einarmig: der ferne Arm arbeitet nicht mit */
+  /* Muskeln eines Körperteils: ruhige Muskeln nur als Relief, arbeitende in Orange */
+  const muscles = (where, near = true, rest = false) => Object.entries(M[where]).flatMap(([id, ds]) => {
+    const on = rest ? '' : main.includes(id) ? 'mH' : help && help.includes(id) ? 'mS' : '';
+    if (!on && where === 'seat') return [];
+    return ds.map(d => path(d, `url(#${on || 'mG'})`, { opacity: near ? 1 : on ? .6 : .35, stroke: on ? '#8f2f10' : LINE, 'stroke-width': .5, 'stroke-opacity': on ? .7 : .45 }));
+  });
+  const leg = near => {
+    const c = near ? front ? 'url(#fC)' : 'url(#fL)' : 'url(#fF)';
+    const up = part([edge(SHAPE.thigh)], [path(SHAPE.thigh, c), ...muscles('thigh', near)]);
+    const cl = S('g', {}, path(SHAPE.short, near ? 'url(#fS)' : 'url(#fD)'), ...muscles('seat', near));
+    const low = part([edge(SHAPE.calf)], [path(SHAPE.calf, c), ...muscles('calf', near)]);
+    const foot = S('g', {}, edge(SHAPE.shoe), path(SHAPE.shoe, near ? '#3b4157' : '#262a3a'), line('M-6.300 4.300H12.800', near ? '#e6e9f0' : '#7d849a', 1.500));
     return { g: S('g', {}, up.o, low.o, foot, low.f, up.f, cl), up, low, foot, cl };
   };
-  const arm = (sk, tee) => {
-    const up = part([edge(SHAPE.upper[0]), edge(SHAPE.sleeve[0])], solid(SHAPE.upper, sk)), sl = S('g', {}, ...solid(SHAPE.sleeve, tee));
-    const low = part([edge(SHAPE.fore[0]), edge(SHAPE.fist[0])], [...solid(SHAPE.fore, sk), path(SHAPE.fist[0], sk[0]), line('M4.500 24.500H1M4 26.800H1', sk[1], .9)]);
-    return { g: S('g', {}, up.o, low.o, up.f, sl, low.f), up, low, sl };
+  const arm = (near, rest) => {
+    const c = near ? front ? 'url(#fC)' : 'url(#fL)' : 'url(#fF)';
+    const up = part([edge(SHAPE.upper)], [path(SHAPE.upper, c), ...muscles('upper', near, rest)]);
+    const low = part([edge(SHAPE.fore), edge(SHAPE.fist)], [path(SHAPE.fist, c), path(SHAPE.fore, c), ...muscles('fore', near, rest), line('M4 24.300H1M3.700 26.500H1', LINE, .7)]);
+    return { g: S('g', {}, up.o, low.o, up.f, low.f), up, low };
   };
-  const far = !front;
-  const L = { n: leg(SKIN, SHORT, SHOE, true), f: far ? leg(SKIN_F, SHORT_F, SHOE_F, false) : leg(SKIN, SHORT, SHOE, true) };
-  const A = { n: arm(SKIN, TEE), f: far ? arm(SKIN_F, TEE_F) : arm(SKIN, TEE) };
-  const T = front ? TORSO_FRONT : TORSO_SIDE;
-  const hips = S('g', {}, edge(T.hip[0]), path(T.hip[0], SHORT[0]));
-  const body = S('g', {}, edge(T.tee[0]), ...solid(T.tee, TEE)); if (!top) body.append(line(T.lines, '#12608f', 1.100));
-  const neckD = 'M-4.500 -13 4.500 -13 5.500 3-5.500 3Z', neck = S('g', {}, edge(neckD), path(neckD, SKIN[1]));
-  const skull = S('g', {});
-  if (top) skull.append(edge('M0 -12A9.500 11.500 0 1 0 .01 -12Z'), path('M0 -12A9.500 11.500 0 1 0 .01 -12Z', HAIR), line('M-5 -5Q0 -9 5 -5M-6 1Q0 -4 6 1', '#754a31', 1.300));
+  const L = { n: leg(true), f: leg(front) }, A = { n: arm(true), f: arm(front, idle) }, view = front ? 'front' : 'side';
+  const hips = S('g', {}, edge(HIPS[view]), path(HIPS[view], 'url(#fS)'));
+  const body = S('g', {}, edge(CHEST[view]), path(CHEST[view], front ? 'url(#fW)' : 'url(#fT)'), ...muscles('torso'));
+  const neckD = front ? 'M-4.300 -11 4.300 -11 5 -1.500 9 3H-9L-5 -1.500Z' : 'M-4.300 -11 3.600 -11 4.200 2 -7 3Z', neck = S('g', {}, edge(neckD), path(neckD, front ? 'url(#fC)' : 'url(#fL)'));
+  const skull = S('g', {}), small = S('g', { transform: 'scale(.9)' }); skull.append(small);
+  if (top) small.append(edge('M0 -12A9.500 11.500 0 1 0 .01 -12Z'), path('M0 -12A9.500 11.500 0 1 0 .01 -12Z', HAIR), line('M-5 -5Q0 -9 5 -5', '#4c536b', 1.200));
   else if (front) {
-    const face = blob([[8.300, -6], [8.300, 2], [6, 8.500], [0, 11.500], [-6, 8.500], [-8.300, 2], [-8.300, -6], [0, -11]]), hair = blob([[8.800, -1], [9.600, -8], [5.500, -13.500], [-3, -14.500], [-9, -10], [-9, -1], [-7.300, -5], [-2, -7], [5, -6.500], [7.500, -4]]);
-    const ears = 'M-9 -1a1.900 2.800 0 1 0 .01 5zM9 -1a1.900 2.800 0 1 1 -.01 5z';
-    skull.append(edge(face), edge(hair), edge(ears, 1.800), path(ears, SKIN[1]), path(face, SKIN[0]), path(hair, HAIR), line('M-5.200 -2.700H-2M2 -2.700H5.200', HAIR, 1.300), S('circle', { cx: -3.500, cy: -.3, r: 1.050, fill: EDGE }), S('circle', { cx: 3.500, cy: -.3, r: 1.050, fill: EDGE }), line('M.2 0 -.9 3.300H.6M-2.300 6.600H2.300', '#a9623f', 1));
+    const face = blob([[8, -6], [8, 2], [5.600, 8.500], [0, 11.500], [-5.600, 8.500], [-8, 2], [-8, -6], [0, -12]]), hair = blob([[8.300, -2], [8.900, -8], [5, -13], [-5, -13], [-8.900, -8], [-8.300, -2], [-6.500, -7], [0, -8.500], [6.500, -7]]);
+    const ears = 'M-8.600 -1a1.700 2.600 0 1 0 .01 5zM8.600 -1a1.700 2.600 0 1 1 -.01 5z';
+    small.append(edge(face), edge(hair), edge(ears, 1.200), path(ears, '#9aa1b4'), path(face, 'url(#fC)'), path(hair, HAIR), path('M-5.500 -3.300Q-3.500 -4.300 -1.500 -3L-1.700 -1.300Q-3.500 -.6 -5.300 -1.600ZM5.500 -3.300Q3.500 -4.300 1.500 -3L1.700 -1.300Q3.500 -.6 5.300 -1.600Z', LINE, { opacity: .6 }), line('M-1 -2 -1.200 3H1.200M-2.200 6.500H2.200', LINE, .8));
   } else {
-    const face = blob([[7.500, -7], [8.700, -2.500], [11.700, 2], [9, 3.800], [9.300, 6.500], [7.600, 10.500], [2, 10.500], [-3.500, 6], [-7, 1], [-6, -8], [1, -11]]);
-    const hair = blob([[8.800, -7.500], [8.500, -12.500], [1, -13.300], [-6, -11], [-9, -4.500], [-7.800, 3], [-5, 4.500], [-4, .5], [-1, 2.500], [0, -4], [5, -6.500]]);
-    skull.append(edge(face), edge(hair), path(face, SKIN[0]), path(hair, HAIR), S('ellipse', { cx: -2, cy: 1.800, rx: 1.900, ry: 2.800, fill: SKIN[1] }), line('M4.300 -3.600 8 -3.300', HAIR, 1.400), S('circle', { cx: 6.300, cy: -.9, r: 1.100, fill: EDGE }), line('M6.300 6.800H9', '#a9623f', 1));
+    const face = blob([[7.500, -7], [8.200, -2.500], [10.700, 2], [8.700, 3.600], [9, 6.500], [7.200, 10.500], [2, 10.300], [-3.500, 6], [-7, 1], [-6.500, -8], [1, -12]]);
+    const hair = blob([[8, -7.500], [7, -11.500], [1, -13.200], [-5.500, -11.500], [-8.800, -5], [-7.800, 2.500], [-5, 4], [-3.800, -1], [-1, -2.500], [.5, -6], [5, -8]]);
+    small.append(edge(face), edge(hair), path(face, 'url(#fL)'), path(hair, HAIR), S('ellipse', { cx: -2, cy: 1.600, rx: 1.800, ry: 2.700, fill: '#8f96aa' }), path('M4.500 -3.200 8.200 -3.300 7.600 -1Q6 -.3 4.800 -1.300Z', LINE, { opacity: .6 }), line('M6.500 6.600H8.700M-1 6 3.500 9', LINE, .8));
   }
   const grip = 'M-6 8 -7.300 1.500C-7.800 -2.300 -5.800 -3.600 -3 -3.600H3C5.800 -3.600 7.800 -2.300 7.300 1.500L6 8';
-  const bell = S('g', {}, line(grip, EDGE, 6.400), S('circle', { cy: BELL + .5, r: 12.700, fill: EDGE }), line(grip, '#a3a9b8', 3.700), S('circle', { cy: BELL + .5, r: 11.300, fill: '#343846' }), S('circle', { cy: BELL + .5, r: 6.600, fill: 'var(--bell)' }), line('M-8.200 11.500A9.300 9.300 0 0 1 -2 6.600', '#7d849a', 1.800));
+  const bell = S('g', {}, line(grip, EDGE, 5.800), S('circle', { cy: BELL + .5, r: 12.200, fill: EDGE }), line(grip, '#aab1c4', 3.700), S('circle', { cy: BELL + .5, r: 11.300, fill: 'url(#fB)' }), S('circle', { cy: BELL + .5, r: 6.200, fill: 'var(--bell)' }), line('M-8.200 11.500A9.300 9.300 0 0 1 -2 6.600', '#c6ccdb', 1.300));
   if (ex.free) bell.setAttribute('display', 'none');
   let order = '';
   const orders = {
@@ -556,13 +595,15 @@ function Figure(ex) {
       const l = L[s], a = A[s], m = front && s === 'f' ? -1 : 1, k = J['k' + s], an = J['a' + s], e = J['e' + s];
       const t = fit(J.hj[s], k, THIGH, m); l.up.set(t); l.cl.setAttribute('transform', t); l.low.set(fit(k, an, SHIN, m));
       l.foot.setAttribute('transform', `translate(${P2(an)}) rotate(${f1(-J['fa' + s])})${front ? ` scale(${.62 * m} 1)` : ''}`);
-      const u = fit(J.sh[s], e, UPPER, m); a.up.set(u); a.sl.setAttribute('transform', u); a.low.set(fit(e, J['h' + s], FORE, m));
+      const u = fit(J.sh[s], e, UPPER, m); a.up.set(u); a.low.set(fit(e, J['h' + s], FORE, m));
     }
     const len = Math.hypot(J.sc[0] - J.hip[0], J.sc[1] - J.hip[1]) / TORSO, t = `translate(${P2(J.hip)}) rotate(${f1(J.t)})`;
     hips.setAttribute('transform', t); body.setAttribute('transform', `${t} scale(1 ${len.toFixed(3)})`);
     neck.setAttribute('transform', `translate(${P2(J.sc)}) rotate(${f1((J.t + J.hd) / 2)})`);
     skull.setAttribute('transform', `translate(${P2(J.head)}) rotate(${f1(J.hd)})`);
     bell.setAttribute('transform', `translate(${P2(J.g)}) rotate(${f1(-J.k)})`);
+    const xs = [J.an, J.af, J.hip, J.sc, J.head].map(p => p[0]), x0 = Math.min(...xs) - 9, x1 = Math.max(...xs) + 9;
+    shadow.setAttribute('cx', f1((x0 + x1) / 2)); shadow.setAttribute('rx', f1((x1 - x0) / 2));
     if (ex.walk) dash.setAttribute('stroke-dashoffset', f1(walk * ex.walk));
   }
   return { svg, draw, front };
@@ -939,10 +980,10 @@ function open(ex) {
   const fig = Figure(ex); cur = { ex, fig, t: 0, slow: false, step: -1 };
   $('btnSlow').setAttribute('aria-pressed', false);
   $('dStage').replaceChildren(fig.svg);
-  $('dView').textContent = ex.view === 'top' ? 'Ansicht von oben' : ex.view === 'front' ? 'Ansicht von vorn' : '';
+  $('dView').textContent = ex.view === 'top' ? 'Ansicht von oben' : ex.view === 'front' ? 'Ansicht von vorn' : 'Ansicht von der Seite';
   $('dName').textContent = ex.n; $('dEn').textContent = ex.en; $('dEn').hidden = ex.en === ex.n;
   const fact = (k, v) => [el('dt', { textContent: k }), el('dd', { textContent: v })];
-  $('dFacts').replaceChildren(...fact('Stufe', LEVEL[ex.l]), ...fact('Trainiert', ex.m), ...fact('Seiten', ex.side ? 'Beide Seiten nacheinander' : 'Beide Seiten gleichzeitig'), ...lastDone(ex));
+  $('dFacts').replaceChildren(...fact('Stufe', LEVEL[ex.l]), ...fact('Trainiert', ex.m), ...fact('Farbe', 'Orange zeigt die arbeitenden Muskeln, hell die Helfer'), ...fact('Seiten', ex.side ? 'Beide Seiten nacheinander' : 'Beide Seiten gleichzeitig'), ...lastDone(ex));
   $('dAdd').hidden = !!plan; $('dAdd').textContent = 'Zu einem Training hinzufügen';
   $('dSteps').replaceChildren(...ex.st.map((t, i) => el('li', {}, el('button', { disabled: !timeline(ex).fr.some(x => x.s === i), onclick: () => goStep(i) }, el('span', { textContent: t })))));
   $('dTips').replaceChildren(...ex.tip.map(t => el('li', { textContent: t })));
